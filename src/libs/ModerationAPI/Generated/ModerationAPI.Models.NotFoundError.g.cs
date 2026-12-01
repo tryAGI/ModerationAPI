@@ -24,6 +24,7 @@ namespace ModerationAPI
         /// - `queue_item_not_found`: The queue item does not exist in the project.<br/>
         /// - `wordlist_not_found`: The wordlist does not exist.<br/>
         /// - `webhook_not_found`: The webhook does not exist.<br/>
+        /// - `rule_not_found`: The rule does not exist.<br/>
         /// - `project_not_found`: The project does not exist.<br/>
         /// - `channel_not_found`: The channel does not exist.<br/>
         /// - `campaign_not_found`: The campaign does not exist.<br/>
@@ -85,6 +86,7 @@ namespace ModerationAPI
         /// - `queue_item_not_found`: The queue item does not exist in the project.<br/>
         /// - `wordlist_not_found`: The wordlist does not exist.<br/>
         /// - `webhook_not_found`: The webhook does not exist.<br/>
+        /// - `rule_not_found`: The rule does not exist.<br/>
         /// - `project_not_found`: The project does not exist.<br/>
         /// - `channel_not_found`: The channel does not exist.<br/>
         /// - `campaign_not_found`: The campaign does not exist.<br/>

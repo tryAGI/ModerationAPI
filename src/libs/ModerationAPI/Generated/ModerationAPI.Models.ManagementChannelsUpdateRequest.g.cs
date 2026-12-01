@@ -108,6 +108,50 @@ namespace ModerationAPI
         public bool? SpreadFrames { get; set; }
 
         /// <summary>
+        /// `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ruleEvaluationMode")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestRuleEvaluationModeJsonConverter))]
+        public global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode? RuleEvaluationMode { get; set; }
+
+        /// <summary>
+        /// The action when no rule matches.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ruleDefaultAction")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestRuleDefaultActionJsonConverter))]
+        public global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction? RuleDefaultAction { get; set; }
+
+        /// <summary>
+        /// Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("severityTriageEnabled")]
+        public bool? SeverityTriageEnabled { get; set; }
+
+        /// <summary>
+        /// The severity score (0 to 100) at which content goes to review.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("severityThresholdReview")]
+        public int? SeverityThresholdReview { get; set; }
+
+        /// <summary>
+        /// The severity score (0 to 100) at which content is rejected.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("severityThresholdBlock")]
+        public int? SeverityThresholdBlock { get; set; }
+
+        /// <summary>
+        /// Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("casebookRuleEnabled")]
+        public bool? CasebookRuleEnabled { get; set; }
+
+        /// <summary>
+        /// Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("casebookRulePosition")]
+        public int? CasebookRulePosition { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -164,6 +208,27 @@ namespace ModerationAPI
         /// <param name="spreadFrames">
         /// Whether frames are spread evenly across the whole video.
         /// </param>
+        /// <param name="ruleEvaluationMode">
+        /// `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+        /// </param>
+        /// <param name="ruleDefaultAction">
+        /// The action when no rule matches.
+        /// </param>
+        /// <param name="severityTriageEnabled">
+        /// Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.
+        /// </param>
+        /// <param name="severityThresholdReview">
+        /// The severity score (0 to 100) at which content goes to review.
+        /// </param>
+        /// <param name="severityThresholdBlock">
+        /// The severity score (0 to 100) at which content is rejected.
+        /// </param>
+        /// <param name="casebookRuleEnabled">
+        /// Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook.
+        /// </param>
+        /// <param name="casebookRulePosition">
+        /// Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -183,7 +248,14 @@ namespace ModerationAPI
             bool? unicodeSpoofDetectionEnabled,
             double? frameCaptureInterval,
             int? maxFramesPerVideo,
-            bool? spreadFrames)
+            bool? spreadFrames,
+            global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode? ruleEvaluationMode,
+            global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction? ruleDefaultAction,
+            bool? severityTriageEnabled,
+            int? severityThresholdReview,
+            int? severityThresholdBlock,
+            bool? casebookRuleEnabled,
+            int? casebookRulePosition)
         {
             this.Name = name;
             this.Key = key;
@@ -201,6 +273,13 @@ namespace ModerationAPI
             this.FrameCaptureInterval = frameCaptureInterval;
             this.MaxFramesPerVideo = maxFramesPerVideo;
             this.SpreadFrames = spreadFrames;
+            this.RuleEvaluationMode = ruleEvaluationMode;
+            this.RuleDefaultAction = ruleDefaultAction;
+            this.SeverityTriageEnabled = severityTriageEnabled;
+            this.SeverityThresholdReview = severityThresholdReview;
+            this.SeverityThresholdBlock = severityThresholdBlock;
+            this.CasebookRuleEnabled = casebookRuleEnabled;
+            this.CasebookRulePosition = casebookRulePosition;
         }
 
         /// <summary>

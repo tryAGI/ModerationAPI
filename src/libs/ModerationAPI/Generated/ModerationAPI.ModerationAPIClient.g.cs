@@ -192,6 +192,15 @@ namespace ModerationAPI
         };
 
         /// <summary>
+        ///
+        /// </summary>
+        public RulesClient Rules => new RulesClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
         /// Endpoints that receive events, and the events they receive.
         /// </summary>
         public WebhooksClient Webhooks => new WebhooksClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)

@@ -54,6 +54,26 @@ namespace ModerationAPI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ModerationAPI.ApiException"></exception>
+        /// <remarks>
+        /// import { ModerationApi } from "@moderation-api/sdk";<br/>
+        /// const moderationApi = new ModerationApi({<br/>
+        ///   secretKey: process.env["MODAPI_SECRET_KEY"] ?? "",<br/>
+        /// });<br/>
+        /// async function run() {<br/>
+        ///   const result = await moderationApi.channels.wordlists.update("&lt;id&gt;", {<br/>
+        ///     wordlists: [<br/>
+        ///       {<br/>
+        ///         wordlistId: "clx8k2v0e000308l4b1yq9n2c",<br/>
+        ///         enabled: true,<br/>
+        ///         type: "BLOCK_LIST",<br/>
+        ///         mask: "***",<br/>
+        ///       },<br/>
+        ///     ],<br/>
+        ///   });<br/>
+        ///   console.log(result);<br/>
+        /// }<br/>
+        /// run();
+        /// </remarks>
         public async global::System.Threading.Tasks.Task<global::ModerationAPI.UpdateChannelWordlistsResponse> Update3Async(
             string id,
 
@@ -82,6 +102,26 @@ namespace ModerationAPI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ModerationAPI.ApiException"></exception>
+        /// <remarks>
+        /// import { ModerationApi } from "@moderation-api/sdk";<br/>
+        /// const moderationApi = new ModerationApi({<br/>
+        ///   secretKey: process.env["MODAPI_SECRET_KEY"] ?? "",<br/>
+        /// });<br/>
+        /// async function run() {<br/>
+        ///   const result = await moderationApi.channels.wordlists.update("&lt;id&gt;", {<br/>
+        ///     wordlists: [<br/>
+        ///       {<br/>
+        ///         wordlistId: "clx8k2v0e000308l4b1yq9n2c",<br/>
+        ///         enabled: true,<br/>
+        ///         type: "BLOCK_LIST",<br/>
+        ///         mask: "***",<br/>
+        ///       },<br/>
+        ///     ],<br/>
+        ///   });<br/>
+        ///   console.log(result);<br/>
+        /// }<br/>
+        /// run();
+        /// </remarks>
         public async global::System.Threading.Tasks.Task<global::ModerationAPI.AutoSDKHttpResponse<global::ModerationAPI.UpdateChannelWordlistsResponse>> Update3AsResponseAsync(
             string id,
 

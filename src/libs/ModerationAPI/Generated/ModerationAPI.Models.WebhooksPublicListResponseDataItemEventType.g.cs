@@ -35,6 +35,42 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        BrandBlocked,
+        /// <summary>
+        ///
+        /// </summary>
+        BrandEnabled,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterAllowed,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterNew,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterRejected,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignNewBrandName,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignNewWebsite,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignPaused,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignResumed,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemAction,
         /// <summary>
         ///
@@ -72,6 +108,15 @@ namespace ModerationAPI
                 WebhooksPublicListResponseDataItemEventType.AuthorTrustLevelChanged => "AUTHOR_TRUST_LEVEL_CHANGED",
                 WebhooksPublicListResponseDataItemEventType.AuthorUnblocked => "AUTHOR_UNBLOCKED",
                 WebhooksPublicListResponseDataItemEventType.AuthorUpdated => "AUTHOR_UPDATED",
+                WebhooksPublicListResponseDataItemEventType.BrandBlocked => "BRAND_BLOCKED",
+                WebhooksPublicListResponseDataItemEventType.BrandEnabled => "BRAND_ENABLED",
+                WebhooksPublicListResponseDataItemEventType.CampaignClusterAllowed => "CAMPAIGN_CLUSTER_ALLOWED",
+                WebhooksPublicListResponseDataItemEventType.CampaignClusterNew => "CAMPAIGN_CLUSTER_NEW",
+                WebhooksPublicListResponseDataItemEventType.CampaignClusterRejected => "CAMPAIGN_CLUSTER_REJECTED",
+                WebhooksPublicListResponseDataItemEventType.CampaignNewBrandName => "CAMPAIGN_NEW_BRAND_NAME",
+                WebhooksPublicListResponseDataItemEventType.CampaignNewWebsite => "CAMPAIGN_NEW_WEBSITE",
+                WebhooksPublicListResponseDataItemEventType.CampaignPaused => "CAMPAIGN_PAUSED",
+                WebhooksPublicListResponseDataItemEventType.CampaignResumed => "CAMPAIGN_RESUMED",
                 WebhooksPublicListResponseDataItemEventType.QueueItemAction => "QUEUE_ITEM_ACTION",
                 WebhooksPublicListResponseDataItemEventType.QueueItemAllowed => "QUEUE_ITEM_ALLOWED",
                 WebhooksPublicListResponseDataItemEventType.QueueItemCompleted => "QUEUE_ITEM_COMPLETED",
@@ -93,6 +138,15 @@ namespace ModerationAPI
                 "AUTHOR_TRUST_LEVEL_CHANGED" => WebhooksPublicListResponseDataItemEventType.AuthorTrustLevelChanged,
                 "AUTHOR_UNBLOCKED" => WebhooksPublicListResponseDataItemEventType.AuthorUnblocked,
                 "AUTHOR_UPDATED" => WebhooksPublicListResponseDataItemEventType.AuthorUpdated,
+                "BRAND_BLOCKED" => WebhooksPublicListResponseDataItemEventType.BrandBlocked,
+                "BRAND_ENABLED" => WebhooksPublicListResponseDataItemEventType.BrandEnabled,
+                "CAMPAIGN_CLUSTER_ALLOWED" => WebhooksPublicListResponseDataItemEventType.CampaignClusterAllowed,
+                "CAMPAIGN_CLUSTER_NEW" => WebhooksPublicListResponseDataItemEventType.CampaignClusterNew,
+                "CAMPAIGN_CLUSTER_REJECTED" => WebhooksPublicListResponseDataItemEventType.CampaignClusterRejected,
+                "CAMPAIGN_NEW_BRAND_NAME" => WebhooksPublicListResponseDataItemEventType.CampaignNewBrandName,
+                "CAMPAIGN_NEW_WEBSITE" => WebhooksPublicListResponseDataItemEventType.CampaignNewWebsite,
+                "CAMPAIGN_PAUSED" => WebhooksPublicListResponseDataItemEventType.CampaignPaused,
+                "CAMPAIGN_RESUMED" => WebhooksPublicListResponseDataItemEventType.CampaignResumed,
                 "QUEUE_ITEM_ACTION" => WebhooksPublicListResponseDataItemEventType.QueueItemAction,
                 "QUEUE_ITEM_ALLOWED" => WebhooksPublicListResponseDataItemEventType.QueueItemAllowed,
                 "QUEUE_ITEM_COMPLETED" => WebhooksPublicListResponseDataItemEventType.QueueItemCompleted,

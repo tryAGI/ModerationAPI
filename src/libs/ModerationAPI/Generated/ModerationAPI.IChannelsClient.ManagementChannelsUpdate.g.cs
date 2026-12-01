@@ -115,6 +115,27 @@ namespace ModerationAPI
         /// <param name="spreadFrames">
         /// Whether frames are spread evenly across the whole video.
         /// </param>
+        /// <param name="ruleEvaluationMode">
+        /// `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
+        /// </param>
+        /// <param name="ruleDefaultAction">
+        /// The action when no rule matches.
+        /// </param>
+        /// <param name="severityTriageEnabled">
+        /// Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.
+        /// </param>
+        /// <param name="severityThresholdReview">
+        /// The severity score (0 to 100) at which content goes to review.
+        /// </param>
+        /// <param name="severityThresholdBlock">
+        /// The severity score (0 to 100) at which content is rejected.
+        /// </param>
+        /// <param name="casebookRuleEnabled">
+        /// Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook.
+        /// </param>
+        /// <param name="casebookRulePosition">
+        /// Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -136,6 +157,13 @@ namespace ModerationAPI
             double? frameCaptureInterval = default,
             int? maxFramesPerVideo = default,
             bool? spreadFrames = default,
+            global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode? ruleEvaluationMode = default,
+            global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction? ruleDefaultAction = default,
+            bool? severityTriageEnabled = default,
+            int? severityThresholdReview = default,
+            int? severityThresholdBlock = default,
+            bool? casebookRuleEnabled = default,
+            int? casebookRulePosition = default,
             global::ModerationAPI.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

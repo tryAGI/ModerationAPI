@@ -54,6 +54,38 @@ namespace ModerationAPI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ModerationAPI.ApiException"></exception>
+        /// <remarks>
+        /// import { ModerationApi } from "@moderation-api/sdk";<br/>
+        /// const moderationApi = new ModerationApi({<br/>
+        ///   secretKey: process.env["MODAPI_SECRET_KEY"] ?? "",<br/>
+        /// });<br/>
+        /// async function run() {<br/>
+        ///   const result = await moderationApi.channels.policies.update("&lt;id&gt;", {<br/>
+        ///     policies: [<br/>
+        ///       {<br/>
+        ///         key: "toxicity",<br/>
+        ///         enabled: true,<br/>
+        ///         flag: true,<br/>
+        ///         threshold: 0.8,<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "spam",<br/>
+        ///         enabled: true,<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "profanity",<br/>
+        ///         enabled: false,<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "sentiment",<br/>
+        ///         enabled: true,<br/>
+        ///       },<br/>
+        ///     ],<br/>
+        ///   });<br/>
+        ///   console.log(result);<br/>
+        /// }<br/>
+        /// run();
+        /// </remarks>
         public async global::System.Threading.Tasks.Task<global::ModerationAPI.UpdateChannelPoliciesResponse> UpdateAsync(
             string id,
 
@@ -82,6 +114,38 @@ namespace ModerationAPI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ModerationAPI.ApiException"></exception>
+        /// <remarks>
+        /// import { ModerationApi } from "@moderation-api/sdk";<br/>
+        /// const moderationApi = new ModerationApi({<br/>
+        ///   secretKey: process.env["MODAPI_SECRET_KEY"] ?? "",<br/>
+        /// });<br/>
+        /// async function run() {<br/>
+        ///   const result = await moderationApi.channels.policies.update("&lt;id&gt;", {<br/>
+        ///     policies: [<br/>
+        ///       {<br/>
+        ///         key: "toxicity",<br/>
+        ///         enabled: true,<br/>
+        ///         flag: true,<br/>
+        ///         threshold: 0.8,<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "spam",<br/>
+        ///         enabled: true,<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "profanity",<br/>
+        ///         enabled: false,<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "sentiment",<br/>
+        ///         enabled: true,<br/>
+        ///       },<br/>
+        ///     ],<br/>
+        ///   });<br/>
+        ///   console.log(result);<br/>
+        /// }<br/>
+        /// run();
+        /// </remarks>
         public async global::System.Threading.Tasks.Task<global::ModerationAPI.AutoSDKHttpResponse<global::ModerationAPI.UpdateChannelPoliciesResponse>> UpdateAsResponseAsync(
             string id,
 

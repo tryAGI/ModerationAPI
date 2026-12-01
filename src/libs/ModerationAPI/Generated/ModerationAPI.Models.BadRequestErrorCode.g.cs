@@ -7,6 +7,7 @@ namespace ModerationAPI
     /// <summary>
     /// Exactly what went wrong. Stable; safe to branch on. New codes may be added.<br/>
     /// - `invalid_request`: A parameter is invalid. `message` says which one.<br/>
+    /// - `rule_key_taken`: The channel already has a rule with this key.<br/>
     /// - `project_id_required`: An organization key called a project endpoint without naming the project in `Project-Id`, and the key reaches more than one project. `message` lists the projects it reaches.<br/>
     /// - `project_name_ambiguous`: The name in `Project-Id` fits more than one project the key reaches. `message` lists them; name the project by ID instead.<br/>
     /// - `validation_failed`: The request body does not match the schema. `issues` lists each problem with its `path`.<br/>
@@ -42,6 +43,11 @@ namespace ModerationAPI
         public static BadRequestErrorCode ProjectNameAmbiguous { get; } = new("project_name_ambiguous");
 
         /// <summary>
+        /// The channel already has a rule with this key.
+        /// </summary>
+        public static BadRequestErrorCode RuleKeyTaken { get; } = new("rule_key_taken");
+
+        /// <summary>
         /// The request body does not match the schema. `issues` lists each problem with its `path`.
         /// </summary>
         public static BadRequestErrorCode ValidationFailed { get; } = new("validation_failed");
@@ -57,6 +63,7 @@ namespace ModerationAPI
                 "invalid_request" => InvalidRequest,
                 "project_id_required" => ProjectIdRequired,
                 "project_name_ambiguous" => ProjectNameAmbiguous,
+                "rule_key_taken" => RuleKeyTaken,
                 "validation_failed" => ValidationFailed,
                 _ => new BadRequestErrorCode(value),
             };
@@ -70,6 +77,7 @@ namespace ModerationAPI
             "invalid_request" => true,
             "project_id_required" => true,
             "project_name_ambiguous" => true,
+            "rule_key_taken" => true,
             "validation_failed" => true,
             _ => false,
         };

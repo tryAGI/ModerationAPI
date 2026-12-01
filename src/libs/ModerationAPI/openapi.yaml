@@ -52,6 +52,10 @@
       "description": "Channels in a project. Needs an organization key."
     },
     {
+      "name": "Rules",
+      "description": "Rules that turn a channel's policy results into an action. Needs an organization key."
+    },
+    {
       "name": "Voice",
       "description": "Real-time voice moderation over WebSocket."
     },
@@ -7169,7 +7173,16 @@
                                 "AUTHOR_SUSPENDED",
                                 "AUTHOR_UPDATED",
                                 "AUTHOR_TRUST_LEVEL_CHANGED",
-                                "AUTHOR_ACTION"
+                                "AUTHOR_ACTION",
+                                "CAMPAIGN_PAUSED",
+                                "CAMPAIGN_RESUMED",
+                                "BRAND_BLOCKED",
+                                "BRAND_ENABLED",
+                                "CAMPAIGN_CLUSTER_NEW",
+                                "CAMPAIGN_CLUSTER_ALLOWED",
+                                "CAMPAIGN_CLUSTER_REJECTED",
+                                "CAMPAIGN_NEW_BRAND_NAME",
+                                "CAMPAIGN_NEW_WEBSITE"
                               ]
                             }
                           },
@@ -7360,7 +7373,16 @@
                         "AUTHOR_SUSPENDED",
                         "AUTHOR_UPDATED",
                         "AUTHOR_TRUST_LEVEL_CHANGED",
-                        "AUTHOR_ACTION"
+                        "AUTHOR_ACTION",
+                        "CAMPAIGN_PAUSED",
+                        "CAMPAIGN_RESUMED",
+                        "BRAND_BLOCKED",
+                        "BRAND_ENABLED",
+                        "CAMPAIGN_CLUSTER_NEW",
+                        "CAMPAIGN_CLUSTER_ALLOWED",
+                        "CAMPAIGN_CLUSTER_REJECTED",
+                        "CAMPAIGN_NEW_BRAND_NAME",
+                        "CAMPAIGN_NEW_WEBSITE"
                       ]
                     },
                     "description": "Event types this webhook subscribes to. One webhook URL receives all events you list here."
@@ -7427,7 +7449,16 @@
                           "AUTHOR_SUSPENDED",
                           "AUTHOR_UPDATED",
                           "AUTHOR_TRUST_LEVEL_CHANGED",
-                          "AUTHOR_ACTION"
+                          "AUTHOR_ACTION",
+                          "CAMPAIGN_PAUSED",
+                          "CAMPAIGN_RESUMED",
+                          "BRAND_BLOCKED",
+                          "BRAND_ENABLED",
+                          "CAMPAIGN_CLUSTER_NEW",
+                          "CAMPAIGN_CLUSTER_ALLOWED",
+                          "CAMPAIGN_CLUSTER_REJECTED",
+                          "CAMPAIGN_NEW_BRAND_NAME",
+                          "CAMPAIGN_NEW_WEBSITE"
                         ]
                       }
                     },
@@ -7613,7 +7644,16 @@
                           "AUTHOR_SUSPENDED",
                           "AUTHOR_UPDATED",
                           "AUTHOR_TRUST_LEVEL_CHANGED",
-                          "AUTHOR_ACTION"
+                          "AUTHOR_ACTION",
+                          "CAMPAIGN_PAUSED",
+                          "CAMPAIGN_RESUMED",
+                          "BRAND_BLOCKED",
+                          "BRAND_ENABLED",
+                          "CAMPAIGN_CLUSTER_NEW",
+                          "CAMPAIGN_CLUSTER_ALLOWED",
+                          "CAMPAIGN_CLUSTER_REJECTED",
+                          "CAMPAIGN_NEW_BRAND_NAME",
+                          "CAMPAIGN_NEW_WEBSITE"
                         ]
                       }
                     },
@@ -7793,7 +7833,16 @@
                         "AUTHOR_SUSPENDED",
                         "AUTHOR_UPDATED",
                         "AUTHOR_TRUST_LEVEL_CHANGED",
-                        "AUTHOR_ACTION"
+                        "AUTHOR_ACTION",
+                        "CAMPAIGN_PAUSED",
+                        "CAMPAIGN_RESUMED",
+                        "BRAND_BLOCKED",
+                        "BRAND_ENABLED",
+                        "CAMPAIGN_CLUSTER_NEW",
+                        "CAMPAIGN_CLUSTER_ALLOWED",
+                        "CAMPAIGN_CLUSTER_REJECTED",
+                        "CAMPAIGN_NEW_BRAND_NAME",
+                        "CAMPAIGN_NEW_WEBSITE"
                       ]
                     },
                     "description": "Event types this webhook subscribes to. One webhook URL receives all events you list here."
@@ -7847,7 +7896,16 @@
                           "AUTHOR_SUSPENDED",
                           "AUTHOR_UPDATED",
                           "AUTHOR_TRUST_LEVEL_CHANGED",
-                          "AUTHOR_ACTION"
+                          "AUTHOR_ACTION",
+                          "CAMPAIGN_PAUSED",
+                          "CAMPAIGN_RESUMED",
+                          "BRAND_BLOCKED",
+                          "BRAND_ENABLED",
+                          "CAMPAIGN_CLUSTER_NEW",
+                          "CAMPAIGN_CLUSTER_ALLOWED",
+                          "CAMPAIGN_CLUSTER_REJECTED",
+                          "CAMPAIGN_NEW_BRAND_NAME",
+                          "CAMPAIGN_NEW_WEBSITE"
                         ]
                       }
                     },
@@ -15005,6 +15063,55 @@
                   "spreadFrames": {
                     "type": "boolean",
                     "description": "Whether frames are spread evenly across the whole video."
+                  },
+                  "ruleEvaluationMode": {
+                    "type": "string",
+                    "enum": [
+                      "MOST_RESTRICTIVE",
+                      "FIRST_MATCH"
+                    ],
+                    "description": "`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."
+                  },
+                  "ruleDefaultAction": {
+                    "type": "string",
+                    "enum": [
+                      "review",
+                      "allow",
+                      "reject"
+                    ],
+                    "description": "The action when no rule matches."
+                  },
+                  "severityTriageEnabled": {
+                    "type": "boolean",
+                    "description": "Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`."
+                  },
+                  "severityThresholdReview": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "The severity score (0 to 100) at which content goes to review."
+                  },
+                  "severityThresholdBlock": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "The severity score (0 to 100) at which content is rejected."
+                  },
+                  "casebookRuleEnabled": {
+                    "type": "boolean",
+                    "description": "Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook."
+                  },
+                  "casebookRulePosition": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage."
                   }
                 }
               }
@@ -15531,7 +15638,34 @@
           "readOnlyHint": true,
           "destructiveHint": false,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.policies.retrieve(\"<id>\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.policies.retrieve(id=\"<id>\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->channels->policies->retrieve(\n    id: '<id>'\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.policies.retrieve(id: '<id>')\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels policies retrieve --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>'\n"
+          }
+        ]
       },
       "patch": {
         "operationId": "updateChannelPolicies",
@@ -15735,7 +15869,34 @@
           "readOnlyHint": false,
           "destructiveHint": true,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.policies.update(\"<id>\", {\n    policies: [\n      {\n        key: \"toxicity\",\n        enabled: true,\n        flag: true,\n        threshold: 0.8,\n      },\n      {\n        key: \"spam\",\n        enabled: true,\n      },\n      {\n        key: \"profanity\",\n        enabled: false,\n      },\n      {\n        key: \"sentiment\",\n        enabled: true,\n      },\n    ],\n  });\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.policies.update(id=\"<id>\", policies=[\n        {\n            \"key\": \"toxicity\",\n            \"enabled\": True,\n            \"flag\": True,\n            \"threshold\": 0.8,\n        },\n        {\n            \"key\": \"spam\",\n            \"enabled\": True,\n        },\n        {\n            \"key\": \"profanity\",\n            \"enabled\": False,\n        },\n        {\n            \"key\": \"sentiment\",\n            \"enabled\": True,\n        },\n    ])\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n$body = new Operations\\UpdateChannelPoliciesRequestBody(\n    policies: [\n        new Operations\\UpdateChannelPoliciesPolicy(\n            key: 'toxicity',\n            enabled: true,\n            flag: true,\n            threshold: 0.8,\n        ),\n        new Operations\\UpdateChannelPoliciesPolicy(\n            key: 'spam',\n            enabled: true,\n        ),\n        new Operations\\UpdateChannelPoliciesPolicy(\n            key: 'profanity',\n            enabled: false,\n        ),\n        new Operations\\UpdateChannelPoliciesPolicy(\n            key: 'sentiment',\n            enabled: true,\n        ),\n    ],\n);\n\n$response = $sdk->channels->policies->update(\n    id: '<id>',\n    body: $body\n\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.policies.update(id: '<id>', body: Models::Operations::UpdateChannelPoliciesRequestBody.new(\n  policies: [\n    Models::Operations::UpdateChannelPoliciesPolicy.new(\n      key: 'toxicity',\n      enabled: true,\n      flag: true,\n      threshold: 0.8\n    ),\n    Models::Operations::UpdateChannelPoliciesPolicy.new(\n      key: 'spam',\n      enabled: true\n    ),\n    Models::Operations::UpdateChannelPoliciesPolicy.new(\n      key: 'profanity',\n      enabled: false\n    ),\n    Models::Operations::UpdateChannelPoliciesPolicy.new(\n      key: 'sentiment',\n      enabled: true\n    ),\n  ]\n))\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels policies update --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --policies '[{\"key\":\"toxicity\",\"enabled\":true,\"flag\":true,\"threshold\":0.8},{\"key\":\"spam\",\"enabled\":true},{\"key\":\"profanity\",\"enabled\":false},{\"key\":\"sentiment\",\"enabled\":true}]'\n"
+          }
+        ]
       }
     },
     "/channels/{id}/policies/{policyId}/upgrade": {
@@ -15879,7 +16040,34 @@
           "readOnlyHint": false,
           "destructiveHint": false,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.policies.upgrade(\"<id>\", \"illicit\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.policies.upgrade(id=\"<id>\", policy_id=\"illicit\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->channels->policies->upgrade(\n    id: '<id>',\n    policyId: Operations\\PolicyId::Illicit\n\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.policies.upgrade(id: '<id>', policy_id: Models::Operations::PolicyId::ILLICIT)\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels policies upgrade --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --policy-id illicit\n"
+          }
+        ]
       }
     },
     "/channels/{id}/guidelines": {
@@ -15990,7 +16178,34 @@
           "readOnlyHint": true,
           "destructiveHint": false,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.guidelines.retrieve(\"<id>\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.guidelines.retrieve(id=\"<id>\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->channels->guidelines->retrieve(\n    id: '<id>'\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.guidelines.retrieve(id: '<id>')\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels guidelines retrieve --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>'\n"
+          }
+        ]
       },
       "patch": {
         "operationId": "updateChannelGuidelines",
@@ -16184,7 +16399,34 @@
           "readOnlyHint": false,
           "destructiveHint": true,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.guidelines.update(\"<id>\", {\n    guidelines: [\n      {\n        key: \"sales_pitch\",\n        enabled: true,\n        instructions: \"Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.\",\n      },\n      {\n        key: \"old_rule\",\n        enabled: false,\n      },\n    ],\n  });\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.guidelines.update(id=\"<id>\", guidelines=[\n        {\n            \"key\": \"sales_pitch\",\n            \"enabled\": True,\n            \"instructions\": \"Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.\",\n        },\n        {\n            \"key\": \"old_rule\",\n            \"enabled\": False,\n        },\n    ])\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n$body = new Operations\\UpdateChannelGuidelinesRequestBody(\n    guidelines: [\n        new Operations\\UpdateChannelGuidelinesGuideline(\n            key: 'sales_pitch',\n            enabled: true,\n            instructions: 'Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.',\n        ),\n        new Operations\\UpdateChannelGuidelinesGuideline(\n            key: 'old_rule',\n            enabled: false,\n        ),\n    ],\n);\n\n$response = $sdk->channels->guidelines->update(\n    id: '<id>',\n    body: $body\n\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.guidelines.update(id: '<id>', body: Models::Operations::UpdateChannelGuidelinesRequestBody.new(\n  guidelines: [\n    Models::Operations::UpdateChannelGuidelinesGuideline.new(\n      key: 'sales_pitch',\n      enabled: true,\n      instructions: 'Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.'\n    ),\n    Models::Operations::UpdateChannelGuidelinesGuideline.new(\n      key: 'old_rule',\n      enabled: false\n    ),\n  ]\n))\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels guidelines update --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --guidelines '[{\"key\":\"sales_pitch\",\"enabled\":true,\"instructions\":\"Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.\"},{\"key\":\"old_rule\",\"enabled\":false}]'\n"
+          }
+        ]
       }
     },
     "/channels/{id}/wordlists": {
@@ -16295,7 +16537,34 @@
           "readOnlyHint": true,
           "destructiveHint": false,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.wordlists.retrieve(\"<id>\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.wordlists.retrieve(id=\"<id>\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->channels->wordlists->retrieve(\n    id: '<id>'\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.wordlists.retrieve(id: '<id>')\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels wordlists retrieve --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>'\n"
+          }
+        ]
       },
       "patch": {
         "operationId": "updateChannelWordlists",
@@ -16483,7 +16752,1408 @@
           "readOnlyHint": false,
           "destructiveHint": true,
           "openWorldHint": false
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.channels.wordlists.update(\"<id>\", {\n    wordlists: [\n      {\n        wordlistId: \"clx8k2v0e000308l4b1yq9n2c\",\n        enabled: true,\n        type: \"BLOCK_LIST\",\n        mask: \"***\",\n      },\n    ],\n  });\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.channels.wordlists.update(id=\"<id>\", wordlists=[\n        {\n            \"wordlist_id\": \"clx8k2v0e000308l4b1yq9n2c\",\n            \"enabled\": True,\n            \"type\": \"BLOCK_LIST\",\n            \"mask\": \"***\",\n        },\n    ])\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n$body = new Operations\\UpdateChannelWordlistsRequestBody(\n    wordlists: [\n        new Operations\\Wordlist(\n            wordlistId: 'clx8k2v0e000308l4b1yq9n2c',\n            enabled: true,\n            type: Operations\\UpdateChannelWordlistsType::BlockList,\n            mask: '***',\n        ),\n    ],\n);\n\n$response = $sdk->channels->wordlists->update(\n    id: '<id>',\n    body: $body\n\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.channels.wordlists.update(id: '<id>', body: Models::Operations::UpdateChannelWordlistsRequestBody.new(\n  wordlists: [\n    Models::Operations::Wordlist.new(\n      wordlist_id: 'clx8k2v0e000308l4b1yq9n2c',\n      enabled: true,\n      type: Models::Operations::UpdateChannelWordlistsType::BLOCK_LIST,\n      mask: '***'\n    ),\n  ]\n))\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi channels wordlists update --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --wordlists '[{\"wordlistId\":\"clx8k2v0e000308l4b1yq9n2c\",\"enabled\":true,\"type\":\"BLOCK_LIST\",\"mask\":\"***\"}]'\n"
+          }
+        ]
+      }
+    },
+    "/channels/{id}/rules": {
+      "get": {
+        "operationId": "listRules",
+        "summary": "List rules",
+        "description": "List a channel's rules in the order they run. Rules turn policy results into the action content gets (`allow`, `review` or `reject`). A rule with a `warning` reads a field the channel does not have, so those conditions never match. Needs the `channels:read` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the channel."
+            },
+            "required": true,
+            "description": "The ID of the channel."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "description": "Page number, starting at 1.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "default": 20,
+              "description": "Number of items per page. Maximum 100.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rules retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Rule"
+                      },
+                      "description": "The items on this page."
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "pagination"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "list",
+        "x-speakeasy-mcp": {
+          "title": "List rules",
+          "scopes": [
+            "read"
+          ],
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "x-speakeasy-pagination": {
+          "type": "offsetLimit",
+          "inputs": [
+            {
+              "name": "page",
+              "in": "parameters",
+              "type": "page"
+            },
+            {
+              "name": "pageSize",
+              "in": "parameters",
+              "type": "limit"
+            }
+          ],
+          "outputs": {
+            "results": "$.data",
+            "numPages": "$.pagination.totalPages"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.list(\"<id>\");\n\n  for await (const page of result) {\n    console.log(page);\n  }\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.list(id=\"<id>\", page=1, page_size=20)\n\n    while res is not None:\n        # Handle items\n\n        res = res.next()\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$responses = $sdk->rules->list(\n    id: '<id>',\n    page: 1,\n    pageSize: 20\n\n);\n\n\nforeach ($responses as $response) {\n    if ($response->statusCode === 200) {\n        // handle response\n    }\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.list(id: '<id>', page: 1, page_size: 20)\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules list --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --page 1 --page-size 20\n"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createRule",
+        "summary": "Create a rule",
+        "description": "Add a rule to a channel. Get the rule fields first: each condition's `field` must be one of them, with an operator it takes and a value it can have. Try a rule with Simulate rules before you create it. Without a `priority` the rule runs after the channel's other rules. Needs the `channels:write` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the channel."
+            },
+            "required": true,
+            "description": "The ID of the channel."
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "Names the rule; results show `rule:<key>` in `recommendation.reason_codes` when it decides. Unique in the channel. Defaults to the name in lowercase with dashes."
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "A short name, for example \"Reject severe toxicity\"."
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "One sentence on what the rule is for."
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "The order rules run in: lower runs first. Defaults to after the channel's other rules."
+                  },
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the rule runs. Defaults to true."
+                  },
+                  "conditions": {
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "type": "array",
+                    "items": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RuleCondition"
+                      }
+                    },
+                    "description": "The conditions, as one group: every condition in it must match (AND). Write it as a list in a list: `[[{ \"field\": \"policy.toxicity.score\", \"operator\": \"gte\", \"value\": 0.9 }]]`. For \"this or that\", make one rule for each."
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "review",
+                      "allow",
+                      "reject"
+                    ],
+                    "description": "What content gets when the rule matches: `allow`, `review` or `reject`."
+                  }
+                },
+                "required": [
+                  "name",
+                  "conditions",
+                  "action"
+                ]
+              },
+              "example": {
+                "name": "Reject severe toxicity",
+                "conditions": [
+                  [
+                    {
+                      "field": "policy.toxicity.score",
+                      "operator": "gte",
+                      "value": 0.9
+                    }
+                  ]
+                ],
+                "action": "reject"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rule created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "create",
+        "x-speakeasy-mcp": {
+          "title": "Create a rule",
+          "scopes": [
+            "write"
+          ],
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.create(\"<id>\", {\n    name: \"Reject severe toxicity\",\n    conditions: [\n      [\n        {\n          field: \"policy.toxicity.score\",\n          operator: \"gte\",\n          value: 0.9,\n        },\n      ],\n    ],\n    action: \"reject\",\n  });\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.create(id=\"<id>\", name=\"Reject severe toxicity\", conditions=[\n        [\n            {\n                \"field\": \"policy.toxicity.score\",\n                \"operator\": \"gte\",\n                \"value\": 0.9,\n            },\n        ],\n    ], action=\"reject\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Components;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n$body = new Operations\\CreateRuleRequestBody(\n    name: 'Reject severe toxicity',\n    conditions: [\n        [\n            new Components\\RuleCondition(\n                field: 'policy.toxicity.score',\n                operator: Components\\RuleConditionOperator::Gte,\n                value: 0.9,\n            ),\n        ],\n    ],\n    action: Operations\\CreateRuleAction::Reject,\n);\n\n$response = $sdk->rules->create(\n    id: '<id>',\n    body: $body\n\n);\n\nif ($response->rule !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.create(id: '<id>', body: Models::Operations::CreateRuleRequestBody.new(\n  name: 'Reject severe toxicity',\n  conditions: [\n    [\n      Models::Components::RuleCondition.new(\n        field: 'policy.toxicity.score',\n        operator: Models::Components::RuleConditionOperator::GTE,\n        value: 0.9\n      ),\n    ],\n  ],\n  action: Models::Operations::CreateRuleAction::REJECT\n))\n\nunless res.rule.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules create --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --name 'Reject severe toxicity' --conditions '[[{\"field\":\"policy.toxicity.score\",\"operator\":\"gte\",\"value\":0.9}]]' --action reject\n"
+          }
+        ]
+      }
+    },
+    "/rules/{id}": {
+      "get": {
+        "operationId": "getRule",
+        "summary": "Get a rule",
+        "description": "Get a rule by ID. Needs the `channels:read` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the rule."
+            },
+            "required": true,
+            "description": "The ID of the rule."
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rule retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rule"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "retrieve",
+        "x-speakeasy-mcp": {
+          "title": "Get a rule",
+          "scopes": [
+            "read"
+          ],
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.retrieve(\"<id>\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.retrieve(id=\"<id>\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->rules->retrieve(\n    id: '<id>'\n);\n\nif ($response->rule !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.retrieve(id: '<id>')\n\nunless res.rule.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules retrieve --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>'\n"
+          }
+        ]
+      },
+      "put": {
+        "operationId": "updateRule",
+        "summary": "Update a rule",
+        "description": "Change a rule. Fields you leave out keep their value; the `key` never changes. `enabled: false` turns the rule off and keeps it. New conditions are checked like in Create a rule. Needs the `channels:write` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the rule. Its `key` does not change: past results name the rule by it."
+            },
+            "required": true,
+            "description": "The ID of the rule. Its `key` does not change: past results name the rule by it."
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "A short name, for example \"Reject severe toxicity\"."
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "One sentence on what the rule is for."
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "The order rules run in: lower runs first."
+                  },
+                  "enabled": {
+                    "description": "False turns the rule off and keeps it. Delete a rule to remove it.",
+                    "type": "boolean"
+                  },
+                  "conditions": {
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "type": "array",
+                    "items": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RuleCondition"
+                      }
+                    },
+                    "description": "The conditions, as one group: every condition in it must match (AND). Write it as a list in a list: `[[{ \"field\": \"policy.toxicity.score\", \"operator\": \"gte\", \"value\": 0.9 }]]`. For \"this or that\", make one rule for each."
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "review",
+                      "allow",
+                      "reject"
+                    ],
+                    "description": "What content gets when the rule matches: `allow`, `review` or `reject`."
+                  }
+                }
+              },
+              "example": {
+                "enabled": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rule updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "update",
+        "x-speakeasy-mcp": {
+          "title": "Update a rule",
+          "scopes": [
+            "destructive"
+          ],
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.update(\"<id>\", {\n    enabled: false,\n  });\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.update(id=\"<id>\", enabled=False)\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n$body = new Operations\\UpdateRuleRequestBody(\n    enabled: false,\n);\n\n$response = $sdk->rules->update(\n    id: '<id>',\n    body: $body\n\n);\n\nif ($response->rule !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.update(id: '<id>', body: Models::Operations::UpdateRuleRequestBody.new(\n  enabled: false\n))\n\nunless res.rule.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules update --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --enabled=false\n"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteRule",
+        "summary": "Delete a rule",
+        "description": "Delete a rule. To stop a rule but keep it, set `enabled: false` with Update a rule. Needs the `channels:write` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the rule."
+            },
+            "required": true,
+            "description": "The ID of the rule."
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rule deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "boolean",
+                      "description": "Whether the rule was deleted."
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "The ID of the rule."
+                    }
+                  },
+                  "required": [
+                    "deleted",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "delete",
+        "x-speakeasy-mcp": {
+          "title": "Delete a rule",
+          "scopes": [
+            "destructive"
+          ],
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.delete(\"<id>\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.delete(id=\"<id>\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->rules->delete(\n    id: '<id>'\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.delete(id: '<id>')\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules delete --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>'\n"
+          }
+        ]
+      }
+    },
+    "/channels/{id}/rules/fields": {
+      "get": {
+        "operationId": "getRuleFields",
+        "summary": "Get rule fields",
+        "description": "List what a rule condition on this channel can read: each policy's flagged, detected and score fields (and sub-labels), author trust level and status, severity, insights and casebook signals. The policy fields follow the channel's policies, so turn a policy on before a rule reads it. Needs the `channels:read` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the channel."
+            },
+            "required": true,
+            "description": "The ID of the channel."
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rule fields retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RuleField"
+                      },
+                      "description": "The fields a rule condition on this channel can read. They follow the channel's policies."
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "fields",
+        "x-speakeasy-mcp": {
+          "title": "Get rule fields",
+          "scopes": [
+            "read"
+          ],
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.fields(\"<id>\");\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.fields(id=\"<id>\")\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n\n\n$response = $sdk->rules->fields(\n    id: '<id>'\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.fields(id: '<id>')\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules fields --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>'\n"
+          }
+        ]
+      }
+    },
+    "/channels/{id}/rules/simulate": {
+      "post": {
+        "operationId": "simulateRules",
+        "summary": "Simulate rules",
+        "description": "Run a set of rules over the channel's recent requests and compare the actions with what those requests got. Nothing is saved. The rules are checked like in Create a rule, so a mistake fails here. Use it to check a rule before you create or change it. Needs the `channels:read` permission.",
+        "tags": [
+          "Rules"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "The ID of the channel."
+            },
+            "required": true,
+            "description": "The ID of the channel."
+          },
+          {
+            "in": "header",
+            "name": "Project-Id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.",
+            "x-speakeasy-name-override": "projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "description": "A short name, for example \"Reject severe toxicity\"."
+                        },
+                        "priority": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "The order rules run in: lower runs first."
+                        },
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "conditions": {
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "type": "array",
+                          "items": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/RuleCondition"
+                            }
+                          },
+                          "description": "The conditions, as one group: every condition in it must match (AND). Write it as a list in a list: `[[{ \"field\": \"policy.toxicity.score\", \"operator\": \"gte\", \"value\": 0.9 }]]`. For \"this or that\", make one rule for each."
+                        },
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "review",
+                            "allow",
+                            "reject"
+                          ],
+                          "description": "What content gets when the rule matches: `allow`, `review` or `reject`."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "conditions",
+                        "action"
+                      ]
+                    },
+                    "description": "The full set of rules to try, in place of the channel's rules. To try one new rule, send the channel's current rules plus the new one."
+                  },
+                  "evaluationMode": {
+                    "description": "How the rules combine. Defaults to the channel's `ruleEvaluationMode`.",
+                    "type": "string",
+                    "enum": [
+                      "MOST_RESTRICTIVE",
+                      "FIRST_MATCH"
+                    ]
+                  }
+                },
+                "required": [
+                  "rules"
+                ]
+              },
+              "example": {
+                "rules": [
+                  {
+                    "name": "Reject severe toxicity",
+                    "conditions": [
+                      [
+                        {
+                          "field": "policy.toxicity.score",
+                          "operator": "gte",
+                          "value": 0.9
+                        }
+                      ]
+                    ],
+                    "action": "reject"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "actual": {
+                      "type": "object",
+                      "properties": {
+                        "allow": {
+                          "type": "integer"
+                        },
+                        "review": {
+                          "type": "integer"
+                        },
+                        "reject": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "allow",
+                        "review",
+                        "reject"
+                      ],
+                      "additionalProperties": false,
+                      "description": "What the sample got from the rules the channel ran at the time."
+                    },
+                    "simulated": {
+                      "type": "object",
+                      "properties": {
+                        "allow": {
+                          "type": "integer"
+                        },
+                        "review": {
+                          "type": "integer"
+                        },
+                        "reject": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "allow",
+                        "review",
+                        "reject"
+                      ],
+                      "additionalProperties": false,
+                      "description": "What the sample would get from the rules you sent."
+                    },
+                    "sampleSize": {
+                      "type": "integer",
+                      "description": "How many of the channel's recent requests were checked. 0 when it has none."
+                    },
+                    "timeRange": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "When the sampled requests were made."
+                    }
+                  },
+                  "required": [
+                    "actual",
+                    "simulated",
+                    "sampleSize",
+                    "timeRange"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Retry after the number of seconds in the `Retry-After` header.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitError"
+                }
+              }
+            }
+          }
+        },
+        "x-speakeasy-group": "rules",
+        "x-speakeasy-name-override": "simulate",
+        "x-speakeasy-mcp": {
+          "title": "Simulate rules",
+          "scopes": [
+            "write"
+          ],
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "x-codeSamples": [
+          {
+            "lang": "typescript",
+            "label": "TypeScript",
+            "source": "import { ModerationApi } from \"@moderation-api/sdk\";\n\nconst moderationApi = new ModerationApi({\n  secretKey: process.env[\"MODAPI_SECRET_KEY\"] ?? \"\",\n});\n\nasync function run() {\n  const result = await moderationApi.rules.simulate(\"<id>\", {\n    rules: [\n      {\n        name: \"Reject severe toxicity\",\n        conditions: [\n          [\n            {\n              field: \"policy.toxicity.score\",\n              operator: \"gte\",\n              value: 0.9,\n            },\n          ],\n        ],\n        action: \"reject\",\n      },\n    ],\n  });\n\n  console.log(result);\n}\n\nrun();\n"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nfrom moderation_api import ModerationAPI\n\n\nwith ModerationAPI(\n    secret_key=os.environ[\"MODAPI_SECRET_KEY\"],\n) as moderation_api:\n\n    res = moderation_api.rules.simulate(id=\"<id>\", rules=[\n        {\n            \"name\": \"Reject severe toxicity\",\n            \"conditions\": [\n                [\n                    {\n                        \"field\": \"policy.toxicity.score\",\n                        \"operator\": \"gte\",\n                        \"value\": 0.9,\n                    },\n                ],\n            ],\n            \"action\": \"reject\",\n        },\n    ])\n\n    # Handle response\n    print(res)\n"
+          },
+          {
+            "lang": "php",
+            "label": "PHP",
+            "source": "declare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse ModerationApi;\nuse ModerationApi\\Models\\Components;\nuse ModerationApi\\Models\\Operations;\n\n$sdk = ModerationApi\\ModerationApi::builder()\n    ->setSecurity(\n        getenv('MODAPI_SECRET_KEY')\n    )\n    ->build();\n\n$body = new Operations\\SimulateRulesRequestBody(\n    rules: [\n        new Operations\\SimulateRulesRule(\n            name: 'Reject severe toxicity',\n            conditions: [\n                [\n                    new Components\\RuleCondition(\n                        field: 'policy.toxicity.score',\n                        operator: Components\\RuleConditionOperator::Gte,\n                        value: 0.9,\n                    ),\n                ],\n            ],\n            action: Operations\\SimulateRulesAction::Reject,\n        ),\n    ],\n);\n\n$response = $sdk->rules->simulate(\n    id: '<id>',\n    body: $body\n\n);\n\nif ($response->object !== null) {\n    // handle response\n}\n"
+          },
+          {
+            "lang": "ruby",
+            "label": "Ruby",
+            "source": "require 'moderation_api'\n\nModels = ::ModerationApi::Models\ns = ::ModerationApi::ModerationApi.new(\n  secret_key: ENV.fetch('MODAPI_SECRET_KEY')\n)\nres = s.rules.simulate(id: '<id>', body: Models::Operations::SimulateRulesRequestBody.new(\n  rules: [\n    Models::Operations::SimulateRulesRule.new(\n      name: 'Reject severe toxicity',\n      conditions: [\n        [\n          Models::Components::RuleCondition.new(\n            field: 'policy.toxicity.score',\n            operator: Models::Components::RuleConditionOperator::GTE,\n            value: 0.9\n          ),\n        ],\n      ],\n      action: Models::Operations::SimulateRulesAction::REJECT\n    ),\n  ]\n))\n\nunless res.object.nil?\n  # handle response\nend\n"
+          },
+          {
+            "lang": "bash",
+            "label": "CLI",
+            "source": "modapi rules simulate --secret-key \"$MODAPI_SECRET_KEY\" --id '<id>' --rules '[{\"name\":\"Reject severe toxicity\",\"conditions\":[[{\"field\":\"policy.toxicity.score\",\"operator\":\"gte\",\"value\":0.9}]],\"action\":\"reject\"}]'\n"
+          }
+        ]
       }
     },
     "/stream": {
@@ -16588,6 +18258,58 @@
   },
   "components": {
     "schemas": {
+      "RuleCondition": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the condition reads: a field from Get rule fields, for example `policy.toxicity.score` or `author.trust_level`."
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "eq",
+              "neq",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "in",
+              "not_in"
+            ],
+            "description": "How to compare. The field's `operators` in Get rule fields lists the ones it takes."
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            ],
+            "description": "The value to compare with. Scores are 0 to 1, so 80% is `0.8`; fields with `format: integer` are plain counts. Use a list with `in` and `not_in`."
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ]
+      },
       "PublicAuthor": {
         "type": "object",
         "properties": {
@@ -17666,6 +19388,55 @@
             "type": "boolean",
             "description": "Whether frames are spread evenly across the whole video."
           },
+          "ruleEvaluationMode": {
+            "type": "string",
+            "enum": [
+              "MOST_RESTRICTIVE",
+              "FIRST_MATCH"
+            ],
+            "description": "`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."
+          },
+          "ruleDefaultAction": {
+            "type": "string",
+            "enum": [
+              "review",
+              "allow",
+              "reject"
+            ],
+            "description": "The action when no rule matches."
+          },
+          "severityTriageEnabled": {
+            "type": "boolean",
+            "description": "Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`."
+          },
+          "severityThresholdReview": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The severity score (0 to 100) at which content goes to review."
+          },
+          "severityThresholdBlock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The severity score (0 to 100) at which content is rejected."
+          },
+          "casebookRuleEnabled": {
+            "type": "boolean",
+            "description": "Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook."
+          },
+          "casebookRulePosition": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage."
+          },
           "createdAt": {
             "description": "When the channel was created.",
             "type": "string"
@@ -17695,6 +19466,13 @@
           "frameCaptureInterval",
           "maxFramesPerVideo",
           "spreadFrames",
+          "ruleEvaluationMode",
+          "ruleDefaultAction",
+          "severityTriageEnabled",
+          "severityThresholdReview",
+          "severityThresholdBlock",
+          "casebookRuleEnabled",
+          "casebookRulePosition",
           "createdAt",
           "updatedAt"
         ],
@@ -17876,6 +19654,217 @@
           "type",
           "mask",
           "threshold"
+        ],
+        "additionalProperties": false
+      },
+      "Rule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the rule."
+          },
+          "channelId": {
+            "type": "string",
+            "description": "The ID of the channel the rule is on."
+          },
+          "key": {
+            "type": "string",
+            "description": "Names the rule. Unique in the channel. When the rule decides, results show `rule:<key>` in `recommendation.reason_codes`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The order rules run in: lower runs first."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the rule runs. A rule that is off is kept."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "operator": {
+                    "type": "string",
+                    "enum": [
+                      "eq",
+                      "neq",
+                      "gt",
+                      "gte",
+                      "lt",
+                      "lte",
+                      "in",
+                      "not_in",
+                      "exists"
+                    ]
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "operator",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "description": "The conditions, as a list of groups. Every condition in a group must match (AND); the rule matches when any group matches (OR)."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "review",
+              "allow",
+              "reject"
+            ],
+            "description": "What content gets when the rule matches: `allow`, `review` or `reject`."
+          },
+          "warning": {
+            "description": "Set when the rule reads fields the channel does not have, for example a policy that is off. Those conditions never match.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "channelId",
+          "key",
+          "name",
+          "description",
+          "priority",
+          "enabled",
+          "conditions",
+          "action",
+          "warning",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "RuleField": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "The value for `field` in a condition."
+          },
+          "label": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "description": "What the field belongs to, for example a policy or \"Author\"."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "boolean",
+              "number",
+              "string",
+              "enum",
+              "ordinal_enum"
+            ],
+            "description": "The kind of value. Numbers are 0 to 1 scores unless `format` is `integer`."
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "integer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`integer` for plain counts, such as days or redirects."
+          },
+          "operators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "eq",
+                "neq",
+                "gt",
+                "gte",
+                "lt",
+                "lte",
+                "in",
+                "not_in"
+              ]
+            },
+            "description": "The operators this field takes."
+          },
+          "values": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For enums: the values the field can have."
+          }
+        },
+        "required": [
+          "field",
+          "label",
+          "group",
+          "type",
+          "format",
+          "operators",
+          "values"
         ],
         "additionalProperties": false
       },
@@ -19547,6 +21536,1066 @@
           }
         }
       },
+      "CampaignPausedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign.paused",
+            "description": "The event type.",
+            "example": "campaign.paused"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaign"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign.paused",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "id": "CD4MK7R",
+              "brandId": "BX2PL9Q",
+              "accountId": "acct_123",
+              "subAccountId": null,
+              "name": "Appointment reminders",
+              "useCase": "CUSTOMER_CARE",
+              "description": "Appointment reminders for patients of Marlowe Dental Care.",
+              "registeredBrandNames": [
+                "Marlowe Dental Care"
+              ],
+              "websites": [
+                "marlowedental.example"
+              ],
+              "sampleMessages": [
+                "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+              ],
+              "declared": {
+                "links": true,
+                "phoneNumbers": false,
+                "lending": false,
+                "ageGated": false
+              },
+              "status": "paused",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "updatedAt": "2026-11-30T12:00:00.000Z"
+            }
+          }
+        }
+      },
+      "PublicCampaign": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Your ID for the campaign."
+          },
+          "brandId": {
+            "description": "Your ID for the brand that owns the campaign.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accountId": {
+            "description": "The ID of the account.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subAccountId": {
+            "description": "The ID of the sub-account.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "The name of the campaign.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "useCase": {
+            "description": "The registered use case.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "What the campaign is for, as registered.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "registeredBrandNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The brand names in the registration."
+          },
+          "websites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The websites in the registration."
+          },
+          "sampleMessages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The sample messages in the registration."
+          },
+          "declared": {
+            "type": "object",
+            "properties": {
+              "links": {
+                "description": "The campaign sends links.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "phoneNumbers": {
+                "description": "The campaign sends phone numbers.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "lending": {
+                "description": "The campaign sends loan offers.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "ageGated": {
+                "description": "The campaign sends age-gated content.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "links",
+              "phoneNumbers",
+              "lending",
+              "ageGated"
+            ],
+            "additionalProperties": false,
+            "description": "What the registration declared about the content. `null` means not known."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused"
+            ],
+            "description": "Whether the campaign is paused."
+          },
+          "createdAt": {
+            "description": "When the campaign was created.",
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "When the campaign was last changed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "brandId",
+          "accountId",
+          "subAccountId",
+          "name",
+          "useCase",
+          "description",
+          "registeredBrandNames",
+          "websites",
+          "sampleMessages",
+          "declared",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "CampaignResumedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign.resumed",
+            "description": "The event type.",
+            "example": "campaign.resumed"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaign"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign.resumed",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "id": "CD4MK7R",
+              "brandId": "BX2PL9Q",
+              "accountId": "acct_123",
+              "subAccountId": null,
+              "name": "Appointment reminders",
+              "useCase": "CUSTOMER_CARE",
+              "description": "Appointment reminders for patients of Marlowe Dental Care.",
+              "registeredBrandNames": [
+                "Marlowe Dental Care"
+              ],
+              "websites": [
+                "marlowedental.example"
+              ],
+              "sampleMessages": [
+                "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+              ],
+              "declared": {
+                "links": true,
+                "phoneNumbers": false,
+                "lending": false,
+                "ageGated": false
+              },
+              "status": "active",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "updatedAt": "2026-11-20T09:00:00.000Z"
+            }
+          }
+        }
+      },
+      "BrandBlockedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "brand.blocked",
+            "description": "The event type.",
+            "example": "brand.blocked"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicBrand"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "brand.blocked",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "id": "BX2PL9Q",
+              "name": "Marlowe Dental Care",
+              "status": "blocked",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "updatedAt": "2026-11-30T12:00:00.000Z"
+            }
+          }
+        }
+      },
+      "PublicBrand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Your ID for the brand."
+          },
+          "name": {
+            "description": "The name of the brand.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "blocked"
+            ],
+            "description": "Whether the brand is blocked."
+          },
+          "createdAt": {
+            "description": "When the brand was created.",
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "When the brand was last changed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "BrandEnabledEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "brand.enabled",
+            "description": "The event type.",
+            "example": "brand.enabled"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicBrand"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "brand.enabled",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "id": "BX2PL9Q",
+              "name": "Marlowe Dental Care",
+              "status": "enabled",
+              "createdAt": "2026-11-01T09:00:00.000Z",
+              "updatedAt": "2026-11-30T12:00:00.000Z"
+            }
+          }
+        }
+      },
+      "CampaignClusterNewEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign_cluster.new",
+            "description": "The event type.",
+            "example": "campaign_cluster.new"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaignClusterEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign_cluster.new",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "cluster": {
+                "id": "clu_8f2k1m",
+                "status": "pending",
+                "purpose": {
+                  "verdict": "off_purpose",
+                  "reason": "The messages offer cash loans, not appointment reminders."
+                },
+                "examples": [
+                  "Get up to $5,000 today with Quickbridge Cash. Apply: quickbridge-cash.example"
+                ],
+                "created_at": "2026-11-30T11:40:00.000Z"
+              },
+              "campaign": {
+                "id": "CD4MK7R",
+                "brandId": "BX2PL9Q",
+                "accountId": "acct_123",
+                "subAccountId": null,
+                "name": "Appointment reminders",
+                "useCase": "CUSTOMER_CARE",
+                "description": "Appointment reminders for patients of Marlowe Dental Care.",
+                "registeredBrandNames": [
+                  "Marlowe Dental Care"
+                ],
+                "websites": [
+                  "marlowedental.example"
+                ],
+                "sampleMessages": [
+                  "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                ],
+                "declared": {
+                  "links": true,
+                  "phoneNumbers": false,
+                  "lending": false,
+                  "ageGated": false
+                },
+                "status": "active",
+                "createdAt": "2026-11-01T09:00:00.000Z",
+                "updatedAt": "2026-11-20T09:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "PublicCampaignClusterEvent": {
+        "type": "object",
+        "properties": {
+          "cluster": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The ID of the cluster."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "allowed",
+                  "rejected",
+                  "baseline"
+                ],
+                "description": "`pending`: no person decided yet. `baseline`: what the campaign is expected to send."
+              },
+              "purpose": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "verdict": {
+                        "type": "string",
+                        "enum": [
+                          "on_purpose",
+                          "off_purpose"
+                        ]
+                      },
+                      "reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "verdict",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "What the check found when it compared the messages with the purpose of the campaign. `null`: not checked yet."
+              },
+              "examples": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to 3 example messages of the cluster."
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "description": "When the cluster was created."
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "purpose",
+              "examples",
+              "created_at"
+            ],
+            "additionalProperties": false
+          },
+          "campaign": {
+            "$ref": "#/components/schemas/PublicCampaign"
+          }
+        },
+        "required": [
+          "cluster",
+          "campaign"
+        ],
+        "additionalProperties": false
+      },
+      "CampaignClusterAllowedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign_cluster.allowed",
+            "description": "The event type.",
+            "example": "campaign_cluster.allowed"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaignClusterEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign_cluster.allowed",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "cluster": {
+                "id": "clu_8f2k1m",
+                "status": "allowed",
+                "purpose": {
+                  "verdict": "off_purpose",
+                  "reason": "The messages offer cash loans, not appointment reminders."
+                },
+                "examples": [
+                  "Get up to $5,000 today with Quickbridge Cash. Apply: quickbridge-cash.example"
+                ],
+                "created_at": "2026-11-30T11:40:00.000Z"
+              },
+              "campaign": {
+                "id": "CD4MK7R",
+                "brandId": "BX2PL9Q",
+                "accountId": "acct_123",
+                "subAccountId": null,
+                "name": "Appointment reminders",
+                "useCase": "CUSTOMER_CARE",
+                "description": "Appointment reminders for patients of Marlowe Dental Care.",
+                "registeredBrandNames": [
+                  "Marlowe Dental Care"
+                ],
+                "websites": [
+                  "marlowedental.example"
+                ],
+                "sampleMessages": [
+                  "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                ],
+                "declared": {
+                  "links": true,
+                  "phoneNumbers": false,
+                  "lending": false,
+                  "ageGated": false
+                },
+                "status": "active",
+                "createdAt": "2026-11-01T09:00:00.000Z",
+                "updatedAt": "2026-11-20T09:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "CampaignClusterRejectedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign_cluster.rejected",
+            "description": "The event type.",
+            "example": "campaign_cluster.rejected"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaignClusterEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign_cluster.rejected",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "cluster": {
+                "id": "clu_8f2k1m",
+                "status": "rejected",
+                "purpose": {
+                  "verdict": "off_purpose",
+                  "reason": "The messages offer cash loans, not appointment reminders."
+                },
+                "examples": [
+                  "Get up to $5,000 today with Quickbridge Cash. Apply: quickbridge-cash.example"
+                ],
+                "created_at": "2026-11-30T11:40:00.000Z"
+              },
+              "campaign": {
+                "id": "CD4MK7R",
+                "brandId": "BX2PL9Q",
+                "accountId": "acct_123",
+                "subAccountId": null,
+                "name": "Appointment reminders",
+                "useCase": "CUSTOMER_CARE",
+                "description": "Appointment reminders for patients of Marlowe Dental Care.",
+                "registeredBrandNames": [
+                  "Marlowe Dental Care"
+                ],
+                "websites": [
+                  "marlowedental.example"
+                ],
+                "sampleMessages": [
+                  "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                ],
+                "declared": {
+                  "links": true,
+                  "phoneNumbers": false,
+                  "lending": false,
+                  "ageGated": false
+                },
+                "status": "active",
+                "createdAt": "2026-11-01T09:00:00.000Z",
+                "updatedAt": "2026-11-20T09:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "CampaignNewBrandNameEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign.new_brand_name",
+            "description": "The event type.",
+            "example": "campaign.new_brand_name"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaignBrandNameEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign.new_brand_name",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "brand_name": "Marlowe Smile Studio",
+              "match": "similar",
+              "campaign": {
+                "id": "CD4MK7R",
+                "brandId": "BX2PL9Q",
+                "accountId": "acct_123",
+                "subAccountId": null,
+                "name": "Appointment reminders",
+                "useCase": "CUSTOMER_CARE",
+                "description": "Appointment reminders for patients of Marlowe Dental Care.",
+                "registeredBrandNames": [
+                  "Marlowe Dental Care"
+                ],
+                "websites": [
+                  "marlowedental.example"
+                ],
+                "sampleMessages": [
+                  "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                ],
+                "declared": {
+                  "links": true,
+                  "phoneNumbers": false,
+                  "lending": false,
+                  "ageGated": false
+                },
+                "status": "active",
+                "createdAt": "2026-11-01T09:00:00.000Z",
+                "updatedAt": "2026-11-20T09:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "PublicCampaignBrandNameEvent": {
+        "type": "object",
+        "properties": {
+          "brand_name": {
+            "type": "string",
+            "description": "The brand name in the message."
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "similar",
+              "new"
+            ],
+            "description": "`similar`: the name is like a registered or learned name, but not a variation of it. `new`: the name has no link to a known name."
+          },
+          "campaign": {
+            "$ref": "#/components/schemas/PublicCampaign"
+          }
+        },
+        "required": [
+          "brand_name",
+          "match",
+          "campaign"
+        ],
+        "additionalProperties": false
+      },
+      "CampaignNewWebsiteEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "campaign.new_website",
+            "description": "The event type.",
+            "example": "campaign.new_website"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicCampaignWebsiteEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "campaign.new_website",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "website": "quickbridge-cash.example",
+              "campaign": {
+                "id": "CD4MK7R",
+                "brandId": "BX2PL9Q",
+                "accountId": "acct_123",
+                "subAccountId": null,
+                "name": "Appointment reminders",
+                "useCase": "CUSTOMER_CARE",
+                "description": "Appointment reminders for patients of Marlowe Dental Care.",
+                "registeredBrandNames": [
+                  "Marlowe Dental Care"
+                ],
+                "websites": [
+                  "marlowedental.example"
+                ],
+                "sampleMessages": [
+                  "Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."
+                ],
+                "declared": {
+                  "links": true,
+                  "phoneNumbers": false,
+                  "lending": false,
+                  "ageGated": false
+                },
+                "status": "active",
+                "createdAt": "2026-11-01T09:00:00.000Z",
+                "updatedAt": "2026-11-20T09:00:00.000Z"
+              }
+            }
+          }
+        }
+      },
+      "PublicCampaignWebsiteEvent": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "description": "The website that a link in the message goes to."
+          },
+          "campaign": {
+            "$ref": "#/components/schemas/PublicCampaign"
+          }
+        },
+        "required": [
+          "website",
+          "campaign"
+        ],
+        "additionalProperties": false
+      },
       "WebhookEvent": {
         "title": "WebhookEvent",
         "description": "Discriminated union of every v2 webhook event. Switch on `type` to narrow to a specific event shape.",
@@ -19580,6 +22629,33 @@
           },
           {
             "$ref": "#/components/schemas/QueueItemAllowedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignPausedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignResumedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BrandBlockedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BrandEnabledEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignClusterNewEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignClusterAllowedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignClusterRejectedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignNewBrandNameEvent"
+          },
+          {
+            "$ref": "#/components/schemas/CampaignNewWebsiteEvent"
           }
         ],
         "discriminator": {
@@ -19594,7 +22670,16 @@
             "queue_item.resolved": "#/components/schemas/QueueItemCompletedEvent",
             "queue_item.action": "#/components/schemas/QueueItemActionEvent",
             "queue_item.rejected": "#/components/schemas/QueueItemRejectedEvent",
-            "queue_item.allowed": "#/components/schemas/QueueItemAllowedEvent"
+            "queue_item.allowed": "#/components/schemas/QueueItemAllowedEvent",
+            "campaign.paused": "#/components/schemas/CampaignPausedEvent",
+            "campaign.resumed": "#/components/schemas/CampaignResumedEvent",
+            "brand.blocked": "#/components/schemas/BrandBlockedEvent",
+            "brand.enabled": "#/components/schemas/BrandEnabledEvent",
+            "campaign_cluster.new": "#/components/schemas/CampaignClusterNewEvent",
+            "campaign_cluster.allowed": "#/components/schemas/CampaignClusterAllowedEvent",
+            "campaign_cluster.rejected": "#/components/schemas/CampaignClusterRejectedEvent",
+            "campaign.new_brand_name": "#/components/schemas/CampaignNewBrandNameEvent",
+            "campaign.new_website": "#/components/schemas/CampaignNewWebsiteEvent"
           }
         }
       },
@@ -19972,12 +23057,13 @@
             "type": "string",
             "enum": [
               "invalid_request",
+              "rule_key_taken",
               "project_id_required",
               "project_name_ambiguous",
               "validation_failed"
             ],
             "x-speakeasy-unknown-values": "allow",
-            "description": "Exactly what went wrong. Stable; safe to branch on. New codes may be added.\n\n- `invalid_request`: A parameter is invalid. `message` says which one.\n- `project_id_required`: An organization key called a project endpoint without naming the project in `Project-Id`, and the key reaches more than one project. `message` lists the projects it reaches.\n- `project_name_ambiguous`: The name in `Project-Id` fits more than one project the key reaches. `message` lists them; name the project by ID instead.\n- `validation_failed`: The request body does not match the schema. `issues` lists each problem with its `path`.",
+            "description": "Exactly what went wrong. Stable; safe to branch on. New codes may be added.\n\n- `invalid_request`: A parameter is invalid. `message` says which one.\n- `rule_key_taken`: The channel already has a rule with this key.\n- `project_id_required`: An organization key called a project endpoint without naming the project in `Project-Id`, and the key reaches more than one project. `message` lists the projects it reaches.\n- `project_name_ambiguous`: The name in `Project-Id` fits more than one project the key reaches. `message` lists them; name the project by ID instead.\n- `validation_failed`: The request body does not match the schema. `issues` lists each problem with its `path`.",
             "example": "invalid_request"
           },
           "message": {
@@ -20139,13 +23225,14 @@
               "queue_item_not_found",
               "wordlist_not_found",
               "webhook_not_found",
+              "rule_not_found",
               "project_not_found",
               "channel_not_found",
               "campaign_not_found",
               "brand_not_found"
             ],
             "x-speakeasy-unknown-values": "allow",
-            "description": "Exactly what went wrong. Stable; safe to branch on. New codes may be added.\n\n- `resource_not_found`: The resource does not exist.\n- `action_not_found`: The action does not exist.\n- `author_not_found`: The author does not exist.\n- `queue_not_found`: The review queue does not exist.\n- `queue_item_not_found`: The queue item does not exist in the project.\n- `wordlist_not_found`: The wordlist does not exist.\n- `webhook_not_found`: The webhook does not exist.\n- `project_not_found`: The project does not exist.\n- `channel_not_found`: The channel does not exist.\n- `campaign_not_found`: The campaign does not exist.\n- `brand_not_found`: The brand does not exist.",
+            "description": "Exactly what went wrong. Stable; safe to branch on. New codes may be added.\n\n- `resource_not_found`: The resource does not exist.\n- `action_not_found`: The action does not exist.\n- `author_not_found`: The author does not exist.\n- `queue_not_found`: The review queue does not exist.\n- `queue_item_not_found`: The queue item does not exist in the project.\n- `wordlist_not_found`: The wordlist does not exist.\n- `webhook_not_found`: The webhook does not exist.\n- `rule_not_found`: The rule does not exist.\n- `project_not_found`: The project does not exist.\n- `channel_not_found`: The channel does not exist.\n- `campaign_not_found`: The campaign does not exist.\n- `brand_not_found`: The brand does not exist.",
             "example": "resource_not_found"
           },
           "message": {
@@ -20944,6 +24031,519 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/QueueItemAllowedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign.paused": {
+      "post": {
+        "operationId": "campaignPaused",
+        "summary": "A campaign was paused",
+        "description": "Fired when a person pauses a campaign in the dashboard. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignPausedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign.resumed": {
+      "post": {
+        "operationId": "campaignResumed",
+        "summary": "A campaign was made active again",
+        "description": "Fired when a person resumes a paused campaign in the dashboard. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignResumedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "brand.blocked": {
+      "post": {
+        "operationId": "brandBlocked",
+        "summary": "A brand was blocked",
+        "description": "Fired when a person blocks a brand in the dashboard. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandBlockedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "brand.enabled": {
+      "post": {
+        "operationId": "brandEnabled",
+        "summary": "A brand was enabled again",
+        "description": "Fired when a person enables a blocked brand in the dashboard. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandEnabledEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign_cluster.new": {
+      "post": {
+        "operationId": "campaignClusterNew",
+        "summary": "A campaign sends a new kind of message",
+        "description": "Fired when a new cluster of messages of a campaign waits for a person (status `pending`). Clusters that are learned as the baseline do not fire it. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignClusterNewEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign_cluster.allowed": {
+      "post": {
+        "operationId": "campaignClusterAllowed",
+        "summary": "A cluster of a campaign was allowed",
+        "description": "Fired when a person allows a cluster of messages of a campaign. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignClusterAllowedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign_cluster.rejected": {
+      "post": {
+        "operationId": "campaignClusterRejected",
+        "summary": "A cluster of a campaign was rejected",
+        "description": "Fired when a person rejects a cluster of messages of a campaign. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignClusterRejectedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign.new_brand_name": {
+      "post": {
+        "operationId": "campaignNewBrandName",
+        "summary": "A campaign sends with a brand name it did not register",
+        "description": "Fired the first time a message of a campaign names a sender that is not registered and not learned. `match` says if the name is `similar` to a known name or `new`. Fires once for each name and campaign in 30 days. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignNewBrandNameEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "campaign.new_website": {
+      "post": {
+        "operationId": "campaignNewWebsite",
+        "summary": "A campaign links to a website it did not register",
+        "description": "Fired the first time a message of a campaign links to a website that is not registered and not learned. Only for campaigns whose links are checked. Fires once for each website and campaign in 30 days. Campaign add-on only.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignNewWebsiteEvent"
               }
             }
           }

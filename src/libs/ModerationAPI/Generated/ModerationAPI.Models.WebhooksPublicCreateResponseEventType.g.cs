@@ -35,6 +35,42 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        BrandBlocked,
+        /// <summary>
+        ///
+        /// </summary>
+        BrandEnabled,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterAllowed,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterNew,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterRejected,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignNewBrandName,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignNewWebsite,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignPaused,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignResumed,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemAction,
         /// <summary>
         ///
@@ -72,6 +108,15 @@ namespace ModerationAPI
                 WebhooksPublicCreateResponseEventType.AuthorTrustLevelChanged => "AUTHOR_TRUST_LEVEL_CHANGED",
                 WebhooksPublicCreateResponseEventType.AuthorUnblocked => "AUTHOR_UNBLOCKED",
                 WebhooksPublicCreateResponseEventType.AuthorUpdated => "AUTHOR_UPDATED",
+                WebhooksPublicCreateResponseEventType.BrandBlocked => "BRAND_BLOCKED",
+                WebhooksPublicCreateResponseEventType.BrandEnabled => "BRAND_ENABLED",
+                WebhooksPublicCreateResponseEventType.CampaignClusterAllowed => "CAMPAIGN_CLUSTER_ALLOWED",
+                WebhooksPublicCreateResponseEventType.CampaignClusterNew => "CAMPAIGN_CLUSTER_NEW",
+                WebhooksPublicCreateResponseEventType.CampaignClusterRejected => "CAMPAIGN_CLUSTER_REJECTED",
+                WebhooksPublicCreateResponseEventType.CampaignNewBrandName => "CAMPAIGN_NEW_BRAND_NAME",
+                WebhooksPublicCreateResponseEventType.CampaignNewWebsite => "CAMPAIGN_NEW_WEBSITE",
+                WebhooksPublicCreateResponseEventType.CampaignPaused => "CAMPAIGN_PAUSED",
+                WebhooksPublicCreateResponseEventType.CampaignResumed => "CAMPAIGN_RESUMED",
                 WebhooksPublicCreateResponseEventType.QueueItemAction => "QUEUE_ITEM_ACTION",
                 WebhooksPublicCreateResponseEventType.QueueItemAllowed => "QUEUE_ITEM_ALLOWED",
                 WebhooksPublicCreateResponseEventType.QueueItemCompleted => "QUEUE_ITEM_COMPLETED",
@@ -93,6 +138,15 @@ namespace ModerationAPI
                 "AUTHOR_TRUST_LEVEL_CHANGED" => WebhooksPublicCreateResponseEventType.AuthorTrustLevelChanged,
                 "AUTHOR_UNBLOCKED" => WebhooksPublicCreateResponseEventType.AuthorUnblocked,
                 "AUTHOR_UPDATED" => WebhooksPublicCreateResponseEventType.AuthorUpdated,
+                "BRAND_BLOCKED" => WebhooksPublicCreateResponseEventType.BrandBlocked,
+                "BRAND_ENABLED" => WebhooksPublicCreateResponseEventType.BrandEnabled,
+                "CAMPAIGN_CLUSTER_ALLOWED" => WebhooksPublicCreateResponseEventType.CampaignClusterAllowed,
+                "CAMPAIGN_CLUSTER_NEW" => WebhooksPublicCreateResponseEventType.CampaignClusterNew,
+                "CAMPAIGN_CLUSTER_REJECTED" => WebhooksPublicCreateResponseEventType.CampaignClusterRejected,
+                "CAMPAIGN_NEW_BRAND_NAME" => WebhooksPublicCreateResponseEventType.CampaignNewBrandName,
+                "CAMPAIGN_NEW_WEBSITE" => WebhooksPublicCreateResponseEventType.CampaignNewWebsite,
+                "CAMPAIGN_PAUSED" => WebhooksPublicCreateResponseEventType.CampaignPaused,
+                "CAMPAIGN_RESUMED" => WebhooksPublicCreateResponseEventType.CampaignResumed,
                 "QUEUE_ITEM_ACTION" => WebhooksPublicCreateResponseEventType.QueueItemAction,
                 "QUEUE_ITEM_ALLOWED" => WebhooksPublicCreateResponseEventType.QueueItemAllowed,
                 "QUEUE_ITEM_COMPLETED" => WebhooksPublicCreateResponseEventType.QueueItemCompleted,

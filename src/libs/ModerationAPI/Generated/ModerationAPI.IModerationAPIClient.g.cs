@@ -126,6 +126,11 @@ namespace ModerationAPI
         public ReviewQueuesClient ReviewQueues { get; }
 
         /// <summary>
+        ///
+        /// </summary>
+        public RulesClient Rules { get; }
+
+        /// <summary>
         /// Endpoints that receive events, and the events they receive.
         /// </summary>
         public WebhooksClient Webhooks { get; }

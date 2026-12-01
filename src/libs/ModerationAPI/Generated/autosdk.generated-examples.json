@@ -134,6 +134,39 @@
     },
     {
       "Order": 13,
+      "Title": "Create a rule",
+      "Slug": "createrule",
+      "Description": "Add a rule to a channel. Get the rule fields first: each condition\u0027s \u0060field\u0060 must be one of them, with an operator it takes and a value it can have. Try a rule with Simulate rules before you create it. Without a \u0060priority\u0060 the rule runs after the channel\u0027s other rules. Needs the \u0060channels:write\u0060 permission.",
+      "Language": "csharp",
+      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateFeedbackRequest\u003E(\n    @\u0022{\n  \u0022\u0022name\u0022\u0022: \u0022\u0022Reject severe toxicity\u0022\u0022,\n  \u0022\u0022conditions\u0022\u0022: [\n    [\n      {\n        \u0022\u0022field\u0022\u0022: \u0022\u0022policy.toxicity.score\u0022\u0022,\n        \u0022\u0022operator\u0022\u0022: \u0022\u0022gte\u0022\u0022,\n        \u0022\u0022value\u0022\u0022: 0.9\n      }\n    ]\n  ],\n  \u0022\u0022action\u0022\u0022: \u0022\u0022reject\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Feedback.CreateAsync(\n    request: request\n);",
+      "Format": "sdk",
+      "OperationId": "createRule",
+      "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    },
+    {
+      "Order": 14,
+      "Title": "Simulate rules",
+      "Slug": "simulaterules",
+      "Description": "Run a set of rules over the channel\u0027s recent requests and compare the actions with what those requests got. Nothing is saved. The rules are checked like in Create a rule, so a mistake fails here. Use it to check a rule before you create or change it. Needs the \u0060channels:read\u0060 permission.",
+      "Language": "http",
+      "Code": "### Simulate rules\n# @name simulateRules\nPOST {{host}}/channels/{{id}}/rules/simulate\nAuthorization: Bearer {{token}}\nProject-Id: {{Project-Id}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022rules\u0022: [\n    {\n      \u0022name\u0022: \u0022Reject severe toxicity\u0022,\n      \u0022conditions\u0022: [\n        [\n          {\n            \u0022field\u0022: \u0022policy.toxicity.score\u0022,\n            \u0022operator\u0022: \u0022gte\u0022,\n            \u0022value\u0022: 0.9\n          }\n        ]\n      ],\n      \u0022action\u0022: \u0022reject\u0022\n    }\n  ]\n}\n\n## Responses\n# 200\n# Description: Simulation finished\n# Content-Type: application/json\n# 400\n# Description: Invalid input data\n# Content-Type: application/json\n# 401\n# Description: Authorization not provided\n# Content-Type: application/json\n# 403\n# Description: Insufficient access\n# Content-Type: application/json\n# 404\n# Description: Not found\n# Content-Type: application/json\n# 429\n# Description: Too many requests. Retry after the number of seconds in the \u0060Retry-After\u0060 header.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "simulateRules",
+      "Setup": null
+    },
+    {
+      "Order": 15,
+      "Title": "Update a rule",
+      "Slug": "updaterule",
+      "Description": "Change a rule. Fields you leave out keep their value; the \u0060key\u0060 never changes. \u0060enabled: false\u0060 turns the rule off and keeps it. New conditions are checked like in Create a rule. Needs the \u0060channels:write\u0060 permission.",
+      "Language": "http",
+      "Code": "### Update a rule\n# @name updateRule\nPUT {{host}}/rules/{{id}}\nAuthorization: Bearer {{token}}\nProject-Id: {{Project-Id}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022enabled\u0022: false\n}\n\n## Responses\n# 200\n# Description: Rule updated successfully\n# Content-Type: application/json\n# 400\n# Description: Invalid input data\n# Content-Type: application/json\n# 401\n# Description: Authorization not provided\n# Content-Type: application/json\n# 403\n# Description: Insufficient access\n# Content-Type: application/json\n# 404\n# Description: Not found\n# Content-Type: application/json\n# 429\n# Description: Too many requests. Retry after the number of seconds in the \u0060Retry-After\u0060 header.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "updateRule",
+      "Setup": null
+    },
+    {
+      "Order": 16,
       "Title": "Create a webhook",
       "Slug": "webhooks-publiccreate",
       "Description": "Create a webhook subscribed to one or more event types. Deliveries use the v2 envelope and are signed with the project signing secret (see the signing secret endpoint).",
@@ -144,7 +177,7 @@
       "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 14,
+      "Order": 17,
       "Title": "Add words to wordlist",
       "Slug": "wordlist-addwords",
       "Description": "Add words to an existing wordlist",
