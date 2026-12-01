@@ -15,14 +15,16 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.Channel))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelContentType), TypeInfoPropertyName = "ChannelContentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelFlaggingMode), TypeInfoPropertyName = "ChannelFlaggingMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelTranscriptionQuality), TypeInfoPropertyName = "ChannelTranscriptionQuality2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelRuleEvaluationMode), TypeInfoPropertyName = "ChannelRuleEvaluationMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelRuleDefaultAction), TypeInfoPropertyName = "ChannelRuleDefaultAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelPolicy))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelPolicyType), TypeInfoPropertyName = "ChannelPolicyType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelGuideline))]
@@ -49,6 +51,8 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestContentType), TypeInfoPropertyName = "ManagementChannelsUpdateRequestContentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestFlaggingMode), TypeInfoPropertyName = "ManagementChannelsUpdateRequestFlaggingMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestTranscriptionQuality), TypeInfoPropertyName = "ManagementChannelsUpdateRequestTranscriptionQuality2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode), TypeInfoPropertyName = "ManagementChannelsUpdateRequestRuleEvaluationMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction), TypeInfoPropertyName = "ManagementChannelsUpdateRequestRuleDefaultAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsDuplicateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateChannelPoliciesRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelPoliciesRequestPolicie>))]
@@ -80,6 +84,8 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelContentType?), TypeInfoPropertyName = "NullableChannelContentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelFlaggingMode?), TypeInfoPropertyName = "NullableChannelFlaggingMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelTranscriptionQuality?), TypeInfoPropertyName = "NullableChannelTranscriptionQuality2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelRuleEvaluationMode?), TypeInfoPropertyName = "NullableChannelRuleEvaluationMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelRuleDefaultAction?), TypeInfoPropertyName = "NullableChannelRuleDefaultAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelPolicyType?), TypeInfoPropertyName = "NullableChannelPolicyType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ChannelWordlistType?), TypeInfoPropertyName = "NullableChannelWordlistType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AnyOf<string, double?>?), TypeInfoPropertyName = "NullableAnyOfStringDouble2")]
@@ -92,6 +98,8 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestContentType?), TypeInfoPropertyName = "NullableManagementChannelsUpdateRequestContentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestFlaggingMode?), TypeInfoPropertyName = "NullableManagementChannelsUpdateRequestFlaggingMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestTranscriptionQuality?), TypeInfoPropertyName = "NullableManagementChannelsUpdateRequestTranscriptionQuality2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode?), TypeInfoPropertyName = "NullableManagementChannelsUpdateRequestRuleEvaluationMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction?), TypeInfoPropertyName = "NullableManagementChannelsUpdateRequestRuleDefaultAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateChannelWordlistsRequestWordlistType?), TypeInfoPropertyName = "NullableUpdateChannelWordlistsRequestWordlistType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpgradeChannelPolicyPolicyId?), TypeInfoPropertyName = "NullableUpgradeChannelPolicyPolicyId2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.AnyOf<string, double?>>))]
@@ -150,6 +158,8 @@ namespace ModerationAPI
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
         public static void AddConverters(global::System.Text.Json.JsonSerializerOptions options)
         {
+            options.Converters.Add(new global::ModerationAPI.JsonConverters.AnyOfJsonConverter<string, double?, bool?, global::System.Collections.Generic.IList<string>>());
+            options.Converters.Add(new global::ModerationAPI.JsonConverters.AnyOfJsonConverter<string, double?, bool?, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::ModerationAPI.JsonConverters.AnyOfJsonConverter<string, double?>());
             options.Converters.Add(new global::ModerationAPI.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
@@ -184,6 +194,14 @@ namespace ModerationAPI
                     || typeToConvert == typeof(global::ModerationAPI.ChannelTranscriptionQuality)
 
                     || typeToConvert == typeof(global::ModerationAPI.ChannelTranscriptionQuality?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ChannelRuleEvaluationMode)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ChannelRuleEvaluationMode?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ChannelRuleDefaultAction)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ChannelRuleDefaultAction?)
 
                     || typeToConvert == typeof(global::ModerationAPI.ChannelPolicyType)
 
@@ -229,6 +247,14 @@ namespace ModerationAPI
 
                     || typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestTranscriptionQuality?)
 
+                    || typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction?)
+
                     || typeToConvert == typeof(global::ModerationAPI.UpdateChannelWordlistsRequestWordlistType)
 
                     || typeToConvert == typeof(global::ModerationAPI.UpdateChannelWordlistsRequestWordlistType?)
@@ -270,6 +296,26 @@ namespace ModerationAPI
                 if (typeToConvert == typeof(global::ModerationAPI.ChannelTranscriptionQuality?))
                 {
                     return new global::ModerationAPI.JsonConverters.ChannelTranscriptionQualityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ChannelRuleEvaluationMode))
+                {
+                    return new global::ModerationAPI.JsonConverters.ChannelRuleEvaluationModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ChannelRuleEvaluationMode?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ChannelRuleEvaluationModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ChannelRuleDefaultAction))
+                {
+                    return new global::ModerationAPI.JsonConverters.ChannelRuleDefaultActionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ChannelRuleDefaultAction?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ChannelRuleDefaultActionNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::ModerationAPI.ChannelPolicyType))
@@ -380,6 +426,26 @@ namespace ModerationAPI
                 if (typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestTranscriptionQuality?))
                 {
                     return new global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestTranscriptionQualityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode))
+                {
+                    return new global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestRuleEvaluationModeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestRuleEvaluationModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction))
+                {
+                    return new global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestRuleDefaultActionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ManagementChannelsUpdateRequestRuleDefaultActionNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::ModerationAPI.UpdateChannelWordlistsRequestWordlistType))

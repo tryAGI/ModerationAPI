@@ -91,6 +91,69 @@ namespace ModerationAPI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.QueueItemAllowedEvent)}");
                 queueItemAllowed = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ModerationAPI.CampaignPausedEvent? campaignPaused = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignPaused)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignPausedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignPausedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignPausedEvent)}");
+                campaignPaused = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.CampaignResumedEvent? campaignResumed = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignResumed)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignResumedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignResumedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignResumedEvent)}");
+                campaignResumed = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.BrandBlockedEvent? brandBlocked = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.BrandBlocked)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.BrandBlockedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.BrandBlockedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.BrandBlockedEvent)}");
+                brandBlocked = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.BrandEnabledEvent? brandEnabled = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.BrandEnabled)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.BrandEnabledEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.BrandEnabledEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.BrandEnabledEvent)}");
+                brandEnabled = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.CampaignClusterNewEvent? campaignClusterNew = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignClusterNew)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignClusterNewEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignClusterNewEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignClusterNewEvent)}");
+                campaignClusterNew = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.CampaignClusterAllowedEvent? campaignClusterAllowed = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignClusterAllowed)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignClusterAllowedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignClusterAllowedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignClusterAllowedEvent)}");
+                campaignClusterAllowed = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.CampaignClusterRejectedEvent? campaignClusterRejected = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignClusterRejected)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignClusterRejectedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignClusterRejectedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignClusterRejectedEvent)}");
+                campaignClusterRejected = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.CampaignNewBrandNameEvent? campaignNewBrandName = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignNewBrandName)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignNewBrandNameEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignNewBrandNameEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignNewBrandNameEvent)}");
+                campaignNewBrandName = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.CampaignNewWebsiteEvent? campaignNewWebsite = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.CampaignNewWebsite)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignNewWebsiteEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignNewWebsiteEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.CampaignNewWebsiteEvent)}");
+                campaignNewWebsite = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::ModerationAPI.WebhookEvent(
                 discriminator?.Type,
@@ -112,7 +175,25 @@ namespace ModerationAPI.JsonConverters
 
                 queueItemRejected,
 
-                queueItemAllowed
+                queueItemAllowed,
+
+                campaignPaused,
+
+                campaignResumed,
+
+                brandBlocked,
+
+                brandEnabled,
+
+                campaignClusterNew,
+
+                campaignClusterAllowed,
+
+                campaignClusterRejected,
+
+                campaignNewBrandName,
+
+                campaignNewWebsite
                 );
 
             return __value;
@@ -186,6 +267,60 @@ namespace ModerationAPI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.QueueItemAllowedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.QueueItemAllowedEvent?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.QueueItemAllowedEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickQueueItemAllowed(), typeInfo);
+            }
+            else if (value.IsCampaignPaused)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignPausedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignPausedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignPausedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignPaused(), typeInfo);
+            }
+            else if (value.IsCampaignResumed)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignResumedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignResumedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignResumedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignResumed(), typeInfo);
+            }
+            else if (value.IsBrandBlocked)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.BrandBlockedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.BrandBlockedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.BrandBlockedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickBrandBlocked(), typeInfo);
+            }
+            else if (value.IsBrandEnabled)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.BrandEnabledEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.BrandEnabledEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.BrandEnabledEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickBrandEnabled(), typeInfo);
+            }
+            else if (value.IsCampaignClusterNew)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignClusterNewEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignClusterNewEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignClusterNewEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignClusterNew(), typeInfo);
+            }
+            else if (value.IsCampaignClusterAllowed)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignClusterAllowedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignClusterAllowedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignClusterAllowedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignClusterAllowed(), typeInfo);
+            }
+            else if (value.IsCampaignClusterRejected)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignClusterRejectedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignClusterRejectedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignClusterRejectedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignClusterRejected(), typeInfo);
+            }
+            else if (value.IsCampaignNewBrandName)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignNewBrandNameEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignNewBrandNameEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignNewBrandNameEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignNewBrandName(), typeInfo);
+            }
+            else if (value.IsCampaignNewWebsite)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.CampaignNewWebsiteEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.CampaignNewWebsiteEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.CampaignNewWebsiteEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCampaignNewWebsite(), typeInfo);
             }
         }
     }

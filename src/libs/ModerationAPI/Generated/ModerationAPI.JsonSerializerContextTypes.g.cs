@@ -38,7 +38,7 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthor? Type0 { get; set; }
+        public global::ModerationAPI.RuleCondition? Type0 { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -46,2039 +46,2387 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
-        public object? Type2 { get; set; }
+        public global::ModerationAPI.RuleConditionOperator? Type2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public double? Type3 { get; set; }
+        public global::ModerationAPI.AnyOf<string, double?, bool?, global::System.Collections.Generic.IList<string>>? Type3 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthorStatus? Type4 { get; set; }
+        public double? Type4 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthorTrustLevel? Type5 { get; set; }
+        public bool? Type5 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public bool? Type6 { get; set; }
+        public global::System.Collections.Generic.IList<string>? Type6 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthorBlock? Type7 { get; set; }
+        public global::ModerationAPI.PublicAuthor? Type7 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthorRiskEvaluation? Type8 { get; set; }
+        public object? Type8 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthorMetrics? Type9 { get; set; }
+        public global::ModerationAPI.PublicAuthorStatus? Type9 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicAuthorMetadata? Type10 { get; set; }
+        public global::ModerationAPI.PublicAuthorTrustLevel? Type10 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.Queue? Type11 { get; set; }
+        public global::ModerationAPI.PublicAuthorBlock? Type11 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueWithCounts? Type12 { get; set; }
+        public global::ModerationAPI.PublicAuthorRiskEvaluation? Type12 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? Type13 { get; set; }
+        public global::ModerationAPI.PublicAuthorMetrics? Type13 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItem? Type14 { get; set; }
+        public global::ModerationAPI.PublicAuthorMetadata? Type14 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.OneOf<global::ModerationAPI.QueueItemContentText, global::ModerationAPI.QueueItemContentImage, global::ModerationAPI.QueueItemContentVideo, global::ModerationAPI.QueueItemContentAudio, global::ModerationAPI.QueueItemContentObject>? Type15 { get; set; }
+        public global::ModerationAPI.Queue? Type15 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentText? Type16 { get; set; }
+        public global::ModerationAPI.QueueWithCounts? Type16 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentImage? Type17 { get; set; }
+        public int? Type17 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentVideo? Type18 { get; set; }
+        public global::ModerationAPI.QueueItem? Type18 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentAudio? Type19 { get; set; }
+        public global::ModerationAPI.OneOf<global::ModerationAPI.QueueItemContentText, global::ModerationAPI.QueueItemContentImage, global::ModerationAPI.QueueItemContentVideo, global::ModerationAPI.QueueItemContentAudio, global::ModerationAPI.QueueItemContentObject>? Type19 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentObject? Type20 { get; set; }
+        public global::ModerationAPI.QueueItemContentText? Type20 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentObjectDataText? Type21 { get; set; }
+        public global::ModerationAPI.QueueItemContentImage? Type21 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentObjectDataImage? Type22 { get; set; }
+        public global::ModerationAPI.QueueItemContentVideo? Type22 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentObjectDataVideo? Type23 { get; set; }
+        public global::ModerationAPI.QueueItemContentAudio? Type23 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemContentObjectDataAudio? Type24 { get; set; }
+        public global::ModerationAPI.QueueItemContentObject? Type24 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueItemLabel>? Type25 { get; set; }
+        public global::ModerationAPI.QueueItemContentObjectDataText? Type25 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemLabel? Type26 { get; set; }
+        public global::ModerationAPI.QueueItemContentObjectDataImage? Type26 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueItemLabelMatche>? Type27 { get; set; }
+        public global::ModerationAPI.QueueItemContentObjectDataVideo? Type27 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemLabelMatche? Type28 { get; set; }
+        public global::ModerationAPI.QueueItemContentObjectDataAudio? Type28 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<double>? Type29 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueItemLabel>? Type29 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<string>? Type30 { get; set; }
+        public global::ModerationAPI.QueueItemLabel? Type30 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemLabelMatcheSignals? Type31 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueItemLabelMatche>? Type31 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemLabelMatcheSignalsBrandImpersonation? Type32 { get; set; }
+        public global::ModerationAPI.QueueItemLabelMatche? Type32 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemStatus? Type33 { get; set; }
+        public global::System.Collections.Generic.IList<double>? Type33 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.Project? Type34 { get; set; }
+        public global::ModerationAPI.QueueItemLabelMatcheSignals? Type34 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ProjectGlobalFlaggingMode? Type35 { get; set; }
+        public global::ModerationAPI.QueueItemLabelMatcheSignalsBrandImpersonation? Type35 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ProjectWithKey? Type36 { get; set; }
+        public global::ModerationAPI.QueueItemStatus? Type36 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ProjectWithKeyGlobalFlaggingMode? Type37 { get; set; }
+        public global::ModerationAPI.Project? Type37 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ProjectApiKey? Type38 { get; set; }
+        public global::ModerationAPI.ProjectGlobalFlaggingMode? Type38 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.Channel? Type39 { get; set; }
+        public global::ModerationAPI.ProjectWithKey? Type39 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelContentType? Type40 { get; set; }
+        public global::ModerationAPI.ProjectWithKeyGlobalFlaggingMode? Type40 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelFlaggingMode? Type41 { get; set; }
+        public global::ModerationAPI.ProjectApiKey? Type41 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelTranscriptionQuality? Type42 { get; set; }
+        public global::ModerationAPI.Channel? Type42 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelPolicy? Type43 { get; set; }
+        public global::ModerationAPI.ChannelContentType? Type43 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelPolicyType? Type44 { get; set; }
+        public global::ModerationAPI.ChannelFlaggingMode? Type44 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelGuideline? Type45 { get; set; }
+        public global::ModerationAPI.ChannelTranscriptionQuality? Type45 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelWordlist? Type46 { get; set; }
+        public global::ModerationAPI.ChannelRuleEvaluationMode? Type46 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ChannelWordlistType? Type47 { get; set; }
+        public global::ModerationAPI.ChannelRuleDefaultAction? Type47 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorBlockedEvent? Type48 { get; set; }
+        public global::ModerationAPI.ChannelPolicy? Type48 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.DateTime? Type49 { get; set; }
+        public global::ModerationAPI.ChannelPolicyType? Type49 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorBlockedEventData? Type50 { get; set; }
+        public global::ModerationAPI.ChannelGuideline? Type50 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicActionPerformedAuthor? Type51 { get; set; }
+        public global::ModerationAPI.ChannelWordlist? Type51 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicActionPerformedAuthorQueue? Type52 { get; set; }
+        public global::ModerationAPI.ChannelWordlistType? Type52 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorUnblockedEvent? Type53 { get; set; }
+        public global::ModerationAPI.Rule? Type53 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorUnblockedEventData? Type54 { get; set; }
+        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::ModerationAPI.RuleConditionItem>>? Type54 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorSuspendedEvent? Type55 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.RuleConditionItem>? Type55 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorSuspendedEventData? Type56 { get; set; }
+        public global::ModerationAPI.RuleConditionItem? Type56 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorUpdatedEvent? Type57 { get; set; }
+        public global::ModerationAPI.RuleConditionItemOperator? Type57 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorUpdatedEventData? Type58 { get; set; }
+        public global::ModerationAPI.RuleAction? Type58 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorTrustLevelChangedEvent? Type59 { get; set; }
+        public global::ModerationAPI.RuleField? Type59 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorTrustLevelChangedEventData? Type60 { get; set; }
+        public global::ModerationAPI.RuleFieldType? Type60 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorActionEvent? Type61 { get; set; }
+        public global::ModerationAPI.RuleFieldFormat? Type61 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorActionEventData? Type62 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.RuleFieldOperator>? Type62 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemCompletedEvent? Type63 { get; set; }
+        public global::ModerationAPI.RuleFieldOperator? Type63 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemCompletedEventData? Type64 { get; set; }
+        public global::ModerationAPI.AuthorBlockedEvent? Type64 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemEvent? Type65 { get; set; }
+        public global::System.DateTime? Type65 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItem? Type66 { get; set; }
+        public global::ModerationAPI.AuthorBlockedEventData? Type66 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemEventQueue? Type67 { get; set; }
+        public global::ModerationAPI.PublicActionPerformedAuthor? Type67 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.PublicQueueItemLabelsVariant1Item>? Type68 { get; set; }
+        public global::ModerationAPI.PublicActionPerformedAuthorQueue? Type68 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemLabelsVariant1Item? Type69 { get; set; }
+        public global::ModerationAPI.AuthorUnblockedEvent? Type69 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatche>? Type70 { get; set; }
+        public global::ModerationAPI.AuthorUnblockedEventData? Type70 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatche? Type71 { get; set; }
+        public global::ModerationAPI.AuthorSuspendedEvent? Type71 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatcheSignals? Type72 { get; set; }
+        public global::ModerationAPI.AuthorSuspendedEventData? Type72 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatcheSignalsBrandImpersonation? Type73 { get; set; }
+        public global::ModerationAPI.AuthorUpdatedEvent? Type73 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentText? Type74 { get; set; }
+        public global::ModerationAPI.AuthorUpdatedEventData? Type74 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentImage? Type75 { get; set; }
+        public global::ModerationAPI.AuthorTrustLevelChangedEvent? Type75 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentVideo? Type76 { get; set; }
+        public global::ModerationAPI.AuthorTrustLevelChangedEventData? Type76 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentAudio? Type77 { get; set; }
+        public global::ModerationAPI.AuthorActionEvent? Type77 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentObject? Type78 { get; set; }
+        public global::ModerationAPI.AuthorActionEventData? Type78 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentObjectDataText? Type79 { get; set; }
+        public global::ModerationAPI.QueueItemCompletedEvent? Type79 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentObjectDataImage? Type80 { get; set; }
+        public global::ModerationAPI.QueueItemCompletedEventData? Type80 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentObjectDataVideo? Type81 { get; set; }
+        public global::ModerationAPI.PublicQueueItemEvent? Type81 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemContentObjectDataAudio? Type82 { get; set; }
+        public global::ModerationAPI.PublicQueueItem? Type82 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemClientAction? Type83 { get; set; }
+        public global::ModerationAPI.PublicQueueItemEventQueue? Type83 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemClientActionAction? Type84 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.PublicQueueItemLabelsVariant1Item>? Type84 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemClientActionBehavior? Type85 { get; set; }
+        public global::ModerationAPI.PublicQueueItemLabelsVariant1Item? Type85 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicQueueItemMetaType? Type86 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatche>? Type86 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemActionEvent? Type87 { get; set; }
+        public global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatche? Type87 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemActionEventData? Type88 { get; set; }
+        public global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatcheSignals? Type88 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicActionPerformed? Type89 { get; set; }
+        public global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatcheSignalsBrandImpersonation? Type89 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PublicActionPerformedQueue? Type90 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentText? Type90 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemRejectedEvent? Type91 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentImage? Type91 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemRejectedEventData? Type92 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentVideo? Type92 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemAllowedEvent? Type93 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentAudio? Type93 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemAllowedEventData? Type94 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentObject? Type94 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhookEvent? Type95 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentObjectDataText? Type95 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhookEventDiscriminator? Type96 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentObjectDataImage? Type96 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhookEventDiscriminatorType? Type97 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentObjectDataVideo? Type97 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStartFrame? Type98 { get; set; }
+        public global::ModerationAPI.PublicQueueItemContentObjectDataAudio? Type98 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStartFrameEvent? Type99 { get; set; }
+        public global::ModerationAPI.PublicQueueItemClientAction? Type99 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStartFrameMediaFormat? Type100 { get; set; }
+        public global::ModerationAPI.PublicQueueItemClientActionAction? Type100 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.VoiceStartFrameTrack>? Type101 { get; set; }
+        public global::ModerationAPI.PublicQueueItemClientActionBehavior? Type101 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStartFrameTrack? Type102 { get; set; }
+        public global::ModerationAPI.PublicQueueItemMetaType? Type102 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStartFrameTrackName? Type103 { get; set; }
+        public global::ModerationAPI.QueueItemActionEvent? Type103 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceMediaFrame? Type104 { get; set; }
+        public global::ModerationAPI.QueueItemActionEventData? Type104 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceMediaFrameEvent? Type105 { get; set; }
+        public global::ModerationAPI.PublicActionPerformed? Type105 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceMediaFrameMedia? Type106 { get; set; }
+        public global::ModerationAPI.PublicActionPerformedQueue? Type106 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceMediaFrameMediaTrack? Type107 { get; set; }
+        public global::ModerationAPI.QueueItemRejectedEvent? Type107 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStopFrame? Type108 { get; set; }
+        public global::ModerationAPI.QueueItemRejectedEventData? Type108 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceStopFrameEvent? Type109 { get; set; }
+        public global::ModerationAPI.QueueItemAllowedEvent? Type109 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceSessionStarted? Type110 { get; set; }
+        public global::ModerationAPI.QueueItemAllowedEventData? Type110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceSessionStartedEvent? Type111 { get; set; }
+        public global::ModerationAPI.CampaignPausedEvent? Type111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceUtteranceFinal? Type112 { get; set; }
+        public global::ModerationAPI.CampaignPausedEventData? Type112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceUtteranceFinalEvent? Type113 { get; set; }
+        public global::ModerationAPI.PublicCampaign? Type113 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceUtteranceFinalTrack? Type114 { get; set; }
+        public global::ModerationAPI.PublicCampaignDeclared? Type114 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceUtteranceFinalRecommendation? Type115 { get; set; }
+        public global::ModerationAPI.PublicCampaignStatus? Type115 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceUtteranceFinalRecommendationAction? Type116 { get; set; }
+        public global::ModerationAPI.CampaignResumedEvent? Type116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<object>? Type117 { get; set; }
+        public global::ModerationAPI.CampaignResumedEventData? Type117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceSessionEnded? Type118 { get; set; }
+        public global::ModerationAPI.BrandBlockedEvent? Type118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceSessionEndedEvent? Type119 { get; set; }
+        public global::ModerationAPI.BrandBlockedEventData? Type119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceSessionEndedStats? Type120 { get; set; }
+        public global::ModerationAPI.PublicBrand? Type120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.VoiceSessionEndedStatsActions? Type121 { get; set; }
+        public global::ModerationAPI.PublicBrandStatus? Type121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.Pagination? Type122 { get; set; }
+        public global::ModerationAPI.BrandEnabledEvent? Type122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ErrorIssue? Type123 { get; set; }
+        public global::ModerationAPI.BrandEnabledEventData? Type123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.AnyOf<string, double?>>? Type124 { get; set; }
+        public global::ModerationAPI.CampaignClusterNewEvent? Type124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AnyOf<string, double?>? Type125 { get; set; }
+        public global::ModerationAPI.CampaignClusterNewEventData? Type125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.BadRequestError? Type126 { get; set; }
+        public global::ModerationAPI.PublicCampaignClusterEvent? Type126 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.BadRequestErrorCode? Type127 { get; set; }
+        public global::ModerationAPI.PublicCampaignClusterEventCluster? Type127 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ErrorIssue>? Type128 { get; set; }
+        public global::ModerationAPI.PublicCampaignClusterEventClusterStatus? Type128 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthenticationError? Type129 { get; set; }
+        public global::ModerationAPI.PublicCampaignClusterEventClusterPurpose? Type129 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthenticationErrorCode? Type130 { get; set; }
+        public global::ModerationAPI.PublicCampaignClusterEventClusterPurposeVerdict? Type130 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PermissionDeniedError? Type131 { get; set; }
+        public global::ModerationAPI.CampaignClusterAllowedEvent? Type131 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.PermissionDeniedErrorCode? Type132 { get; set; }
+        public global::ModerationAPI.CampaignClusterAllowedEventData? Type132 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NotFoundError? Type133 { get; set; }
+        public global::ModerationAPI.CampaignClusterRejectedEvent? Type133 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NotFoundErrorCode? Type134 { get; set; }
+        public global::ModerationAPI.CampaignClusterRejectedEventData? Type134 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ConflictError? Type135 { get; set; }
+        public global::ModerationAPI.CampaignNewBrandNameEvent? Type135 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ConflictErrorCode? Type136 { get; set; }
+        public global::ModerationAPI.CampaignNewBrandNameEventData? Type136 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UnprocessableEntityError? Type137 { get; set; }
+        public global::ModerationAPI.PublicCampaignBrandNameEvent? Type137 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UnprocessableEntityErrorCode? Type138 { get; set; }
+        public global::ModerationAPI.PublicCampaignBrandNameEventMatch? Type138 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.RateLimitError? Type139 { get; set; }
+        public global::ModerationAPI.CampaignNewWebsiteEvent? Type139 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.RateLimitErrorCode? Type140 { get; set; }
+        public global::ModerationAPI.CampaignNewWebsiteEventData? Type140 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.InternalServerError? Type141 { get; set; }
+        public global::ModerationAPI.PublicCampaignWebsiteEvent? Type141 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.InternalServerErrorCode? Type142 { get; set; }
+        public global::ModerationAPI.WebhookEvent? Type142 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenCreateRequest? Type143 { get; set; }
+        public global::ModerationAPI.WebhookEventDiscriminator? Type143 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenCreateRequestMetadata? Type144 { get; set; }
+        public global::ModerationAPI.WebhookEventDiscriminatorType? Type144 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenUpdateRequest? Type145 { get; set; }
+        public global::ModerationAPI.VoiceStartFrame? Type145 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenUpdateRequestMetadata? Type146 { get; set; }
+        public global::ModerationAPI.VoiceStartFrameEvent? Type146 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateFeedbackRequest? Type147 { get; set; }
+        public global::ModerationAPI.VoiceStartFrameMediaFormat? Type147 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateFeedbackRequestType? Type148 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.VoiceStartFrameTrack>? Type148 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateFeedbackRequestSource? Type149 { get; set; }
+        public global::ModerationAPI.VoiceStartFrameTrack? Type149 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ResolveQueueItemsRequest? Type150 { get; set; }
+        public global::ModerationAPI.VoiceStartFrameTrackName? Type150 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateRequest? Type151 { get; set; }
+        public global::ModerationAPI.VoiceMediaFrame? Type151 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateRequestType? Type152 { get; set; }
+        public global::ModerationAPI.VoiceMediaFrameEvent? Type152 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateRequestQueueBehaviour? Type153 { get; set; }
+        public global::ModerationAPI.VoiceMediaFrameMedia? Type153 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateRequestPosition? Type154 { get; set; }
+        public global::ModerationAPI.VoiceMediaFrameMediaTrack? Type154 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsCreateRequestPossibleValue>? Type155 { get; set; }
+        public global::ModerationAPI.VoiceStopFrame? Type155 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateRequestPossibleValue? Type156 { get; set; }
+        public global::ModerationAPI.VoiceStopFrameEvent? Type156 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateRequest? Type157 { get; set; }
+        public global::ModerationAPI.VoiceSessionStarted? Type157 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateRequestType? Type158 { get; set; }
+        public global::ModerationAPI.VoiceSessionStartedEvent? Type158 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateRequestQueueBehaviour? Type159 { get; set; }
+        public global::ModerationAPI.VoiceUtteranceFinal? Type159 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateRequestPosition? Type160 { get; set; }
+        public global::ModerationAPI.VoiceUtteranceFinalEvent? Type160 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsUpdateRequestPossibleValue>? Type161 { get; set; }
+        public global::ModerationAPI.VoiceUtteranceFinalTrack? Type161 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateRequestPossibleValue? Type162 { get; set; }
+        public global::ModerationAPI.VoiceUtteranceFinalRecommendation? Type162 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsExecuteRequest? Type163 { get; set; }
+        public global::ModerationAPI.VoiceUtteranceFinalRecommendationAction? Type163 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.RejectContentRequest? Type164 { get; set; }
+        public global::System.Collections.Generic.IList<object>? Type164 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AllowContentRequest? Type165 { get; set; }
+        public global::ModerationAPI.VoiceSessionEnded? Type165 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.BlockAuthorRequest? Type166 { get; set; }
+        public global::ModerationAPI.VoiceSessionEndedEvent? Type166 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.SuspendAuthorRequest? Type167 { get; set; }
+        public global::ModerationAPI.VoiceSessionEndedStats? Type167 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UnblockAuthorRequest? Type168 { get; set; }
+        public global::ModerationAPI.VoiceSessionEndedStatsActions? Type168 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicCreateRequest? Type169 { get; set; }
+        public global::ModerationAPI.Pagination? Type169 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicCreateRequestEventType>? Type170 { get; set; }
+        public global::ModerationAPI.ErrorIssue? Type170 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicCreateRequestEventType? Type171 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.AnyOf<string, double?>>? Type171 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicUpdateRequest? Type172 { get; set; }
+        public global::ModerationAPI.AnyOf<string, double?>? Type172 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicUpdateRequestEventType>? Type173 { get; set; }
+        public global::ModerationAPI.BadRequestError? Type173 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicUpdateRequestEventType? Type174 { get; set; }
+        public global::ModerationAPI.BadRequestErrorCode? Type174 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateWordlistRequest? Type175 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ErrorIssue>? Type175 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistUpdateRequest? Type176 { get; set; }
+        public global::ModerationAPI.AuthenticationError? Type176 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistAddWordsRequest? Type177 { get; set; }
+        public global::ModerationAPI.AuthenticationErrorCode? Type177 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequest? Type178 { get; set; }
+        public global::ModerationAPI.PermissionDeniedError? Type178 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentText? Type179 { get; set; }
+        public global::ModerationAPI.PermissionDeniedErrorCode? Type179 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentImage? Type180 { get; set; }
+        public global::ModerationAPI.NotFoundError? Type180 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentVideo? Type181 { get; set; }
+        public global::ModerationAPI.NotFoundErrorCode? Type181 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentAudio? Type182 { get; set; }
+        public global::ModerationAPI.ConflictError? Type182 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentObject? Type183 { get; set; }
+        public global::ModerationAPI.ConflictErrorCode? Type183 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataText? Type184 { get; set; }
+        public global::ModerationAPI.UnprocessableEntityError? Type184 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataImage? Type185 { get; set; }
+        public global::ModerationAPI.UnprocessableEntityErrorCode? Type185 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataVideo? Type186 { get; set; }
+        public global::ModerationAPI.RateLimitError? Type186 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataAudio? Type187 { get; set; }
+        public global::ModerationAPI.RateLimitErrorCode? Type187 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestMetaType? Type188 { get; set; }
+        public global::ModerationAPI.InternalServerError? Type188 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestCampaign? Type189 { get; set; }
+        public global::ModerationAPI.InternalServerErrorCode? Type189 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestClientAction? Type190 { get; set; }
+        public global::ModerationAPI.AuthorOpenCreateRequest? Type190 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestClientActionAction? Type191 { get; set; }
+        public global::ModerationAPI.AuthorOpenCreateRequestMetadata? Type191 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestClientActionBehavior? Type192 { get; set; }
+        public global::ModerationAPI.AuthorOpenUpdateRequest? Type192 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieToxicity? Type193 { get; set; }
+        public global::ModerationAPI.AuthorOpenUpdateRequestMetadata? Type193 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPoliciePersonalInformation? Type194 { get; set; }
+        public global::ModerationAPI.CreateFeedbackRequest? Type194 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieHate? Type195 { get; set; }
+        public global::ModerationAPI.CreateFeedbackRequestType? Type195 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicit? Type196 { get; set; }
+        public global::ModerationAPI.CreateFeedbackRequestSource? Type196 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitDrugs? Type197 { get; set; }
+        public global::ModerationAPI.ResolveQueueItemsRequest? Type197 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitAlcohol? Type198 { get; set; }
+        public global::ModerationAPI.ActionsCreateRequest? Type198 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitFirearms? Type199 { get; set; }
+        public global::ModerationAPI.ActionsCreateRequestType? Type199 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitTobacco? Type200 { get; set; }
+        public global::ModerationAPI.ActionsCreateRequestQueueBehaviour? Type200 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitGambling? Type201 { get; set; }
+        public global::ModerationAPI.ActionsCreateRequestPosition? Type201 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieCannabis? Type202 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsCreateRequestPossibleValue>? Type202 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieAdult? Type203 { get; set; }
+        public global::ModerationAPI.ActionsCreateRequestPossibleValue? Type203 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieCrypto? Type204 { get; set; }
+        public global::ModerationAPI.ActionsUpdateRequest? Type204 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieSexual? Type205 { get; set; }
+        public global::ModerationAPI.ActionsUpdateRequestType? Type205 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieSexualMinors? Type206 { get; set; }
+        public global::ModerationAPI.ActionsUpdateRequestQueueBehaviour? Type206 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieProfanity? Type207 { get; set; }
+        public global::ModerationAPI.ActionsUpdateRequestPosition? Type207 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieViolence? Type208 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsUpdateRequestPossibleValue>? Type208 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieSelfHarm? Type209 { get; set; }
+        public global::ModerationAPI.ActionsUpdateRequestPossibleValue? Type209 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieSpam? Type210 { get; set; }
+        public global::ModerationAPI.ActionsExecuteRequest? Type210 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieLowQualityContent? Type211 { get; set; }
+        public global::ModerationAPI.RejectContentRequest? Type211 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieFaceDetection? Type212 { get; set; }
+        public global::ModerationAPI.AllowContentRequest? Type212 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieFaceDetectionComparator? Type213 { get; set; }
+        public global::ModerationAPI.BlockAuthorRequest? Type213 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieSelfPromotion? Type214 { get; set; }
+        public global::ModerationAPI.SuspendAuthorRequest? Type214 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPoliciePolitical? Type215 { get; set; }
+        public global::ModerationAPI.UnblockAuthorRequest? Type215 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieReligion? Type216 { get; set; }
+        public global::ModerationAPI.WebhooksPublicCreateRequest? Type216 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieThreat? Type217 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicCreateRequestEventType>? Type217 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieSexualSolicitation? Type218 { get; set; }
+        public global::ModerationAPI.WebhooksPublicCreateRequestEventType? Type218 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieChannelCircumvention? Type219 { get; set; }
+        public global::ModerationAPI.WebhooksPublicUpdateRequest? Type219 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieIllegalTrade? Type220 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicUpdateRequestEventType>? Type220 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieAlcohol? Type221 { get; set; }
+        public global::ModerationAPI.WebhooksPublicUpdateRequestEventType? Type221 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieDrugs? Type222 { get; set; }
+        public global::ModerationAPI.CreateWordlistRequest? Type222 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieGambling? Type223 { get; set; }
+        public global::ModerationAPI.WordlistUpdateRequest? Type223 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieTobacco? Type224 { get; set; }
+        public global::ModerationAPI.WordlistAddWordsRequest? Type224 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieWeapons? Type225 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequest? Type225 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPoliciePromotion? Type226 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentText? Type226 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieExtremism? Type227 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentImage? Type227 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieCodeAbuse? Type228 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentVideo? Type228 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofing? Type229 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentAudio? Type229 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofingSignals2>? Type230 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentObject? Type230 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofingSignals2? Type231 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataText? Type231 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPoliciePiiMasking? Type232 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataImage? Type232 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::ModerationAPI.NewModerateModerateRequestPoliciePiiMaskingEntities2>? Type233 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataVideo? Type233 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPoliciePiiMaskingEntities2? Type234 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestContentObjectDataAudio? Type234 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieUrlMasking? Type235 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestMetaType? Type235 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::ModerationAPI.NewModerateModerateRequestPolicieUrlMaskingEntities2>? Type236 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestCampaign? Type236 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieUrlMaskingEntities2? Type237 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestClientAction? Type237 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieUrlRisk? Type238 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestClientActionAction? Type238 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateRequestPolicieGuideline? Type239 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestClientActionBehavior? Type239 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementProjectsCreateRequest? Type240 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieToxicity? Type240 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementProjectsUpdateRequest? Type241 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPoliciePersonalInformation? Type241 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementProjectsUpdateRequestGlobalFlaggingMode? Type242 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieHate? Type242 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementProjectsDuplicateRequest? Type243 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicit? Type243 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateProjectApiKeyRequest? Type244 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitDrugs? Type244 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsCreateRequest? Type245 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitAlcohol? Type245 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsCreateRequestContentType? Type246 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitFirearms? Type246 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsUpdateRequest? Type247 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitTobacco? Type247 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsUpdateRequestContentType? Type248 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllicitGambling? Type248 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsUpdateRequestFlaggingMode? Type249 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieCannabis? Type249 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsUpdateRequestTranscriptionQuality? Type250 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieAdult? Type250 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsDuplicateRequest? Type251 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieCrypto? Type251 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelPoliciesRequest? Type252 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieSexual? Type252 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelPoliciesRequestPolicie>? Type253 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieSexualMinors? Type253 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelPoliciesRequestPolicie? Type254 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieProfanity? Type254 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelGuidelinesRequest? Type255 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieViolence? Type255 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelGuidelinesRequestGuideline>? Type256 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieSelfHarm? Type256 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelGuidelinesRequestGuideline? Type257 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieSpam? Type257 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelWordlistsRequest? Type258 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieLowQualityContent? Type258 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelWordlistsRequestWordlist>? Type259 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieFaceDetection? Type259 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelWordlistsRequestWordlist? Type260 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieFaceDetectionComparator? Type260 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelWordlistsRequestWordlistType? Type261 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieSelfPromotion? Type261 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsSummaryRange? Type262 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPoliciePolitical? Type262 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsPoliciesRange? Type263 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieReligion? Type263 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAuthorsRange? Type264 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieThreat? Type264 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsChannelsRange? Type265 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieSexualSolicitation? Type265 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsVolumesRange? Type266 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieChannelCircumvention? Type266 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAutomationRange? Type267 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieIllegalTrade? Type267 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenListAuthorsSortBy? Type268 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieAlcohol? Type268 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenListAuthorsSortDirection? Type269 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieDrugs? Type269 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetItemsSort? Type270 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieGambling? Type270 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpgradeChannelPolicyPolicyId? Type271 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieTobacco? Type271 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsSummaryResponse? Type272 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieWeapons? Type272 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsSummaryResponseRange? Type273 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPoliciePromotion? Type273 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsSummaryResponseTotals? Type274 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieExtremism? Type274 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsSummaryResponsePreviousPeriod? Type275 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieCodeAbuse? Type275 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsSummaryResponseFlagRateSpike? Type276 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofing? Type276 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsPoliciesResponse? Type277 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofingSignals2>? Type277 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsPoliciesResponseRange? Type278 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofingSignals2? Type278 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsPoliciesResponsePolicie>? Type279 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPoliciePiiMasking? Type279 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsPoliciesResponsePolicie? Type280 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::ModerationAPI.NewModerateModerateRequestPoliciePiiMaskingEntities2>? Type280 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAuthorsResponse? Type281 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPoliciePiiMaskingEntities2? Type281 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAuthorsResponseRange? Type282 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieUrlMasking? Type282 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsAuthorsResponseAuthor>? Type283 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::ModerationAPI.NewModerateModerateRequestPolicieUrlMaskingEntities2>? Type283 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAuthorsResponseAuthor? Type284 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieUrlMaskingEntities2? Type284 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsChannelsResponse? Type285 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieUrlRisk? Type285 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsChannelsResponseRange? Type286 { get; set; }
+        public global::ModerationAPI.NewModerateModerateRequestPolicieGuideline? Type286 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsChannelsResponseChannel>? Type287 { get; set; }
+        public global::ModerationAPI.ManagementProjectsCreateRequest? Type287 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsChannelsResponseChannel? Type288 { get; set; }
+        public global::ModerationAPI.ManagementProjectsUpdateRequest? Type288 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsVolumesResponse? Type289 { get; set; }
+        public global::ModerationAPI.ManagementProjectsUpdateRequestGlobalFlaggingMode? Type289 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsVolumesResponseRange? Type290 { get; set; }
+        public global::ModerationAPI.ManagementProjectsDuplicateRequest? Type290 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsVolumesResponseBucket? Type291 { get; set; }
+        public global::ModerationAPI.CreateProjectApiKeyRequest? Type291 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsVolumesResponseVolume>? Type292 { get; set; }
+        public global::ModerationAPI.ManagementChannelsCreateRequest? Type292 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsVolumesResponseVolume? Type293 { get; set; }
+        public global::ModerationAPI.ManagementChannelsCreateRequestContentType? Type293 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAutomationResponse? Type294 { get; set; }
+        public global::ModerationAPI.ManagementChannelsUpdateRequest? Type294 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAutomationResponseRange? Type295 { get; set; }
+        public global::ModerationAPI.ManagementChannelsUpdateRequestContentType? Type295 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsAutomationResponseRule>? Type296 { get; set; }
+        public global::ModerationAPI.ManagementChannelsUpdateRequestFlaggingMode? Type296 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetAnalyticsAutomationResponseRule? Type297 { get; set; }
+        public global::ModerationAPI.ManagementChannelsUpdateRequestTranscriptionQuality? Type297 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorOpenListAuthorsResponse? Type298 { get; set; }
+        public global::ModerationAPI.ManagementChannelsUpdateRequestRuleEvaluationMode? Type298 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.PublicAuthor>? Type299 { get; set; }
+        public global::ModerationAPI.ManagementChannelsUpdateRequestRuleDefaultAction? Type299 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorDeleteResponse? Type300 { get; set; }
+        public global::ModerationAPI.ManagementChannelsDuplicateRequest? Type300 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateFeedbackResponse? Type301 { get; set; }
+        public global::ModerationAPI.UpdateChannelPoliciesRequest? Type301 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ListQueuesResponse? Type302 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelPoliciesRequestPolicie>? Type302 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.Queue>? Type303 { get; set; }
+        public global::ModerationAPI.UpdateChannelPoliciesRequestPolicie? Type303 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetQueueResponse? Type304 { get; set; }
+        public global::ModerationAPI.UpdateChannelGuidelinesRequest? Type304 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetStatsResponse? Type305 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelGuidelinesRequestGuideline>? Type305 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetStatsResponseReviewStats? Type306 { get; set; }
+        public global::ModerationAPI.UpdateChannelGuidelinesRequestGuideline? Type306 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueViewOpenGetStatsResponseTopReviewer>? Type307 { get; set; }
+        public global::ModerationAPI.UpdateChannelWordlistsRequest? Type307 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetStatsResponseTopReviewer? Type308 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.UpdateChannelWordlistsRequestWordlist>? Type308 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetStatsResponseTrends? Type309 { get; set; }
+        public global::ModerationAPI.UpdateChannelWordlistsRequestWordlist? Type309 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueViewOpenGetStatsResponseTrendsDailyReviewCount>? Type310 { get; set; }
+        public global::ModerationAPI.UpdateChannelWordlistsRequestWordlistType? Type310 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetStatsResponseTrendsDailyReviewCount? Type311 { get; set; }
+        public global::ModerationAPI.CreateRuleRequest? Type311 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenGetItemsResponse? Type312 { get; set; }
+        public global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::ModerationAPI.RuleCondition>>? Type312 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueItem>? Type313 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.RuleCondition>? Type313 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenResolveItemResponse? Type314 { get; set; }
+        public global::ModerationAPI.CreateRuleRequestAction? Type314 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ResolveQueueItemsResponse? Type315 { get; set; }
+        public global::ModerationAPI.UpdateRuleRequest? Type315 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenUnresolveItemResponse? Type316 { get; set; }
+        public global::ModerationAPI.UpdateRuleRequestAction? Type316 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueViewOpenUnresolveItemResponseStatus? Type317 { get; set; }
+        public global::ModerationAPI.SimulateRulesRequest? Type317 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsListResponse? Type318 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.SimulateRulesRequestRule>? Type318 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsListResponseDataItem>? Type319 { get; set; }
+        public global::ModerationAPI.SimulateRulesRequestRule? Type319 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsListResponseDataItem? Type320 { get; set; }
+        public global::ModerationAPI.SimulateRulesRequestRuleAction? Type320 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsListResponseDataItemType? Type321 { get; set; }
+        public global::ModerationAPI.SimulateRulesRequestEvaluationMode? Type321 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsListResponseDataItemQueueBehaviour? Type322 { get; set; }
+        public global::ModerationAPI.GetAnalyticsSummaryRange? Type322 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsListResponseDataItemPosition? Type323 { get; set; }
+        public global::ModerationAPI.GetAnalyticsPoliciesRange? Type323 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsListResponseDataItemPossibleValue>? Type324 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAuthorsRange? Type324 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsListResponseDataItemPossibleValue? Type325 { get; set; }
+        public global::ModerationAPI.GetAnalyticsChannelsRange? Type325 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateResponse? Type326 { get; set; }
+        public global::ModerationAPI.GetAnalyticsVolumesRange? Type326 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateResponseType? Type327 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAutomationRange? Type327 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateResponseQueueBehaviour? Type328 { get; set; }
+        public global::ModerationAPI.AuthorOpenListAuthorsSortBy? Type328 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateResponsePosition? Type329 { get; set; }
+        public global::ModerationAPI.AuthorOpenListAuthorsSortDirection? Type329 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsCreateResponsePossibleValue>? Type330 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetItemsSort? Type330 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsCreateResponsePossibleValue? Type331 { get; set; }
+        public global::ModerationAPI.UpgradeChannelPolicyPolicyId? Type331 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsGetResponse? Type332 { get; set; }
+        public global::ModerationAPI.GetAnalyticsSummaryResponse? Type332 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsGetResponseType? Type333 { get; set; }
+        public global::ModerationAPI.GetAnalyticsSummaryResponseRange? Type333 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsGetResponseQueueBehaviour? Type334 { get; set; }
+        public global::ModerationAPI.GetAnalyticsSummaryResponseTotals? Type334 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsGetResponsePosition? Type335 { get; set; }
+        public global::ModerationAPI.GetAnalyticsSummaryResponsePreviousPeriod? Type335 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsGetResponsePossibleValue>? Type336 { get; set; }
+        public global::ModerationAPI.GetAnalyticsSummaryResponseFlagRateSpike? Type336 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsGetResponsePossibleValue? Type337 { get; set; }
+        public global::ModerationAPI.GetAnalyticsPoliciesResponse? Type337 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateResponse? Type338 { get; set; }
+        public global::ModerationAPI.GetAnalyticsPoliciesResponseRange? Type338 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateResponseType? Type339 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsPoliciesResponsePolicie>? Type339 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateResponseQueueBehaviour? Type340 { get; set; }
+        public global::ModerationAPI.GetAnalyticsPoliciesResponsePolicie? Type340 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateResponsePosition? Type341 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAuthorsResponse? Type341 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsUpdateResponsePossibleValue>? Type342 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAuthorsResponseRange? Type342 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsUpdateResponsePossibleValue? Type343 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsAuthorsResponseAuthor>? Type343 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsDeleteResponse? Type344 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAuthorsResponseAuthor? Type344 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ActionsExecuteResponse? Type345 { get; set; }
+        public global::ModerationAPI.GetAnalyticsChannelsResponse? Type345 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.RejectContentResponse? Type346 { get; set; }
+        public global::ModerationAPI.GetAnalyticsChannelsResponseRange? Type346 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AllowContentResponse? Type347 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsChannelsResponseChannel>? Type347 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.BlockAuthorResponse? Type348 { get; set; }
+        public global::ModerationAPI.GetAnalyticsChannelsResponseChannel? Type348 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.SuspendAuthorResponse? Type349 { get; set; }
+        public global::ModerationAPI.GetAnalyticsVolumesResponse? Type349 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UnblockAuthorResponse? Type350 { get; set; }
+        public global::ModerationAPI.GetAnalyticsVolumesResponseRange? Type350 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicListResponse? Type351 { get; set; }
+        public global::ModerationAPI.GetAnalyticsVolumesResponseBucket? Type351 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicListResponseDataItem>? Type352 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsVolumesResponseVolume>? Type352 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicListResponseDataItem? Type353 { get; set; }
+        public global::ModerationAPI.GetAnalyticsVolumesResponseVolume? Type353 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicListResponseDataItemEventType>? Type354 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAutomationResponse? Type354 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicListResponseDataItemEventType? Type355 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAutomationResponseRange? Type355 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicListResponseDataItemPayloadVersion? Type356 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.GetAnalyticsAutomationResponseRule>? Type356 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicCreateResponse? Type357 { get; set; }
+        public global::ModerationAPI.GetAnalyticsAutomationResponseRule? Type357 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicCreateResponseEventType>? Type358 { get; set; }
+        public global::ModerationAPI.AuthorOpenListAuthorsResponse? Type358 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicCreateResponseEventType? Type359 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.PublicAuthor>? Type359 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicCreateResponsePayloadVersion? Type360 { get; set; }
+        public global::ModerationAPI.AuthorDeleteResponse? Type360 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicGetResponse? Type361 { get; set; }
+        public global::ModerationAPI.CreateFeedbackResponse? Type361 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicGetResponseEventType>? Type362 { get; set; }
+        public global::ModerationAPI.ListQueuesResponse? Type362 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicGetResponseEventType? Type363 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.Queue>? Type363 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicGetResponsePayloadVersion? Type364 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetQueueResponse? Type364 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicUpdateResponse? Type365 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetStatsResponse? Type365 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicUpdateResponseEventType>? Type366 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetStatsResponseReviewStats? Type366 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicUpdateResponseEventType? Type367 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueViewOpenGetStatsResponseTopReviewer>? Type367 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicUpdateResponsePayloadVersion? Type368 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetStatsResponseTopReviewer? Type368 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicDeleteResponse? Type369 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetStatsResponseTrends? Type369 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WebhooksPublicGetSecretResponse? Type370 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueViewOpenGetStatsResponseTrendsDailyReviewCount>? Type370 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AccountGetResponse? Type371 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetStatsResponseTrendsDailyReviewCount? Type371 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AccountGetResponseCurrentProject? Type372 { get; set; }
+        public global::ModerationAPI.QueueViewOpenGetItemsResponse? Type372 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistListResponse? Type373 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.QueueItem>? Type373 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.WordlistListResponseDataItem>? Type374 { get; set; }
+        public global::ModerationAPI.QueueViewOpenResolveItemResponse? Type374 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistListResponseDataItem? Type375 { get; set; }
+        public global::ModerationAPI.ResolveQueueItemsResponse? Type375 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.CreateWordlistResponse? Type376 { get; set; }
+        public global::ModerationAPI.QueueViewOpenUnresolveItemResponse? Type376 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistGetWordlistPublicResponse? Type377 { get; set; }
+        public global::ModerationAPI.QueueViewOpenUnresolveItemResponseStatus? Type377 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistUpdateResponse? Type378 { get; set; }
+        public global::ModerationAPI.ActionsListResponse? Type378 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.DeleteWordlistResponse? Type379 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsListResponseDataItem>? Type379 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistWordlistEmbeddingStatusResponse? Type380 { get; set; }
+        public global::ModerationAPI.ActionsListResponseDataItem? Type380 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistAddWordsResponse? Type381 { get; set; }
+        public global::ModerationAPI.ActionsListResponseDataItemType? Type381 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.WordlistRemoveWordsResponse? Type382 { get; set; }
+        public global::ModerationAPI.ActionsListResponseDataItemQueueBehaviour? Type382 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponse? Type383 { get; set; }
+        public global::ModerationAPI.ActionsListResponseDataItemPosition? Type383 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseContent? Type384 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsListResponseDataItemPossibleValue>? Type384 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentText? Type385 { get; set; }
+        public global::ModerationAPI.ActionsListResponseDataItemPossibleValue? Type385 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentImage? Type386 { get; set; }
+        public global::ModerationAPI.ActionsCreateResponse? Type386 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentVideo? Type387 { get; set; }
+        public global::ModerationAPI.ActionsCreateResponseType? Type387 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentAudio? Type388 { get; set; }
+        public global::ModerationAPI.ActionsCreateResponseQueueBehaviour? Type388 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseAuthor? Type389 { get; set; }
+        public global::ModerationAPI.ActionsCreateResponsePosition? Type389 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseAuthorBlock? Type390 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsCreateResponsePossibleValue>? Type390 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseAuthorStatus? Type391 { get; set; }
+        public global::ModerationAPI.ActionsCreateResponsePossibleValue? Type391 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseAuthorTrustLevel? Type392 { get; set; }
+        public global::ModerationAPI.ActionsGetResponse? Type392 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseEvaluation? Type393 { get; set; }
+        public global::ModerationAPI.ActionsGetResponseType? Type393 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseRecommendation? Type394 { get; set; }
+        public global::ModerationAPI.ActionsGetResponseQueueBehaviour? Type394 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseRecommendationAction? Type395 { get; set; }
+        public global::ModerationAPI.ActionsGetResponsePosition? Type395 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.AnyOf<global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode?, string>>? Type396 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsGetResponsePossibleValue>? Type396 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AnyOf<global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode?, string>? Type397 { get; set; }
+        public global::ModerationAPI.ActionsGetResponsePossibleValue? Type397 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode? Type398 { get; set; }
+        public global::ModerationAPI.ActionsUpdateResponse? Type398 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseRecommendationMatchedRule>? Type399 { get; set; }
+        public global::ModerationAPI.ActionsUpdateResponseType? Type399 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseRecommendationMatchedRule? Type400 { get; set; }
+        public global::ModerationAPI.ActionsUpdateResponseQueueBehaviour? Type400 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCasebook? Type401 { get; set; }
+        public global::ModerationAPI.ActionsUpdateResponsePosition? Type401 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCasebookVerdict? Type402 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ActionsUpdateResponsePossibleValue>? Type402 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCasebookTopic? Type403 { get; set; }
+        public global::ModerationAPI.ActionsUpdateResponsePossibleValue? Type403 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCampaign? Type404 { get; set; }
+        public global::ModerationAPI.ActionsDeleteResponse? Type404 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCampaignStatus? Type405 { get; set; }
+        public global::ModerationAPI.ActionsExecuteResponse? Type405 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCampaignBrandStatus? Type406 { get; set; }
+        public global::ModerationAPI.RejectContentResponse? Type406 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseCampaignSignal>? Type407 { get; set; }
+        public global::ModerationAPI.AllowContentResponse? Type407 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCampaignSignal? Type408 { get; set; }
+        public global::ModerationAPI.BlockAuthorResponse? Type408 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCampaignCluster? Type409 { get; set; }
+        public global::ModerationAPI.SuspendAuthorResponse? Type409 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseCampaignClusterStatus? Type410 { get; set; }
+        public global::ModerationAPI.UnblockAuthorResponse? Type410 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput, global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput>? Type411 { get; set; }
+        public global::ModerationAPI.WebhooksPublicListResponse? Type411 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput? Type412 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicListResponseDataItem>? Type412 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutputLabel>? Type413 { get; set; }
+        public global::ModerationAPI.WebhooksPublicListResponseDataItem? Type413 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutputLabel? Type414 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicListResponseDataItemEventType>? Type414 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput? Type415 { get; set; }
+        public global::ModerationAPI.WebhooksPublicListResponseDataItemEventType? Type415 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatche>? Type416 { get; set; }
+        public global::ModerationAPI.WebhooksPublicListResponseDataItemPayloadVersion? Type416 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatche? Type417 { get; set; }
+        public global::ModerationAPI.WebhooksPublicCreateResponse? Type417 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<int>? Type418 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicCreateResponseEventType>? Type418 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignals? Type419 { get; set; }
+        public global::ModerationAPI.WebhooksPublicCreateResponseEventType? Type419 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignalsBrandImpersonation? Type420 { get; set; }
+        public global::ModerationAPI.WebhooksPublicCreateResponsePayloadVersion? Type420 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignalsBrandImpersonationMethod? Type421 { get; set; }
+        public global::ModerationAPI.WebhooksPublicGetResponse? Type421 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsight? Type422 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicGetResponseEventType>? Type422 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsightValue? Type423 { get; set; }
+        public global::ModerationAPI.WebhooksPublicGetResponseEventType? Type423 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsightScores? Type424 { get; set; }
+        public global::ModerationAPI.WebhooksPublicGetResponsePayloadVersion? Type424 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightLanguageInsight? Type425 { get; set; }
+        public global::ModerationAPI.WebhooksPublicUpdateResponse? Type425 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightCuriosityInsight? Type426 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WebhooksPublicUpdateResponseEventType>? Type426 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightRespectInsight? Type427 { get; set; }
+        public global::ModerationAPI.WebhooksPublicUpdateResponseEventType? Type427 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightPersonalStoryInsight? Type428 { get; set; }
+        public global::ModerationAPI.WebhooksPublicUpdateResponsePayloadVersion? Type428 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseInsightCompassionInsight? Type429 { get; set; }
+        public global::ModerationAPI.WebhooksPublicDeleteResponse? Type429 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseMeta? Type430 { get; set; }
+        public global::ModerationAPI.WebhooksPublicGetSecretResponse? Type430 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseMetaStatus? Type431 { get; set; }
+        public global::ModerationAPI.AccountGetResponse? Type431 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseError>? Type432 { get; set; }
+        public global::ModerationAPI.AccountGetResponseCurrentProject? Type432 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.NewModerateModerateResponseError? Type433 { get; set; }
+        public global::ModerationAPI.WordlistListResponse? Type433 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementProjectsListResponse? Type434 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.WordlistListResponseDataItem>? Type434 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.Project>? Type435 { get; set; }
+        public global::ModerationAPI.WordlistListResponseDataItem? Type435 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementProjectsDeleteResponse? Type436 { get; set; }
+        public global::ModerationAPI.CreateWordlistResponse? Type436 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsListResponse? Type437 { get; set; }
+        public global::ModerationAPI.WordlistGetWordlistPublicResponse? Type437 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.Channel>? Type438 { get; set; }
+        public global::ModerationAPI.WordlistUpdateResponse? Type438 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.ManagementChannelsDeleteResponse? Type439 { get; set; }
+        public global::ModerationAPI.DeleteWordlistResponse? Type439 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetChannelPoliciesResponse? Type440 { get; set; }
+        public global::ModerationAPI.WordlistWordlistEmbeddingStatusResponse? Type440 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ChannelPolicy>? Type441 { get; set; }
+        public global::ModerationAPI.WordlistAddWordsResponse? Type441 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelPoliciesResponse? Type442 { get; set; }
+        public global::ModerationAPI.WordlistRemoveWordsResponse? Type442 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpgradeChannelPolicyResponse? Type443 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponse? Type443 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetChannelGuidelinesResponse? Type444 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseContent? Type444 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ChannelGuideline>? Type445 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentText? Type445 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelGuidelinesResponse? Type446 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentImage? Type446 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.GetChannelWordlistsResponse? Type447 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentVideo? Type447 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::ModerationAPI.ChannelWordlist>? Type448 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseContentModifiedVariant1ModifiedNestedObjectContentAudio? Type448 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.UpdateChannelWordlistsResponse? Type449 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseAuthor? Type449 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorBlockedWebhookVersion? Type450 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseAuthorBlock? Type450 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorUnblockedWebhookVersion? Type451 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseAuthorStatus? Type451 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorSuspendedWebhookVersion? Type452 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseAuthorTrustLevel? Type452 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorUpdatedWebhookVersion? Type453 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseEvaluation? Type453 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorTrustLevelChangedWebhookVersion? Type454 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseRecommendation? Type454 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.AuthorActionWebhookVersion? Type455 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseRecommendationAction? Type455 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemResolvedWebhookVersion? Type456 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.AnyOf<global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode?, string>>? Type456 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemActionWebhookVersion? Type457 { get; set; }
+        public global::ModerationAPI.AnyOf<global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode?, string>? Type457 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemRejectedWebhookVersion? Type458 { get; set; }
+        public global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode? Type458 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::ModerationAPI.QueueItemAllowedWebhookVersion? Type459 { get; set; }
+        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseRecommendationMatchedRule>? Type459 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseRecommendationMatchedRule? Type460 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCasebook? Type461 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCasebookVerdict? Type462 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCasebookTopic? Type463 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCampaign? Type464 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCampaignStatus? Type465 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCampaignBrandStatus? Type466 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseCampaignSignal>? Type467 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCampaignSignal? Type468 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCampaignCluster? Type469 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseCampaignClusterStatus? Type470 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput, global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput>? Type471 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput? Type472 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutputLabel>? Type473 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutputLabel? Type474 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput? Type475 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatche>? Type476 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatche? Type477 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<int>? Type478 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignals? Type479 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignalsBrandImpersonation? Type480 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignalsBrandImpersonationMethod? Type481 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsight? Type482 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsightValue? Type483 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsightScores? Type484 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightLanguageInsight? Type485 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightCuriosityInsight? Type486 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightRespectInsight? Type487 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightPersonalStoryInsight? Type488 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseInsightCompassionInsight? Type489 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseMeta? Type490 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseMetaStatus? Type491 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseError>? Type492 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.NewModerateModerateResponseError? Type493 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ManagementProjectsListResponse? Type494 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.Project>? Type495 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ManagementProjectsDeleteResponse? Type496 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ManagementChannelsListResponse? Type497 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.Channel>? Type498 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ManagementChannelsDeleteResponse? Type499 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.GetChannelPoliciesResponse? Type500 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ChannelPolicy>? Type501 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.UpdateChannelPoliciesResponse? Type502 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.UpgradeChannelPolicyResponse? Type503 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.GetChannelGuidelinesResponse? Type504 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ChannelGuideline>? Type505 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.UpdateChannelGuidelinesResponse? Type506 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.GetChannelWordlistsResponse? Type507 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.ChannelWordlist>? Type508 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.UpdateChannelWordlistsResponse? Type509 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ListRulesResponse? Type510 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.Rule>? Type511 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.DeleteRuleResponse? Type512 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.GetRuleFieldsResponse? Type513 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::ModerationAPI.RuleField>? Type514 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.SimulateRulesResponse? Type515 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.SimulateRulesResponseActual? Type516 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.SimulateRulesResponseSimulated? Type517 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.SimulateRulesResponseTimeRange? Type518 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.AuthorBlockedWebhookVersion? Type519 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.AuthorUnblockedWebhookVersion? Type520 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.AuthorSuspendedWebhookVersion? Type521 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.AuthorUpdatedWebhookVersion? Type522 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.AuthorTrustLevelChangedWebhookVersion? Type523 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.AuthorActionWebhookVersion? Type524 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.QueueItemResolvedWebhookVersion? Type525 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.QueueItemActionWebhookVersion? Type526 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.QueueItemRejectedWebhookVersion? Type527 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.QueueItemAllowedWebhookVersion? Type528 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignPausedWebhookVersion? Type529 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignResumedWebhookVersion? Type530 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.BrandBlockedWebhookVersion? Type531 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.BrandEnabledWebhookVersion? Type532 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignClusterNewWebhookVersion? Type533 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignClusterAllowedWebhookVersion? Type534 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignClusterRejectedWebhookVersion? Type535 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignNewBrandNameWebhookVersion? Type536 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.CampaignNewWebsiteWebhookVersion? Type537 { get; set; }
 
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.QueueItemLabel>? ListType0 { get; set; }
+        public global::ModerationAPI.AnyOf<string, double?, bool?, global::System.Collections.Generic.List<string>>? ListType0 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.QueueItemLabelMatche>? ListType1 { get; set; }
+        public global::System.Collections.Generic.List<string>? ListType1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<double>? ListType2 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.QueueItemLabel>? ListType2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<string>? ListType3 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.QueueItemLabelMatche>? ListType3 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.PublicQueueItemLabelsVariant1Item>? ListType4 { get; set; }
+        public global::System.Collections.Generic.List<double>? ListType4 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatche>? ListType5 { get; set; }
+        public global::System.Collections.Generic.List<global::System.Collections.Generic.List<global::ModerationAPI.RuleConditionItem>>? ListType5 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.VoiceStartFrameTrack>? ListType6 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.RuleConditionItem>? ListType6 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<object>? ListType7 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.RuleFieldOperator>? ListType7 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.AnyOf<string, double?>>? ListType8 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.PublicQueueItemLabelsVariant1Item>? ListType8 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ErrorIssue>? ListType9 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.PublicQueueItemLabelsVariant1ItemMatche>? ListType9 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsCreateRequestPossibleValue>? ListType10 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.VoiceStartFrameTrack>? ListType10 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsUpdateRequestPossibleValue>? ListType11 { get; set; }
+        public global::System.Collections.Generic.List<object>? ListType11 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicCreateRequestEventType>? ListType12 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.AnyOf<string, double?>>? ListType12 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicUpdateRequestEventType>? ListType13 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ErrorIssue>? ListType13 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.UpdateChannelPoliciesRequestPolicie>? ListType14 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsCreateRequestPossibleValue>? ListType14 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.UpdateChannelGuidelinesRequestGuideline>? ListType15 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsUpdateRequestPossibleValue>? ListType15 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.UpdateChannelWordlistsRequestWordlist>? ListType16 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicCreateRequestEventType>? ListType16 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsPoliciesResponsePolicie>? ListType17 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicUpdateRequestEventType>? ListType17 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsAuthorsResponseAuthor>? ListType18 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.UpdateChannelPoliciesRequestPolicie>? ListType18 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsChannelsResponseChannel>? ListType19 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.UpdateChannelGuidelinesRequestGuideline>? ListType19 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsVolumesResponseVolume>? ListType20 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.UpdateChannelWordlistsRequestWordlist>? ListType20 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsAutomationResponseRule>? ListType21 { get; set; }
+        public global::System.Collections.Generic.List<global::System.Collections.Generic.List<global::ModerationAPI.RuleCondition>>? ListType21 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.PublicAuthor>? ListType22 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.RuleCondition>? ListType22 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.Queue>? ListType23 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.SimulateRulesRequestRule>? ListType23 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.QueueViewOpenGetStatsResponseTopReviewer>? ListType24 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsPoliciesResponsePolicie>? ListType24 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.QueueViewOpenGetStatsResponseTrendsDailyReviewCount>? ListType25 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsAuthorsResponseAuthor>? ListType25 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.QueueItem>? ListType26 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsChannelsResponseChannel>? ListType26 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsListResponseDataItem>? ListType27 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsVolumesResponseVolume>? ListType27 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsListResponseDataItemPossibleValue>? ListType28 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.GetAnalyticsAutomationResponseRule>? ListType28 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsCreateResponsePossibleValue>? ListType29 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.PublicAuthor>? ListType29 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsGetResponsePossibleValue>? ListType30 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.Queue>? ListType30 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsUpdateResponsePossibleValue>? ListType31 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.QueueViewOpenGetStatsResponseTopReviewer>? ListType31 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicListResponseDataItem>? ListType32 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.QueueViewOpenGetStatsResponseTrendsDailyReviewCount>? ListType32 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicListResponseDataItemEventType>? ListType33 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.QueueItem>? ListType33 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicCreateResponseEventType>? ListType34 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsListResponseDataItem>? ListType34 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicGetResponseEventType>? ListType35 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsListResponseDataItemPossibleValue>? ListType35 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicUpdateResponseEventType>? ListType36 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsCreateResponsePossibleValue>? ListType36 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.WordlistListResponseDataItem>? ListType37 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsGetResponsePossibleValue>? ListType37 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.AnyOf<global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode?, string>>? ListType38 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.ActionsUpdateResponsePossibleValue>? ListType38 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponseRecommendationMatchedRule>? ListType39 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicListResponseDataItem>? ListType39 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponseCampaignSignal>? ListType40 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicListResponseDataItemEventType>? ListType40 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput, global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput>>? ListType41 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicCreateResponseEventType>? ListType41 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutputLabel>? ListType42 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicGetResponseEventType>? ListType42 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatche>? ListType43 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WebhooksPublicUpdateResponseEventType>? ListType43 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<int>? ListType44 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.WordlistListResponseDataItem>? ListType44 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponseError>? ListType45 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.AnyOf<global::ModerationAPI.NewModerateModerateResponseRecommendationReasonCode?, string>>? ListType45 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.Project>? ListType46 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponseRecommendationMatchedRule>? ListType46 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.Channel>? ListType47 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponseCampaignSignal>? ListType47 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ChannelPolicy>? ListType48 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput, global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput>>? ListType48 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ChannelGuideline>? ListType49 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutputLabel>? ListType49 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::ModerationAPI.ChannelWordlist>? ListType50 { get; set; }
+        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatche>? ListType50 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<int>? ListType51 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.NewModerateModerateResponseError>? ListType52 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.Project>? ListType53 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.Channel>? ListType54 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.ChannelPolicy>? ListType55 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.ChannelGuideline>? ListType56 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.ChannelWordlist>? ListType57 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.Rule>? ListType58 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::ModerationAPI.RuleField>? ListType59 { get; set; }
     }
 }

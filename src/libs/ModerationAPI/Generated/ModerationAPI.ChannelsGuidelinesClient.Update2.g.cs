@@ -54,6 +54,29 @@ namespace ModerationAPI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ModerationAPI.ApiException"></exception>
+        /// <remarks>
+        /// import { ModerationApi } from "@moderation-api/sdk";<br/>
+        /// const moderationApi = new ModerationApi({<br/>
+        ///   secretKey: process.env["MODAPI_SECRET_KEY"] ?? "",<br/>
+        /// });<br/>
+        /// async function run() {<br/>
+        ///   const result = await moderationApi.channels.guidelines.update("&lt;id&gt;", {<br/>
+        ///     guidelines: [<br/>
+        ///       {<br/>
+        ///         key: "sales_pitch",<br/>
+        ///         enabled: true,<br/>
+        ///         instructions: "Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.",<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "old_rule",<br/>
+        ///         enabled: false,<br/>
+        ///       },<br/>
+        ///     ],<br/>
+        ///   });<br/>
+        ///   console.log(result);<br/>
+        /// }<br/>
+        /// run();
+        /// </remarks>
         public async global::System.Threading.Tasks.Task<global::ModerationAPI.UpdateChannelGuidelinesResponse> Update2Async(
             string id,
 
@@ -82,6 +105,29 @@ namespace ModerationAPI
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ModerationAPI.ApiException"></exception>
+        /// <remarks>
+        /// import { ModerationApi } from "@moderation-api/sdk";<br/>
+        /// const moderationApi = new ModerationApi({<br/>
+        ///   secretKey: process.env["MODAPI_SECRET_KEY"] ?? "",<br/>
+        /// });<br/>
+        /// async function run() {<br/>
+        ///   const result = await moderationApi.channels.guidelines.update("&lt;id&gt;", {<br/>
+        ///     guidelines: [<br/>
+        ///       {<br/>
+        ///         key: "sales_pitch",<br/>
+        ///         enabled: true,<br/>
+        ///         instructions: "Flag messages that try to sell a product or service, or ask people to contact the sender to buy something.",<br/>
+        ///       },<br/>
+        ///       {<br/>
+        ///         key: "old_rule",<br/>
+        ///         enabled: false,<br/>
+        ///       },<br/>
+        ///     ],<br/>
+        ///   });<br/>
+        ///   console.log(result);<br/>
+        /// }<br/>
+        /// run();
+        /// </remarks>
         public async global::System.Threading.Tasks.Task<global::ModerationAPI.AutoSDKHttpResponse<global::ModerationAPI.UpdateChannelGuidelinesResponse>> Update2AsResponseAsync(
             string id,
 

@@ -35,6 +35,42 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        BrandBlocked,
+        /// <summary>
+        ///
+        /// </summary>
+        BrandEnabled,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignNewBrandName,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignNewWebsite,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignPaused,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignResumed,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterAllowed,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterNew,
+        /// <summary>
+        ///
+        /// </summary>
+        CampaignClusterRejected,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemAction,
         /// <summary>
         ///
@@ -68,6 +104,15 @@ namespace ModerationAPI
                 WebhookEventDiscriminatorType.AuthorTrustLevelChanged => "author.trust_level_changed",
                 WebhookEventDiscriminatorType.AuthorUnblocked => "author.unblocked",
                 WebhookEventDiscriminatorType.AuthorUpdated => "author.updated",
+                WebhookEventDiscriminatorType.BrandBlocked => "brand.blocked",
+                WebhookEventDiscriminatorType.BrandEnabled => "brand.enabled",
+                WebhookEventDiscriminatorType.CampaignNewBrandName => "campaign.new_brand_name",
+                WebhookEventDiscriminatorType.CampaignNewWebsite => "campaign.new_website",
+                WebhookEventDiscriminatorType.CampaignPaused => "campaign.paused",
+                WebhookEventDiscriminatorType.CampaignResumed => "campaign.resumed",
+                WebhookEventDiscriminatorType.CampaignClusterAllowed => "campaign_cluster.allowed",
+                WebhookEventDiscriminatorType.CampaignClusterNew => "campaign_cluster.new",
+                WebhookEventDiscriminatorType.CampaignClusterRejected => "campaign_cluster.rejected",
                 WebhookEventDiscriminatorType.QueueItemAction => "queue_item.action",
                 WebhookEventDiscriminatorType.QueueItemAllowed => "queue_item.allowed",
                 WebhookEventDiscriminatorType.QueueItemRejected => "queue_item.rejected",
@@ -88,6 +133,15 @@ namespace ModerationAPI
                 "author.trust_level_changed" => WebhookEventDiscriminatorType.AuthorTrustLevelChanged,
                 "author.unblocked" => WebhookEventDiscriminatorType.AuthorUnblocked,
                 "author.updated" => WebhookEventDiscriminatorType.AuthorUpdated,
+                "brand.blocked" => WebhookEventDiscriminatorType.BrandBlocked,
+                "brand.enabled" => WebhookEventDiscriminatorType.BrandEnabled,
+                "campaign.new_brand_name" => WebhookEventDiscriminatorType.CampaignNewBrandName,
+                "campaign.new_website" => WebhookEventDiscriminatorType.CampaignNewWebsite,
+                "campaign.paused" => WebhookEventDiscriminatorType.CampaignPaused,
+                "campaign.resumed" => WebhookEventDiscriminatorType.CampaignResumed,
+                "campaign_cluster.allowed" => WebhookEventDiscriminatorType.CampaignClusterAllowed,
+                "campaign_cluster.new" => WebhookEventDiscriminatorType.CampaignClusterNew,
+                "campaign_cluster.rejected" => WebhookEventDiscriminatorType.CampaignClusterRejected,
                 "queue_item.action" => WebhookEventDiscriminatorType.QueueItemAction,
                 "queue_item.allowed" => WebhookEventDiscriminatorType.QueueItemAllowed,
                 "queue_item.rejected" => WebhookEventDiscriminatorType.QueueItemRejected,

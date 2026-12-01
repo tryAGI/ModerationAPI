@@ -13,6 +13,7 @@ namespace ModerationAPI
     /// - `queue_item_not_found`: The queue item does not exist in the project.<br/>
     /// - `wordlist_not_found`: The wordlist does not exist.<br/>
     /// - `webhook_not_found`: The webhook does not exist.<br/>
+    /// - `rule_not_found`: The rule does not exist.<br/>
     /// - `project_not_found`: The project does not exist.<br/>
     /// - `channel_not_found`: The channel does not exist.<br/>
     /// - `campaign_not_found`: The campaign does not exist.<br/>
@@ -79,6 +80,11 @@ namespace ModerationAPI
         public static NotFoundErrorCode ResourceNotFound { get; } = new("resource_not_found");
 
         /// <summary>
+        /// The rule does not exist.
+        /// </summary>
+        public static NotFoundErrorCode RuleNotFound { get; } = new("rule_not_found");
+
+        /// <summary>
         /// The webhook does not exist.
         /// </summary>
         public static NotFoundErrorCode WebhookNotFound { get; } = new("webhook_not_found");
@@ -105,6 +111,7 @@ namespace ModerationAPI
                 "queue_item_not_found" => QueueItemNotFound,
                 "queue_not_found" => QueueNotFound,
                 "resource_not_found" => ResourceNotFound,
+                "rule_not_found" => RuleNotFound,
                 "webhook_not_found" => WebhookNotFound,
                 "wordlist_not_found" => WordlistNotFound,
                 _ => new NotFoundErrorCode(value),
@@ -125,6 +132,7 @@ namespace ModerationAPI
             "queue_item_not_found" => true,
             "queue_not_found" => true,
             "resource_not_found" => true,
+            "rule_not_found" => true,
             "webhook_not_found" => true,
             "wordlist_not_found" => true,
             _ => false,
