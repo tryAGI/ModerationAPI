@@ -40,10 +40,11 @@ namespace ModerationAPI
         public string? Name { get; set; }
 
         /// <summary>
-        /// The registered use case.
+        /// The registered use cases, as TCR codes.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("useCase")]
-        public string? UseCase { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("useCases")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::System.Collections.Generic.IList<string> UseCases { get; set; }
 
         /// <summary>
         /// What the campaign is for, as registered.
@@ -113,6 +114,9 @@ namespace ModerationAPI
         /// <param name="id">
         /// Your ID for the campaign.
         /// </param>
+        /// <param name="useCases">
+        /// The registered use cases, as TCR codes.
+        /// </param>
         /// <param name="registeredBrandNames">
         /// The brand names in the registration.
         /// </param>
@@ -146,9 +150,6 @@ namespace ModerationAPI
         /// <param name="name">
         /// The name of the campaign.
         /// </param>
-        /// <param name="useCase">
-        /// The registered use case.
-        /// </param>
         /// <param name="description">
         /// What the campaign is for, as registered.
         /// </param>
@@ -157,6 +158,7 @@ namespace ModerationAPI
 #endif
         public PublicCampaign(
             string id,
+            global::System.Collections.Generic.IList<string> useCases,
             global::System.Collections.Generic.IList<string> registeredBrandNames,
             global::System.Collections.Generic.IList<string> websites,
             global::System.Collections.Generic.IList<string> sampleMessages,
@@ -168,7 +170,6 @@ namespace ModerationAPI
             string? accountId,
             string? subAccountId,
             string? name,
-            string? useCase,
             string? description)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
@@ -176,7 +177,7 @@ namespace ModerationAPI
             this.AccountId = accountId;
             this.SubAccountId = subAccountId;
             this.Name = name;
-            this.UseCase = useCase;
+            this.UseCases = useCases ?? throw new global::System.ArgumentNullException(nameof(useCases));
             this.Description = description;
             this.RegisteredBrandNames = registeredBrandNames ?? throw new global::System.ArgumentNullException(nameof(registeredBrandNames));
             this.Websites = websites ?? throw new global::System.ArgumentNullException(nameof(websites));

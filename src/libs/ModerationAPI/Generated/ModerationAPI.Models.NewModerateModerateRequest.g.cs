@@ -60,7 +60,7 @@ namespace ModerationAPI
         public object? Metadata { get; set; }
 
         /// <summary>
-        /// The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+        /// The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("campaign")]
         public global::ModerationAPI.NewModerateModerateRequestCampaign? Campaign { get; set; }
@@ -117,7 +117,7 @@ namespace ModerationAPI
         /// Any metadata you want to store with the content
         /// </param>
         /// <param name="campaign">
-        /// The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+        /// The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message.
         /// </param>
         /// <param name="clientAction">
         /// A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content.

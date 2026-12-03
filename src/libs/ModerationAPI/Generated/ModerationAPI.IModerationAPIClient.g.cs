@@ -71,6 +71,16 @@ namespace ModerationAPI
         public AuthorsClient Authors { get; }
 
         /// <summary>
+        ///
+        /// </summary>
+        public BrandsClient Brands { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CampaignsClient Campaigns { get; }
+
+        /// <summary>
         /// Channels in a project. Needs an organization key.
         /// </summary>
         public ChannelsClient Channels { get; }

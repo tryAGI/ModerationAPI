@@ -361,6 +361,12 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.SimulateRulesRequestRule))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.SimulateRulesRequestRuleAction), TypeInfoPropertyName = "SimulateRulesRequestRuleAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.SimulateRulesRequestEvaluationMode), TypeInfoPropertyName = "SimulateRulesRequestEvaluationMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateCampaignRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateCampaignRequestDeclared))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateCampaignRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateCampaignRequestDeclared))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateBrandRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateBrandRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetAnalyticsSummaryRange), TypeInfoPropertyName = "GetAnalyticsSummaryRange2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetAnalyticsPoliciesRange), TypeInfoPropertyName = "GetAnalyticsPoliciesRange2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetAnalyticsAuthorsRange), TypeInfoPropertyName = "GetAnalyticsAuthorsRange2")]
@@ -503,12 +509,6 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCasebook))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCasebookVerdict), TypeInfoPropertyName = "NewModerateModerateResponseCasebookVerdict2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCasebookTopic))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaign))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignStatus), TypeInfoPropertyName = "NewModerateModerateResponseCampaignStatus2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignBrandStatus), TypeInfoPropertyName = "NewModerateModerateResponseCampaignBrandStatus2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseCampaignSignal>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignSignal), TypeInfoPropertyName = "NewModerateModerateResponseCampaignSignal2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignCluster))]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -544,6 +544,12 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsight, global::ModerationAPI.NewModerateModerateResponseInsightLanguageInsight, global::ModerationAPI.NewModerateModerateResponseInsightCuriosityInsight, global::ModerationAPI.NewModerateModerateResponseInsightRespectInsight, global::ModerationAPI.NewModerateModerateResponseInsightPersonalStoryInsight, global::ModerationAPI.NewModerateModerateResponseInsightCompassionInsight>?), TypeInfoPropertyName = "NewModerateModerateResponseInsightCompassionInsight_057944cfe90894fb")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateRequestPolicieToxicity, global::ModerationAPI.NewModerateModerateRequestPoliciePersonalInformation, global::ModerationAPI.NewModerateModerateRequestPolicieHate, global::ModerationAPI.NewModerateModerateRequestPolicieIllicit, global::ModerationAPI.NewModerateModerateRequestPolicieIllicitDrugs, global::ModerationAPI.NewModerateModerateRequestPolicieIllicitAlcohol, global::ModerationAPI.NewModerateModerateRequestPolicieIllicitFirearms, global::ModerationAPI.NewModerateModerateRequestPolicieIllicitTobacco, global::ModerationAPI.NewModerateModerateRequestPolicieIllicitGambling, global::ModerationAPI.NewModerateModerateRequestPolicieCannabis, global::ModerationAPI.NewModerateModerateRequestPolicieAdult, global::ModerationAPI.NewModerateModerateRequestPolicieCrypto, global::ModerationAPI.NewModerateModerateRequestPolicieSexual, global::ModerationAPI.NewModerateModerateRequestPolicieSexualMinors, global::ModerationAPI.NewModerateModerateRequestPolicieProfanity, global::ModerationAPI.NewModerateModerateRequestPolicieViolence, global::ModerationAPI.NewModerateModerateRequestPolicieSelfHarm, global::ModerationAPI.NewModerateModerateRequestPolicieSpam, global::ModerationAPI.NewModerateModerateRequestPolicieLowQualityContent, global::ModerationAPI.NewModerateModerateRequestPolicieFaceDetection, global::ModerationAPI.NewModerateModerateRequestPolicieSelfPromotion, global::ModerationAPI.NewModerateModerateRequestPoliciePolitical, global::ModerationAPI.NewModerateModerateRequestPolicieReligion, global::ModerationAPI.NewModerateModerateRequestPolicieThreat, global::ModerationAPI.NewModerateModerateRequestPolicieSexualSolicitation, global::ModerationAPI.NewModerateModerateRequestPolicieChannelCircumvention, global::ModerationAPI.NewModerateModerateRequestPolicieIllegalTrade, global::ModerationAPI.NewModerateModerateRequestPolicieAlcohol, global::ModerationAPI.NewModerateModerateRequestPolicieDrugs, global::ModerationAPI.NewModerateModerateRequestPolicieGambling, global::ModerationAPI.NewModerateModerateRequestPolicieTobacco, global::ModerationAPI.NewModerateModerateRequestPolicieWeapons, global::ModerationAPI.NewModerateModerateRequestPoliciePromotion, global::ModerationAPI.NewModerateModerateRequestPolicieExtremism, global::ModerationAPI.NewModerateModerateRequestPolicieCodeAbuse, global::ModerationAPI.NewModerateModerateRequestPolicieUnicodeSpoofing, global::ModerationAPI.NewModerateModerateRequestPoliciePiiMasking, global::ModerationAPI.NewModerateModerateRequestPolicieUrlMasking, global::ModerationAPI.NewModerateModerateRequestPolicieUrlRisk, global::ModerationAPI.NewModerateModerateRequestPolicieGuideline>>), TypeInfoPropertyName = "NewModerateModerateRequestPolicieGuideline_81e602994a082871")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsight, global::ModerationAPI.NewModerateModerateResponseInsightLanguageInsight, global::ModerationAPI.NewModerateModerateResponseInsightCuriosityInsight, global::ModerationAPI.NewModerateModerateResponseInsightRespectInsight, global::ModerationAPI.NewModerateModerateResponseInsightPersonalStoryInsight, global::ModerationAPI.NewModerateModerateResponseInsightCompassionInsight>>), TypeInfoPropertyName = "NewModerateModerateResponseInsightCompassionInsight_25e4d46d685d828b")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaign))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignStatus), TypeInfoPropertyName = "NewModerateModerateResponseCampaignStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignBrandStatus), TypeInfoPropertyName = "NewModerateModerateResponseCampaignBrandStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::ModerationAPI.NewModerateModerateResponseCampaignSignal>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignSignal), TypeInfoPropertyName = "NewModerateModerateResponseCampaignSignal2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignCluster))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseCampaignClusterStatus), TypeInfoPropertyName = "NewModerateModerateResponseCampaignClusterStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput, global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.OneOf<global::ModerationAPI.NewModerateModerateResponsePolicieClassifierOutput, global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutput>), TypeInfoPropertyName = "OneOfNewModerateModerateResponsePolicieClassifierOutputNewModerateModerateResponsePolicieEntityMatcherOutput2")]
@@ -594,6 +600,32 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.SimulateRulesResponseActual))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.SimulateRulesResponseSimulated))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.SimulateRulesResponseTimeRange))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListCampaignsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::ModerationAPI.ListCampaignsResponseDataItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListCampaignsResponseDataItem))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListCampaignsResponseDataItemDeclared))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListCampaignsResponseDataItemStatus), TypeInfoPropertyName = "ListCampaignsResponseDataItemStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateCampaignResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateCampaignResponseDeclared))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateCampaignResponseStatus), TypeInfoPropertyName = "CreateCampaignResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetCampaignResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetCampaignResponseDeclared))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetCampaignResponseStatus), TypeInfoPropertyName = "GetCampaignResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateCampaignResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateCampaignResponseDeclared))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateCampaignResponseStatus), TypeInfoPropertyName = "UpdateCampaignResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.DeleteCampaignResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListBrandsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::ModerationAPI.ListBrandsResponseDataItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListBrandsResponseDataItem))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListBrandsResponseDataItemStatus), TypeInfoPropertyName = "ListBrandsResponseDataItemStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateBrandResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateBrandResponseStatus), TypeInfoPropertyName = "CreateBrandResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetBrandResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetBrandResponseStatus), TypeInfoPropertyName = "GetBrandResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateBrandResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateBrandResponseStatus), TypeInfoPropertyName = "UpdateBrandResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.DeleteBrandResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorBlockedWebhookVersion), TypeInfoPropertyName = "AuthorBlockedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorUnblockedWebhookVersion), TypeInfoPropertyName = "AuthorUnblockedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorSuspendedWebhookVersion), TypeInfoPropertyName = "AuthorSuspendedWebhookVersion2")]
@@ -741,6 +773,14 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignalsBrandImpersonationMethod?), TypeInfoPropertyName = "NullableNewModerateModerateResponsePolicieEntityMatcherOutputMatcheSignalsBrandImpersonationMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseInsightSentimentInsightValue?), TypeInfoPropertyName = "NullableNewModerateModerateResponseInsightSentimentInsightValue2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.NewModerateModerateResponseMetaStatus?), TypeInfoPropertyName = "NullableNewModerateModerateResponseMetaStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListCampaignsResponseDataItemStatus?), TypeInfoPropertyName = "NullableListCampaignsResponseDataItemStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateCampaignResponseStatus?), TypeInfoPropertyName = "NullableCreateCampaignResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetCampaignResponseStatus?), TypeInfoPropertyName = "NullableGetCampaignResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateCampaignResponseStatus?), TypeInfoPropertyName = "NullableUpdateCampaignResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ListBrandsResponseDataItemStatus?), TypeInfoPropertyName = "NullableListBrandsResponseDataItemStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.CreateBrandResponseStatus?), TypeInfoPropertyName = "NullableCreateBrandResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.GetBrandResponseStatus?), TypeInfoPropertyName = "NullableGetBrandResponseStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.UpdateBrandResponseStatus?), TypeInfoPropertyName = "NullableUpdateBrandResponseStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorBlockedWebhookVersion?), TypeInfoPropertyName = "NullableAuthorBlockedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorUnblockedWebhookVersion?), TypeInfoPropertyName = "NullableAuthorUnblockedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorSuspendedWebhookVersion?), TypeInfoPropertyName = "NullableAuthorSuspendedWebhookVersion2")]
@@ -819,6 +859,8 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.ChannelWordlist>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.Rule>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.RuleField>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.ListCampaignsResponseDataItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::ModerationAPI.ListBrandsResponseDataItem>))]
     internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1369,6 +1411,38 @@ namespace ModerationAPI
                     || typeToConvert == typeof(global::ModerationAPI.NewModerateModerateResponseMetaStatus)
 
                     || typeToConvert == typeof(global::ModerationAPI.NewModerateModerateResponseMetaStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ListCampaignsResponseDataItemStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ListCampaignsResponseDataItemStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.CreateCampaignResponseStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.CreateCampaignResponseStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.GetCampaignResponseStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.GetCampaignResponseStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.UpdateCampaignResponseStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.UpdateCampaignResponseStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ListBrandsResponseDataItemStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ListBrandsResponseDataItemStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.CreateBrandResponseStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.CreateBrandResponseStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.GetBrandResponseStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.GetBrandResponseStatus?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.UpdateBrandResponseStatus)
+
+                    || typeToConvert == typeof(global::ModerationAPI.UpdateBrandResponseStatus?)
 
                     || typeToConvert == typeof(global::ModerationAPI.AuthorBlockedWebhookVersion)
 
@@ -2639,6 +2713,86 @@ namespace ModerationAPI
                 if (typeToConvert == typeof(global::ModerationAPI.NewModerateModerateResponseMetaStatus?))
                 {
                     return new global::ModerationAPI.JsonConverters.NewModerateModerateResponseMetaStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ListCampaignsResponseDataItemStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.ListCampaignsResponseDataItemStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ListCampaignsResponseDataItemStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ListCampaignsResponseDataItemStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.CreateCampaignResponseStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.CreateCampaignResponseStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.CreateCampaignResponseStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.CreateCampaignResponseStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.GetCampaignResponseStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.GetCampaignResponseStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.GetCampaignResponseStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.GetCampaignResponseStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.UpdateCampaignResponseStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.UpdateCampaignResponseStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.UpdateCampaignResponseStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.UpdateCampaignResponseStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ListBrandsResponseDataItemStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.ListBrandsResponseDataItemStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ListBrandsResponseDataItemStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ListBrandsResponseDataItemStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.CreateBrandResponseStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.CreateBrandResponseStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.CreateBrandResponseStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.CreateBrandResponseStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.GetBrandResponseStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.GetBrandResponseStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.GetBrandResponseStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.GetBrandResponseStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.UpdateBrandResponseStatus))
+                {
+                    return new global::ModerationAPI.JsonConverters.UpdateBrandResponseStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.UpdateBrandResponseStatus?))
+                {
+                    return new global::ModerationAPI.JsonConverters.UpdateBrandResponseStatusNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::ModerationAPI.AuthorBlockedWebhookVersion))
