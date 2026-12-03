@@ -68,6 +68,39 @@
     },
     {
       "Order": 7,
+      "Title": "Create a brand",
+      "Slug": "createbrand",
+      "Description": "Create a brand with its name. A moderation request or a campaign with an unknown brand ID also creates the brand, but with no name. Create the brand first to show its name in the dashboard and in the brand endpoints.",
+      "Language": "csharp",
+      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateBrandRequest\u003E(\n    @\u0022{\n  \u0022\u0022id\u0022\u0022: \u0022\u0022BQ4N8ZR\u0022\u0022,\n  \u0022\u0022name\u0022\u0022: \u0022\u0022Nordic Parcel\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Brands.CreateAsync(\n    request: request\n);",
+      "Format": "sdk",
+      "OperationId": "createBrand",
+      "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    },
+    {
+      "Order": 8,
+      "Title": "Create a campaign",
+      "Slug": "createcampaign",
+      "Description": "Create a campaign with its registration. Create each campaign before it sends its first message, so its messages are checked against the registration from the first message. A moderation request with an unknown campaign ID creates a campaign with no registration. Use the update endpoint to add the registration to such a campaign.",
+      "Language": "csharp",
+      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateBrandRequest\u003E(\n    @\u0022{\n  \u0022\u0022id\u0022\u0022: \u0022\u0022CX7Y2KP\u0022\u0022,\n  \u0022\u0022brandId\u0022\u0022: \u0022\u0022BQ4N8ZR\u0022\u0022,\n  \u0022\u0022name\u0022\u0022: \u0022\u0022Order updates\u0022\u0022,\n  \u0022\u0022useCases\u0022\u0022: [\n    \u0022\u0022CUSTOMER_CARE\u0022\u0022,\n    \u0022\u0022DELIVERY_NOTIFICATION\u0022\u0022\n  ],\n  \u0022\u0022description\u0022\u0022: \u0022\u0022Shipping and delivery updates for orders placed on our web shop.\u0022\u0022,\n  \u0022\u0022registeredBrandNames\u0022\u0022: [\n    \u0022\u0022Nordic Parcel\u0022\u0022\n  ],\n  \u0022\u0022websites\u0022\u0022: [\n    \u0022\u0022nordicparcel.dk\u0022\u0022\n  ],\n  \u0022\u0022sampleMessages\u0022\u0022: [\n    \u0022\u0022Nordic Parcel: Your order 4821 has shipped. Track it at nordicparcel.dk/t/4821\u0022\u0022\n  ],\n  \u0022\u0022declared\u0022\u0022: {\n    \u0022\u0022links\u0022\u0022: true,\n    \u0022\u0022phoneNumbers\u0022\u0022: false,\n    \u0022\u0022lending\u0022\u0022: false,\n    \u0022\u0022ageGated\u0022\u0022: false\n  }\n}\u0022)!;\n\nvar response = await client.Brands.CreateAsync(\n    request: request\n);",
+      "Format": "sdk",
+      "OperationId": "createCampaign",
+      "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    },
+    {
+      "Order": 9,
+      "Title": "Update a campaign",
+      "Slug": "updatecampaign",
+      "Description": "Update a campaign. Fields that you do not send stay as they are. If the ID is new, the campaign is created.",
+      "Language": "http",
+      "Code": "### Update a campaign\n# @name updateCampaign\nPUT {{host}}/campaigns/{{id}}\nAuthorization: Bearer {{token}}\nProject-Id: {{Project-Id}}\nContent-Type: application/json\nAccept: application/json\n\n{\n  \u0022websites\u0022: [\n    \u0022nordicparcel.dk\u0022,\n    \u0022nordicparcel.com\u0022\n  ]\n}\n\n## Responses\n# 200\n# Description: Campaign saved successfully\n# Content-Type: application/json\n# 400\n# Description: Invalid input data\n# Content-Type: application/json\n# 401\n# Description: Authorization not provided\n# Content-Type: application/json\n# 403\n# Description: Insufficient access\n# Content-Type: application/json\n# 429\n# Description: Too many requests. Retry after the number of seconds in the \u0060Retry-After\u0060 header.\n# Content-Type: application/json",
+      "Format": "http",
+      "OperationId": "updateCampaign",
+      "Setup": null
+    },
+    {
+      "Order": 10,
       "Title": "Update channel guidelines",
       "Slug": "updatechannelguidelines",
       "Description": "Add, change or delete guidelines by key. A new key adds a guideline and needs \u0060instructions\u0060; an existing key changes it; \u0060enabled: false\u0060 deletes it with its instructions. Write instructions as one or two plain sentences that say what to flag. The key shows in results and rules, so use a short name such as \u0060sales_pitch\u0060. Only the guidelines you send change. All changes are saved together, or none when one fails. Needs the \u0060channels:write\u0060 permission.",
@@ -78,7 +111,7 @@
       "Setup": null
     },
     {
-      "Order": 8,
+      "Order": 11,
       "Title": "Update channel policies",
       "Slug": "updatechannelpolicies",
       "Description": "Turn policies on or off and change their flag, threshold and settings, by \u0060key\u0060 from Get channel policies. Only the policies you send change; settings you leave out keep their value. All changes are saved together, or none when one fails. To make a channel run only a custom guideline, turn the other policies off here and add the guideline with Update channel guidelines. Returns the full list as Get channel policies does. Needs the \u0060channels:write\u0060 permission.",
@@ -89,7 +122,7 @@
       "Setup": null
     },
     {
-      "Order": 9,
+      "Order": 12,
       "Title": "Update channel wordlists",
       "Slug": "updatechannelwordlists",
       "Description": "Make the channel use wordlists or stop using them, and set how each one matches. Only the wordlists you send change. All changes are saved together, or none when one fails. Needs the \u0060channels:write\u0060 permission.",
@@ -100,7 +133,7 @@
       "Setup": null
     },
     {
-      "Order": 10,
+      "Order": 13,
       "Title": "Reject content",
       "Slug": "rejectcontent",
       "Description": "Reject a content item with the built-in reject action, and resolve it in the review queue.",
@@ -111,18 +144,18 @@
       "Setup": null
     },
     {
-      "Order": 11,
+      "Order": 14,
       "Title": "Send feedback",
       "Slug": "createfeedback",
       "Description": "Sends a feature request, bug report or other feedback to the Moderation API team. The team reads every request and can reply by email. Limited to 5 requests per minute per organization.",
       "Language": "csharp",
-      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateFeedbackRequest\u003E(\n    @\u0022{\n  \u0022\u0022title\u0022\u0022: \u0022\u0022Filter queue items by author trust level\u0022\u0022,\n  \u0022\u0022description\u0022\u0022: \u0022\u0022We review queue items by hand. We want to see items from new authors first, so we need a filter for trust level on the queue items list.\u0022\u0022,\n  \u0022\u0022type\u0022\u0022: \u0022\u0022feature_request\u0022\u0022,\n  \u0022\u0022source\u0022\u0022: \u0022\u0022mcp\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Feedback.CreateAsync(\n    request: request\n);",
+      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateBrandRequest\u003E(\n    @\u0022{\n  \u0022\u0022title\u0022\u0022: \u0022\u0022Filter queue items by author trust level\u0022\u0022,\n  \u0022\u0022description\u0022\u0022: \u0022\u0022We review queue items by hand. We want to see items from new authors first, so we need a filter for trust level on the queue items list.\u0022\u0022,\n  \u0022\u0022type\u0022\u0022: \u0022\u0022feature_request\u0022\u0022,\n  \u0022\u0022source\u0022\u0022: \u0022\u0022mcp\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Brands.CreateAsync(\n    request: request\n);",
       "Format": "sdk",
       "OperationId": "createFeedback",
       "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 12,
+      "Order": 15,
       "Title": "Resolve queue items",
       "Slug": "resolvequeueitems",
       "Description": "Mark up to 100 items of a queue as resolved in one request. Each item is resolved the same as with \u0060POST /queue/{id}/items/{itemId}/resolve\u0060, and each ID is an item \u0060id\u0060 or your \u0060contentId\u0060. IDs that match no item in the project are skipped and returned in \u0060notFoundIds\u0060.",
@@ -133,18 +166,18 @@
       "Setup": null
     },
     {
-      "Order": 13,
+      "Order": 16,
       "Title": "Create a rule",
       "Slug": "createrule",
       "Description": "Add a rule to a channel. Get the rule fields first: each condition\u0027s \u0060field\u0060 must be one of them, with an operator it takes and a value it can have. Try a rule with Simulate rules before you create it. Without a \u0060priority\u0060 the rule runs after the channel\u0027s other rules. Needs the \u0060channels:write\u0060 permission.",
       "Language": "csharp",
-      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateFeedbackRequest\u003E(\n    @\u0022{\n  \u0022\u0022name\u0022\u0022: \u0022\u0022Reject severe toxicity\u0022\u0022,\n  \u0022\u0022conditions\u0022\u0022: [\n    [\n      {\n        \u0022\u0022field\u0022\u0022: \u0022\u0022policy.toxicity.score\u0022\u0022,\n        \u0022\u0022operator\u0022\u0022: \u0022\u0022gte\u0022\u0022,\n        \u0022\u0022value\u0022\u0022: 0.9\n      }\n    ]\n  ],\n  \u0022\u0022action\u0022\u0022: \u0022\u0022reject\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Feedback.CreateAsync(\n    request: request\n);",
+      "Code": "using var client = new ModerationAPIClient(apiKey);\n\nvar request = global::System.Text.Json.JsonSerializer.Deserialize\u003Cglobal::ModerationAPI.CreateBrandRequest\u003E(\n    @\u0022{\n  \u0022\u0022name\u0022\u0022: \u0022\u0022Reject severe toxicity\u0022\u0022,\n  \u0022\u0022conditions\u0022\u0022: [\n    [\n      {\n        \u0022\u0022field\u0022\u0022: \u0022\u0022policy.toxicity.score\u0022\u0022,\n        \u0022\u0022operator\u0022\u0022: \u0022\u0022gte\u0022\u0022,\n        \u0022\u0022value\u0022\u0022: 0.9\n      }\n    ]\n  ],\n  \u0022\u0022action\u0022\u0022: \u0022\u0022reject\u0022\u0022\n}\u0022)!;\n\nvar response = await client.Brands.CreateAsync(\n    request: request\n);",
       "Format": "sdk",
       "OperationId": "createRule",
       "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 14,
+      "Order": 17,
       "Title": "Simulate rules",
       "Slug": "simulaterules",
       "Description": "Run a set of rules over the channel\u0027s recent requests and compare the actions with what those requests got. Nothing is saved. The rules are checked like in Create a rule, so a mistake fails here. Use it to check a rule before you create or change it. Needs the \u0060channels:read\u0060 permission.",
@@ -155,7 +188,7 @@
       "Setup": null
     },
     {
-      "Order": 15,
+      "Order": 18,
       "Title": "Update a rule",
       "Slug": "updaterule",
       "Description": "Change a rule. Fields you leave out keep their value; the \u0060key\u0060 never changes. \u0060enabled: false\u0060 turns the rule off and keeps it. New conditions are checked like in Create a rule. Needs the \u0060channels:write\u0060 permission.",
@@ -166,7 +199,7 @@
       "Setup": null
     },
     {
-      "Order": 16,
+      "Order": 19,
       "Title": "Create a webhook",
       "Slug": "webhooks-publiccreate",
       "Description": "Create a webhook subscribed to one or more event types. Deliveries use the v2 envelope and are signed with the project signing secret (see the signing secret endpoint).",
@@ -177,7 +210,7 @@
       "Setup": "This example assumes \u0060using ModerationAPI;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 17,
+      "Order": 20,
       "Title": "Add words to wordlist",
       "Slug": "wordlist-addwords",
       "Description": "Add words to an existing wordlist",

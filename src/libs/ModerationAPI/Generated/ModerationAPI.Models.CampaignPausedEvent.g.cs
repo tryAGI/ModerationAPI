@@ -4,7 +4,7 @@
 namespace ModerationAPI
 {
     /// <summary>
-    /// Example: {"id":"evt_clx9f2k0a0001abcd1234","type":"campaign.paused","api_version":"v2","created":"2026-05-08T12:34:56.789Z","data":{"object":{"id":"CD4MK7R","brandId":"BX2PL9Q","accountId":"acct_123","subAccountId":null,"name":"Appointment reminders","useCase":"CUSTOMER_CARE","description":"Appointment reminders for patients of Marlowe Dental Care.","registeredBrandNames":["Marlowe Dental Care"],"websites":["marlowedental.example"],"sampleMessages":["Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."],"declared":{"links":true,"phoneNumbers":false,"lending":false,"ageGated":false},"status":"paused","createdAt":"2026-11-01T09:00:00.000Z","updatedAt":"2026-11-30T12:00:00.000Z"}}}
+    /// Example: {"id":"evt_clx9f2k0a0001abcd1234","type":"campaign.paused","api_version":"v2","created":"2026-05-08T12:34:56.789Z","data":{"object":{"id":"CD4MK7R","brandId":"BX2PL9Q","accountId":"acct_123","subAccountId":null,"name":"Appointment reminders","useCases":["CUSTOMER_CARE"],"description":"Appointment reminders for patients of Marlowe Dental Care.","registeredBrandNames":["Marlowe Dental Care"],"websites":["marlowedental.example"],"sampleMessages":["Marlowe Dental Care: your appointment is tomorrow at 10:00. Reply STOP to opt out."],"declared":{"links":true,"phoneNumbers":false,"lending":false,"ageGated":false},"status":"paused","createdAt":"2026-11-01T09:00:00.000Z","updatedAt":"2026-11-30T12:00:00.000Z"}}}
     /// </summary>
     public sealed partial class CampaignPausedEvent
     {

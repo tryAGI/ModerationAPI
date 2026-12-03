@@ -30,7 +30,7 @@ namespace ModerationAPI
         public global::ModerationAPI.NewModerateModerateResponseCampaignBrandStatus? BrandStatus { get; set; }
 
         /// <summary>
-        /// The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
+        /// The campaign signals of the message: off_purpose (the message is in a group that does not fit the registered description of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("signals")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -58,7 +58,7 @@ namespace ModerationAPI
         /// The status of the campaign. A paused campaign is rejected.
         /// </param>
         /// <param name="signals">
-        /// The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
+        /// The campaign signals of the message: off_purpose (the message is in a group that does not fit the registered description of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`.
         /// </param>
         /// <param name="brandStatus">
         /// The status of the brand, or null when the campaign has none.

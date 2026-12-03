@@ -24,7 +24,7 @@ namespace ModerationAPI
         public required global::ModerationAPI.NewModerateModerateResponseCampaignClusterStatus Status { get; set; }
 
         /// <summary>
-        /// The group does not fit the purpose of the campaign, as registered or learned.
+        /// The group does not fit the registered description of the campaign. Always false when the campaign has no registered description.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("off_purpose")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -52,7 +52,7 @@ namespace ModerationAPI
         /// baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected.
         /// </param>
         /// <param name="offPurpose">
-        /// The group does not fit the purpose of the campaign, as registered or learned.
+        /// The group does not fit the registered description of the campaign. Always false when the campaign has no registered description.
         /// </param>
         /// <param name="baselineSimilarity">
         /// How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet.
