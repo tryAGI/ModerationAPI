@@ -47,6 +47,12 @@ namespace ModerationAPI
         public global::ModerationAPI.PublicActionPerformedAuthorQueue? Queue { get; set; }
 
         /// <summary>
+        /// The team member who performed the action. Null when no person acted: a rule, or an API call that named no moderator.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("moderator")]
+        public global::ModerationAPI.PublicModerator? Moderator { get; set; }
+
+        /// <summary>
         /// The author the action was performed on
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("author")]
@@ -83,6 +89,9 @@ namespace ModerationAPI
         /// <param name="queue">
         /// The queue the item belongs to, if any
         /// </param>
+        /// <param name="moderator">
+        /// The team member who performed the action. Null when no person acted: a rule, or an API call that named no moderator.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -93,7 +102,8 @@ namespace ModerationAPI
             string? key,
             string? name,
             string? value,
-            global::ModerationAPI.PublicActionPerformedAuthorQueue? queue)
+            global::ModerationAPI.PublicActionPerformedAuthorQueue? queue,
+            global::ModerationAPI.PublicModerator? moderator)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Key = key;
@@ -101,6 +111,7 @@ namespace ModerationAPI
             this.Value = value;
             this.CreatedAt = createdAt;
             this.Queue = queue;
+            this.Moderator = moderator;
             this.Author = author ?? throw new global::System.ArgumentNullException(nameof(author));
         }
 

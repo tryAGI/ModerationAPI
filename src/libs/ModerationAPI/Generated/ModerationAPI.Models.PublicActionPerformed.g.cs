@@ -47,6 +47,12 @@ namespace ModerationAPI
         public global::ModerationAPI.PublicActionPerformedQueue? Queue { get; set; }
 
         /// <summary>
+        /// The team member who performed the action. Null when no person acted: a rule, or an API call that named no moderator.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("moderator")]
+        public global::ModerationAPI.PublicModerator? Moderator { get; set; }
+
+        /// <summary>
         /// The content item the action was performed on, if any
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("item")]
@@ -85,6 +91,9 @@ namespace ModerationAPI
         /// <param name="queue">
         /// The queue the item belongs to, if any
         /// </param>
+        /// <param name="moderator">
+        /// The team member who performed the action. Null when no person acted: a rule, or an API call that named no moderator.
+        /// </param>
         /// <param name="item">
         /// The content item the action was performed on, if any
         /// </param>
@@ -101,6 +110,7 @@ namespace ModerationAPI
             string? name,
             string? value,
             global::ModerationAPI.PublicActionPerformedQueue? queue,
+            global::ModerationAPI.PublicModerator? moderator,
             global::ModerationAPI.PublicQueueItem? item,
             global::ModerationAPI.PublicAuthor? author)
         {
@@ -110,6 +120,7 @@ namespace ModerationAPI
             this.Value = value;
             this.CreatedAt = createdAt;
             this.Queue = queue;
+            this.Moderator = moderator;
             this.Item = item;
             this.Author = author;
         }
