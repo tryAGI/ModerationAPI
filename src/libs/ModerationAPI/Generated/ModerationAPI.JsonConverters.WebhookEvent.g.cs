@@ -63,6 +63,13 @@ namespace ModerationAPI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.AuthorActionEvent)}");
                 authorAction = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ModerationAPI.QueueItemNewEvent? queueItemNew = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.QueueItemNew)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.QueueItemNewEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.QueueItemNewEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.QueueItemNewEvent)}");
+                queueItemNew = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ModerationAPI.QueueItemCompletedEvent? queueItemResolved = default;
             if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.QueueItemResolved)
             {
@@ -169,6 +176,8 @@ namespace ModerationAPI.JsonConverters
 
                 authorAction,
 
+                queueItemNew,
+
                 queueItemResolved,
 
                 queueItemAction,
@@ -243,6 +252,12 @@ namespace ModerationAPI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.AuthorActionEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.AuthorActionEvent?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.AuthorActionEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAuthorAction(), typeInfo);
+            }
+            else if (value.IsQueueItemNew)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.QueueItemNewEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.QueueItemNewEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.QueueItemNewEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickQueueItemNew(), typeInfo);
             }
             else if (value.IsQueueItemResolved)
             {

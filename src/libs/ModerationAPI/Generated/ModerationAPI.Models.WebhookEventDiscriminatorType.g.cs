@@ -79,6 +79,10 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        QueueItemNew,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemRejected,
         /// <summary>
         ///
@@ -115,6 +119,7 @@ namespace ModerationAPI
                 WebhookEventDiscriminatorType.CampaignClusterRejected => "campaign_cluster.rejected",
                 WebhookEventDiscriminatorType.QueueItemAction => "queue_item.action",
                 WebhookEventDiscriminatorType.QueueItemAllowed => "queue_item.allowed",
+                WebhookEventDiscriminatorType.QueueItemNew => "queue_item.new",
                 WebhookEventDiscriminatorType.QueueItemRejected => "queue_item.rejected",
                 WebhookEventDiscriminatorType.QueueItemResolved => "queue_item.resolved",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -144,6 +149,7 @@ namespace ModerationAPI
                 "campaign_cluster.rejected" => WebhookEventDiscriminatorType.CampaignClusterRejected,
                 "queue_item.action" => WebhookEventDiscriminatorType.QueueItemAction,
                 "queue_item.allowed" => WebhookEventDiscriminatorType.QueueItemAllowed,
+                "queue_item.new" => WebhookEventDiscriminatorType.QueueItemNew,
                 "queue_item.rejected" => WebhookEventDiscriminatorType.QueueItemRejected,
                 "queue_item.resolved" => WebhookEventDiscriminatorType.QueueItemResolved,
                 _ => null,
