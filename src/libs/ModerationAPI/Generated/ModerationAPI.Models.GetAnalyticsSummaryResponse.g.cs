@@ -44,7 +44,7 @@ namespace ModerationAPI
         public required int PendingReview { get; set; }
 
         /// <summary>
-        /// Set when the flag rate of the last 2 days is at least 2 times the rate of the 30 days before, with at least 50 flagged requests. Null when there is no spike. Always for the full project: the range and channel do not change it.
+        /// Set when today or yesterday flagged far more than usual: a flag rate far outside the last 28 days, at least 2 times the usual flagged count for that weekday, and at least 50 flagged requests. Today is checked first. Null when there is no spike. Always for the full project: the range and channel do not change it.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("flagRateSpike")]
         public global::ModerationAPI.GetAnalyticsSummaryResponseFlagRateSpike? FlagRateSpike { get; set; }
@@ -74,7 +74,7 @@ namespace ModerationAPI
         /// The channel the numbers are for. Null when they are for all channels.
         /// </param>
         /// <param name="flagRateSpike">
-        /// Set when the flag rate of the last 2 days is at least 2 times the rate of the 30 days before, with at least 50 flagged requests. Null when there is no spike. Always for the full project: the range and channel do not change it.
+        /// Set when today or yesterday flagged far more than usual: a flag rate far outside the last 28 days, at least 2 times the usual flagged count for that weekday, and at least 50 flagged requests. Today is checked first. Null when there is no spike. Always for the full project: the range and channel do not change it.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
