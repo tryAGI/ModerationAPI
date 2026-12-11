@@ -9,35 +9,35 @@ namespace ModerationAPI
     public sealed partial class GetAnalyticsSummaryResponseFlagRateSpike
     {
         /// <summary>
-        /// How many times higher the recent flag rate is than the baseline, for example 2.4.
+        /// How many times higher the flag rate of the spike day is than the usual rate, for example 2.4.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("multiple")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required double Multiple { get; set; }
 
         /// <summary>
-        /// The flag rate in the last 2 days.
+        /// The flag rate of the spike day: today or yesterday.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("recentFlagRate")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required double RecentFlagRate { get; set; }
 
         /// <summary>
-        /// The flag rate in the 30 days before that.
+        /// The usual flag rate: the median of the 28 days before the spike day.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("baselineFlagRate")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required double BaselineFlagRate { get; set; }
 
         /// <summary>
-        /// Flagged requests in the last 2 days.
+        /// Flagged requests on the spike day.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("recentFlagged")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int RecentFlagged { get; set; }
 
         /// <summary>
-        /// Requests in the last 2 days.
+        /// Requests on the spike day.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("recentRequests")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -53,19 +53,19 @@ namespace ModerationAPI
         /// Initializes a new instance of the <see cref="GetAnalyticsSummaryResponseFlagRateSpike" /> class.
         /// </summary>
         /// <param name="multiple">
-        /// How many times higher the recent flag rate is than the baseline, for example 2.4.
+        /// How many times higher the flag rate of the spike day is than the usual rate, for example 2.4.
         /// </param>
         /// <param name="recentFlagRate">
-        /// The flag rate in the last 2 days.
+        /// The flag rate of the spike day: today or yesterday.
         /// </param>
         /// <param name="baselineFlagRate">
-        /// The flag rate in the 30 days before that.
+        /// The usual flag rate: the median of the 28 days before the spike day.
         /// </param>
         /// <param name="recentFlagged">
-        /// Flagged requests in the last 2 days.
+        /// Flagged requests on the spike day.
         /// </param>
         /// <param name="recentRequests">
-        /// Requests in the last 2 days.
+        /// Requests on the spike day.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
