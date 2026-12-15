@@ -23127,6 +23127,7 @@
                     "manual": false
                   }
                 ],
+                "severity": 0.89,
                 "flagged_fields": [],
                 "language": "en",
                 "content": {
@@ -23405,6 +23406,13 @@
               }
             ],
             "description": "Moderation labels applied to the content"
+          },
+          "severity": {
+            "description": "Severity score from 0 to 1, if available.",
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "flagged_fields": {
             "type": "array",
@@ -23747,6 +23755,7 @@
           "id",
           "flagged",
           "labels",
+          "severity",
           "flagged_fields",
           "language",
           "content",
@@ -23824,6 +23833,7 @@
                     "manual": false
                   }
                 ],
+                "severity": 0.89,
                 "flagged_fields": [],
                 "language": "en",
                 "content": {
@@ -23955,6 +23965,7 @@
                     "manual": false
                   }
                 ],
+                "severity": 0.89,
                 "flagged_fields": [],
                 "language": "en",
                 "content": {
@@ -24152,6 +24163,7 @@
                     "manual": false
                   }
                 ],
+                "severity": 0.89,
                 "flagged_fields": [],
                 "language": "en",
                 "content": {
@@ -24265,6 +24277,7 @@
                 "id": "item_xyz790",
                 "flagged": false,
                 "labels": [],
+                "severity": 0,
                 "flagged_fields": [],
                 "language": "en",
                 "content": {

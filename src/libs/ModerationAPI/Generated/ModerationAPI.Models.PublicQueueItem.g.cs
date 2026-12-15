@@ -28,6 +28,12 @@ namespace ModerationAPI
         public global::System.Collections.Generic.IList<global::ModerationAPI.PublicQueueItemLabelsVariant1Item>? Labels { get; set; }
 
         /// <summary>
+        /// Severity score from 0 to 1, if available.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("severity")]
+        public double? Severity { get; set; }
+
+        /// <summary>
         /// For object content, the field keys (e.g. "bio") that triggered a flag. Empty when no fields were flagged or the content is not an object.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("flagged_fields")]
@@ -118,6 +124,9 @@ namespace ModerationAPI
         /// <param name="labels">
         /// Moderation labels applied to the content
         /// </param>
+        /// <param name="severity">
+        /// Severity score from 0 to 1, if available.
+        /// </param>
         /// <param name="language">
         /// Detected ISO language code, if available
         /// </param>
@@ -149,6 +158,7 @@ namespace ModerationAPI
             global::System.DateTime timestamp,
             bool? flagged,
             global::System.Collections.Generic.IList<global::ModerationAPI.PublicQueueItemLabelsVariant1Item>? labels,
+            double? severity,
             string? language,
             object? metadata,
             global::ModerationAPI.PublicQueueItemClientAction? clientAction,
@@ -160,6 +170,7 @@ namespace ModerationAPI
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Flagged = flagged;
             this.Labels = labels;
+            this.Severity = severity;
             this.FlaggedFields = flaggedFields ?? throw new global::System.ArgumentNullException(nameof(flaggedFields));
             this.Language = language;
             this.Content = content;
