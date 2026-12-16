@@ -274,6 +274,80 @@ namespace ModerationAPI
             : throw new global::System.InvalidOperationException($"Expected union variant 'QueueItemNew' but the value was {ToString()}.");
 
         /// <summary>
+        /// Example: {"id":"evt_clx9f2k0a0001abcd1234","type":"content.rejected","api_version":"v2","created":"2026-05-08T12:34:56.789Z","data":{"object":{"item":{"id":"item_xyz789","flagged":true,"labels":[{"label":"classifier/spam","score":0.94,"flagged":true,"manual":false}],"severity":0.89,"flagged_fields":[],"language":"en","content":{"type":"text","text":"Buy crypto now!"},"timestamp":"2026-05-08T12:34:56.789Z","metadata":null,"client_action":null,"conversation_id":null,"author_id":"user-555","channel_key":null,"meta_type":"comment"},"author":{"id":"auth_555","external_id":"user-555","profile_picture":null,"external_link":null,"name":"Jane Doe","email":"jane@example.com","company":null,"first_seen":1746792000000,"last_seen":1746792000000,"last_incident":null,"status":"enabled","trust_level":{"level":1,"manual":false},"block":null,"risk_evaluation":null,"metrics":{"total_content":42,"flagged_content":7,"average_sentiment":-0.1},"metadata":{}}}}}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ModerationAPI.ContentRejectedEvent? ContentRejected { get; init; }
+#else
+        public global::ModerationAPI.ContentRejectedEvent? ContentRejected { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ContentRejected))]
+#endif
+        public bool IsContentRejected => ContentRejected != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickContentRejected(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ModerationAPI.ContentRejectedEvent? value)
+        {
+            value = ContentRejected;
+            return IsContentRejected;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ContentRejectedEvent PickContentRejected() => ContentRejected is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ContentRejected' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Example: {"id":"evt_clx9f2k0a0001abcd1234","type":"content.allowed","api_version":"v2","created":"2026-05-08T12:34:56.789Z","data":{"object":{"item":{"id":"item_xyz790","flagged":false,"labels":[],"severity":0,"flagged_fields":[],"language":"en","content":{"type":"text","text":"Buy crypto now!"},"timestamp":"2026-05-08T12:34:56.789Z","metadata":null,"client_action":null,"conversation_id":null,"author_id":"user-555","channel_key":null,"meta_type":"comment"},"author":{"id":"auth_555","external_id":"user-555","profile_picture":null,"external_link":null,"name":"Jane Doe","email":"jane@example.com","company":null,"first_seen":1746792000000,"last_seen":1746792000000,"last_incident":null,"status":"enabled","trust_level":{"level":1,"manual":false},"block":null,"risk_evaluation":null,"metrics":{"total_content":42,"flagged_content":7,"average_sentiment":-0.1},"metadata":{}}}}}
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ModerationAPI.ContentAllowedEvent? ContentAllowed { get; init; }
+#else
+        public global::ModerationAPI.ContentAllowedEvent? ContentAllowed { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ContentAllowed))]
+#endif
+        public bool IsContentAllowed => ContentAllowed != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickContentAllowed(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ModerationAPI.ContentAllowedEvent? value)
+        {
+            value = ContentAllowed;
+            return IsContentAllowed;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ModerationAPI.ContentAllowedEvent PickContentAllowed() => ContentAllowed is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ContentAllowed' but the value was {ToString()}.");
+
+        /// <summary>
         /// Example: {"id":"evt_clx9f2k0a0001abcd1234","type":"queue_item.resolved","api_version":"v2","created":"2026-05-08T12:34:56.789Z","data":{"object":{"item":{"id":"item_xyz789","flagged":true,"labels":[{"label":"classifier/spam","score":0.94,"flagged":true,"manual":false}],"severity":0.89,"flagged_fields":[],"language":"en","content":{"type":"text","text":"Buy crypto now!"},"timestamp":"2026-05-08T12:34:56.789Z","metadata":null,"client_action":null,"conversation_id":null,"author_id":"user-555","channel_key":null,"meta_type":"comment"},"author":{"id":"auth_555","external_id":"user-555","profile_picture":null,"external_link":null,"name":"Jane Doe","email":"jane@example.com","company":null,"first_seen":1746792000000,"last_seen":1746792000000,"last_incident":null,"status":"blocked","trust_level":{"level":-1,"manual":false},"block":{"until":null,"reason":"Repeated spam violations"},"risk_evaluation":null,"metrics":{"total_content":42,"flagged_content":7,"average_sentiment":-0.1},"metadata":{}},"queue":{"id":"que_abc123"},"moderator":{"id":"user_2abc","name":"Alex Moderator","email":"alex@example.com"}}}}
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -917,6 +991,52 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator WebhookEvent(global::ModerationAPI.ContentRejectedEvent value) => new WebhookEvent((global::ModerationAPI.ContentRejectedEvent?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ModerationAPI.ContentRejectedEvent?(WebhookEvent @this) => @this.ContentRejected;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public WebhookEvent(global::ModerationAPI.ContentRejectedEvent? value)
+        {
+            ContentRejected = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static WebhookEvent FromContentRejected(global::ModerationAPI.ContentRejectedEvent? value) => new WebhookEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator WebhookEvent(global::ModerationAPI.ContentAllowedEvent value) => new WebhookEvent((global::ModerationAPI.ContentAllowedEvent?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ModerationAPI.ContentAllowedEvent?(WebhookEvent @this) => @this.ContentAllowed;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public WebhookEvent(global::ModerationAPI.ContentAllowedEvent? value)
+        {
+            ContentAllowed = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static WebhookEvent FromContentAllowed(global::ModerationAPI.ContentAllowedEvent? value) => new WebhookEvent(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator WebhookEvent(global::ModerationAPI.QueueItemCompletedEvent value) => new WebhookEvent((global::ModerationAPI.QueueItemCompletedEvent?)value);
 
         /// <summary>
@@ -1225,6 +1345,8 @@ namespace ModerationAPI
             global::ModerationAPI.AuthorTrustLevelChangedEvent? authorTrustLevelChanged,
             global::ModerationAPI.AuthorActionEvent? authorAction,
             global::ModerationAPI.QueueItemNewEvent? queueItemNew,
+            global::ModerationAPI.ContentRejectedEvent? contentRejected,
+            global::ModerationAPI.ContentAllowedEvent? contentAllowed,
             global::ModerationAPI.QueueItemCompletedEvent? queueItemResolved,
             global::ModerationAPI.QueueItemActionEvent? queueItemAction,
             global::ModerationAPI.QueueItemRejectedEvent? queueItemRejected,
@@ -1249,6 +1371,8 @@ namespace ModerationAPI
             AuthorTrustLevelChanged = authorTrustLevelChanged;
             AuthorAction = authorAction;
             QueueItemNew = queueItemNew;
+            ContentRejected = contentRejected;
+            ContentAllowed = contentAllowed;
             QueueItemResolved = queueItemResolved;
             QueueItemAction = queueItemAction;
             QueueItemRejected = queueItemRejected;
@@ -1281,6 +1405,8 @@ namespace ModerationAPI
             QueueItemRejected as object ??
             QueueItemAction as object ??
             QueueItemResolved as object ??
+            ContentAllowed as object ??
+            ContentRejected as object ??
             QueueItemNew as object ??
             AuthorAction as object ??
             AuthorTrustLevelChanged as object ??
@@ -1301,6 +1427,8 @@ namespace ModerationAPI
             AuthorTrustLevelChanged?.ToString() ??
             AuthorAction?.ToString() ??
             QueueItemNew?.ToString() ??
+            ContentRejected?.ToString() ??
+            ContentAllowed?.ToString() ??
             QueueItemResolved?.ToString() ??
             QueueItemAction?.ToString() ??
             QueueItemRejected?.ToString() ??
@@ -1321,7 +1449,7 @@ namespace ModerationAPI
         /// </summary>
         public bool Validate()
         {
-            return IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && IsCampaignNewWebsite;
+            return IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && IsCampaignClusterRejected && !IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && IsCampaignNewBrandName && !IsCampaignNewWebsite || !IsAuthorBlocked && !IsAuthorUnblocked && !IsAuthorSuspended && !IsAuthorUpdated && !IsAuthorTrustLevelChanged && !IsAuthorAction && !IsQueueItemNew && !IsContentRejected && !IsContentAllowed && !IsQueueItemResolved && !IsQueueItemAction && !IsQueueItemRejected && !IsQueueItemAllowed && !IsCampaignPaused && !IsCampaignResumed && !IsBrandBlocked && !IsBrandEnabled && !IsCampaignClusterNew && !IsCampaignClusterAllowed && !IsCampaignClusterRejected && !IsCampaignNewBrandName && IsCampaignNewWebsite;
         }
 
         /// <summary>
@@ -1335,6 +1463,8 @@ namespace ModerationAPI
             global::System.Func<global::ModerationAPI.AuthorTrustLevelChangedEvent, TResult>? authorTrustLevelChanged = null,
             global::System.Func<global::ModerationAPI.AuthorActionEvent, TResult>? authorAction = null,
             global::System.Func<global::ModerationAPI.QueueItemNewEvent, TResult>? queueItemNew = null,
+            global::System.Func<global::ModerationAPI.ContentRejectedEvent, TResult>? contentRejected = null,
+            global::System.Func<global::ModerationAPI.ContentAllowedEvent, TResult>? contentAllowed = null,
             global::System.Func<global::ModerationAPI.QueueItemCompletedEvent, TResult>? queueItemResolved = null,
             global::System.Func<global::ModerationAPI.QueueItemActionEvent, TResult>? queueItemAction = null,
             global::System.Func<global::ModerationAPI.QueueItemRejectedEvent, TResult>? queueItemRejected = null,
@@ -1383,57 +1513,65 @@ namespace ModerationAPI
             {
                 return queueItemNew(__value6);
             }
-            else if (QueueItemResolved is { } __value7 && queueItemResolved != null)
+            else if (ContentRejected is { } __value7 && contentRejected != null)
             {
-                return queueItemResolved(__value7);
+                return contentRejected(__value7);
             }
-            else if (QueueItemAction is { } __value8 && queueItemAction != null)
+            else if (ContentAllowed is { } __value8 && contentAllowed != null)
             {
-                return queueItemAction(__value8);
+                return contentAllowed(__value8);
             }
-            else if (QueueItemRejected is { } __value9 && queueItemRejected != null)
+            else if (QueueItemResolved is { } __value9 && queueItemResolved != null)
             {
-                return queueItemRejected(__value9);
+                return queueItemResolved(__value9);
             }
-            else if (QueueItemAllowed is { } __value10 && queueItemAllowed != null)
+            else if (QueueItemAction is { } __value10 && queueItemAction != null)
             {
-                return queueItemAllowed(__value10);
+                return queueItemAction(__value10);
             }
-            else if (CampaignPaused is { } __value11 && campaignPaused != null)
+            else if (QueueItemRejected is { } __value11 && queueItemRejected != null)
             {
-                return campaignPaused(__value11);
+                return queueItemRejected(__value11);
             }
-            else if (CampaignResumed is { } __value12 && campaignResumed != null)
+            else if (QueueItemAllowed is { } __value12 && queueItemAllowed != null)
             {
-                return campaignResumed(__value12);
+                return queueItemAllowed(__value12);
             }
-            else if (BrandBlocked is { } __value13 && brandBlocked != null)
+            else if (CampaignPaused is { } __value13 && campaignPaused != null)
             {
-                return brandBlocked(__value13);
+                return campaignPaused(__value13);
             }
-            else if (BrandEnabled is { } __value14 && brandEnabled != null)
+            else if (CampaignResumed is { } __value14 && campaignResumed != null)
             {
-                return brandEnabled(__value14);
+                return campaignResumed(__value14);
             }
-            else if (CampaignClusterNew is { } __value15 && campaignClusterNew != null)
+            else if (BrandBlocked is { } __value15 && brandBlocked != null)
             {
-                return campaignClusterNew(__value15);
+                return brandBlocked(__value15);
             }
-            else if (CampaignClusterAllowed is { } __value16 && campaignClusterAllowed != null)
+            else if (BrandEnabled is { } __value16 && brandEnabled != null)
             {
-                return campaignClusterAllowed(__value16);
+                return brandEnabled(__value16);
             }
-            else if (CampaignClusterRejected is { } __value17 && campaignClusterRejected != null)
+            else if (CampaignClusterNew is { } __value17 && campaignClusterNew != null)
             {
-                return campaignClusterRejected(__value17);
+                return campaignClusterNew(__value17);
             }
-            else if (CampaignNewBrandName is { } __value18 && campaignNewBrandName != null)
+            else if (CampaignClusterAllowed is { } __value18 && campaignClusterAllowed != null)
             {
-                return campaignNewBrandName(__value18);
+                return campaignClusterAllowed(__value18);
             }
-            else if (CampaignNewWebsite is { } __value19 && campaignNewWebsite != null)
+            else if (CampaignClusterRejected is { } __value19 && campaignClusterRejected != null)
             {
-                return campaignNewWebsite(__value19);
+                return campaignClusterRejected(__value19);
+            }
+            else if (CampaignNewBrandName is { } __value20 && campaignNewBrandName != null)
+            {
+                return campaignNewBrandName(__value20);
+            }
+            else if (CampaignNewWebsite is { } __value21 && campaignNewWebsite != null)
+            {
+                return campaignNewWebsite(__value21);
             }
 
             return default(TResult);
@@ -1457,6 +1595,10 @@ namespace ModerationAPI
 
             global::System.Action<global::ModerationAPI.QueueItemNewEvent>? queueItemNew = null,
 
+            global::System.Action<global::ModerationAPI.ContentRejectedEvent>? contentRejected = null,
+
+            global::System.Action<global::ModerationAPI.ContentAllowedEvent>? contentAllowed = null,
+
             global::System.Action<global::ModerationAPI.QueueItemCompletedEvent>? queueItemResolved = null,
 
             global::System.Action<global::ModerationAPI.QueueItemActionEvent>? queueItemAction = null,
@@ -1517,57 +1659,65 @@ namespace ModerationAPI
             {
                 queueItemNew?.Invoke(__value6);
             }
-            else if (QueueItemResolved is { } __value7)
+            else if (ContentRejected is { } __value7)
             {
-                queueItemResolved?.Invoke(__value7);
+                contentRejected?.Invoke(__value7);
             }
-            else if (QueueItemAction is { } __value8)
+            else if (ContentAllowed is { } __value8)
             {
-                queueItemAction?.Invoke(__value8);
+                contentAllowed?.Invoke(__value8);
             }
-            else if (QueueItemRejected is { } __value9)
+            else if (QueueItemResolved is { } __value9)
             {
-                queueItemRejected?.Invoke(__value9);
+                queueItemResolved?.Invoke(__value9);
             }
-            else if (QueueItemAllowed is { } __value10)
+            else if (QueueItemAction is { } __value10)
             {
-                queueItemAllowed?.Invoke(__value10);
+                queueItemAction?.Invoke(__value10);
             }
-            else if (CampaignPaused is { } __value11)
+            else if (QueueItemRejected is { } __value11)
             {
-                campaignPaused?.Invoke(__value11);
+                queueItemRejected?.Invoke(__value11);
             }
-            else if (CampaignResumed is { } __value12)
+            else if (QueueItemAllowed is { } __value12)
             {
-                campaignResumed?.Invoke(__value12);
+                queueItemAllowed?.Invoke(__value12);
             }
-            else if (BrandBlocked is { } __value13)
+            else if (CampaignPaused is { } __value13)
             {
-                brandBlocked?.Invoke(__value13);
+                campaignPaused?.Invoke(__value13);
             }
-            else if (BrandEnabled is { } __value14)
+            else if (CampaignResumed is { } __value14)
             {
-                brandEnabled?.Invoke(__value14);
+                campaignResumed?.Invoke(__value14);
             }
-            else if (CampaignClusterNew is { } __value15)
+            else if (BrandBlocked is { } __value15)
             {
-                campaignClusterNew?.Invoke(__value15);
+                brandBlocked?.Invoke(__value15);
             }
-            else if (CampaignClusterAllowed is { } __value16)
+            else if (BrandEnabled is { } __value16)
             {
-                campaignClusterAllowed?.Invoke(__value16);
+                brandEnabled?.Invoke(__value16);
             }
-            else if (CampaignClusterRejected is { } __value17)
+            else if (CampaignClusterNew is { } __value17)
             {
-                campaignClusterRejected?.Invoke(__value17);
+                campaignClusterNew?.Invoke(__value17);
             }
-            else if (CampaignNewBrandName is { } __value18)
+            else if (CampaignClusterAllowed is { } __value18)
             {
-                campaignNewBrandName?.Invoke(__value18);
+                campaignClusterAllowed?.Invoke(__value18);
             }
-            else if (CampaignNewWebsite is { } __value19)
+            else if (CampaignClusterRejected is { } __value19)
             {
-                campaignNewWebsite?.Invoke(__value19);
+                campaignClusterRejected?.Invoke(__value19);
+            }
+            else if (CampaignNewBrandName is { } __value20)
+            {
+                campaignNewBrandName?.Invoke(__value20);
+            }
+            else if (CampaignNewWebsite is { } __value21)
+            {
+                campaignNewWebsite?.Invoke(__value21);
             }
         }
 
@@ -1582,6 +1732,8 @@ namespace ModerationAPI
             global::System.Action<global::ModerationAPI.AuthorTrustLevelChangedEvent>? authorTrustLevelChanged = null,
             global::System.Action<global::ModerationAPI.AuthorActionEvent>? authorAction = null,
             global::System.Action<global::ModerationAPI.QueueItemNewEvent>? queueItemNew = null,
+            global::System.Action<global::ModerationAPI.ContentRejectedEvent>? contentRejected = null,
+            global::System.Action<global::ModerationAPI.ContentAllowedEvent>? contentAllowed = null,
             global::System.Action<global::ModerationAPI.QueueItemCompletedEvent>? queueItemResolved = null,
             global::System.Action<global::ModerationAPI.QueueItemActionEvent>? queueItemAction = null,
             global::System.Action<global::ModerationAPI.QueueItemRejectedEvent>? queueItemRejected = null,
@@ -1630,57 +1782,65 @@ namespace ModerationAPI
             {
                 queueItemNew?.Invoke(__value6);
             }
-            else if (QueueItemResolved is { } __value7)
+            else if (ContentRejected is { } __value7)
             {
-                queueItemResolved?.Invoke(__value7);
+                contentRejected?.Invoke(__value7);
             }
-            else if (QueueItemAction is { } __value8)
+            else if (ContentAllowed is { } __value8)
             {
-                queueItemAction?.Invoke(__value8);
+                contentAllowed?.Invoke(__value8);
             }
-            else if (QueueItemRejected is { } __value9)
+            else if (QueueItemResolved is { } __value9)
             {
-                queueItemRejected?.Invoke(__value9);
+                queueItemResolved?.Invoke(__value9);
             }
-            else if (QueueItemAllowed is { } __value10)
+            else if (QueueItemAction is { } __value10)
             {
-                queueItemAllowed?.Invoke(__value10);
+                queueItemAction?.Invoke(__value10);
             }
-            else if (CampaignPaused is { } __value11)
+            else if (QueueItemRejected is { } __value11)
             {
-                campaignPaused?.Invoke(__value11);
+                queueItemRejected?.Invoke(__value11);
             }
-            else if (CampaignResumed is { } __value12)
+            else if (QueueItemAllowed is { } __value12)
             {
-                campaignResumed?.Invoke(__value12);
+                queueItemAllowed?.Invoke(__value12);
             }
-            else if (BrandBlocked is { } __value13)
+            else if (CampaignPaused is { } __value13)
             {
-                brandBlocked?.Invoke(__value13);
+                campaignPaused?.Invoke(__value13);
             }
-            else if (BrandEnabled is { } __value14)
+            else if (CampaignResumed is { } __value14)
             {
-                brandEnabled?.Invoke(__value14);
+                campaignResumed?.Invoke(__value14);
             }
-            else if (CampaignClusterNew is { } __value15)
+            else if (BrandBlocked is { } __value15)
             {
-                campaignClusterNew?.Invoke(__value15);
+                brandBlocked?.Invoke(__value15);
             }
-            else if (CampaignClusterAllowed is { } __value16)
+            else if (BrandEnabled is { } __value16)
             {
-                campaignClusterAllowed?.Invoke(__value16);
+                brandEnabled?.Invoke(__value16);
             }
-            else if (CampaignClusterRejected is { } __value17)
+            else if (CampaignClusterNew is { } __value17)
             {
-                campaignClusterRejected?.Invoke(__value17);
+                campaignClusterNew?.Invoke(__value17);
             }
-            else if (CampaignNewBrandName is { } __value18)
+            else if (CampaignClusterAllowed is { } __value18)
             {
-                campaignNewBrandName?.Invoke(__value18);
+                campaignClusterAllowed?.Invoke(__value18);
             }
-            else if (CampaignNewWebsite is { } __value19)
+            else if (CampaignClusterRejected is { } __value19)
             {
-                campaignNewWebsite?.Invoke(__value19);
+                campaignClusterRejected?.Invoke(__value19);
+            }
+            else if (CampaignNewBrandName is { } __value20)
+            {
+                campaignNewBrandName?.Invoke(__value20);
+            }
+            else if (CampaignNewWebsite is { } __value21)
+            {
+                campaignNewWebsite?.Invoke(__value21);
             }
         }
 
@@ -1705,6 +1865,10 @@ namespace ModerationAPI
                 typeof(global::ModerationAPI.AuthorActionEvent),
                 QueueItemNew,
                 typeof(global::ModerationAPI.QueueItemNewEvent),
+                ContentRejected,
+                typeof(global::ModerationAPI.ContentRejectedEvent),
+                ContentAllowed,
+                typeof(global::ModerationAPI.ContentAllowedEvent),
                 QueueItemResolved,
                 typeof(global::ModerationAPI.QueueItemCompletedEvent),
                 QueueItemAction,
@@ -1754,6 +1918,8 @@ namespace ModerationAPI
                 global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.AuthorTrustLevelChangedEvent?>.Default.Equals(AuthorTrustLevelChanged, other.AuthorTrustLevelChanged) &&
                 global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.AuthorActionEvent?>.Default.Equals(AuthorAction, other.AuthorAction) &&
                 global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.QueueItemNewEvent?>.Default.Equals(QueueItemNew, other.QueueItemNew) &&
+                global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.ContentRejectedEvent?>.Default.Equals(ContentRejected, other.ContentRejected) &&
+                global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.ContentAllowedEvent?>.Default.Equals(ContentAllowed, other.ContentAllowed) &&
                 global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.QueueItemCompletedEvent?>.Default.Equals(QueueItemResolved, other.QueueItemResolved) &&
                 global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.QueueItemActionEvent?>.Default.Equals(QueueItemAction, other.QueueItemAction) &&
                 global::System.Collections.Generic.EqualityComparer<global::ModerationAPI.QueueItemRejectedEvent?>.Default.Equals(QueueItemRejected, other.QueueItemRejected) &&

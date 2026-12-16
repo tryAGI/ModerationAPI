@@ -7190,7 +7190,9 @@
                                 "CAMPAIGN_CLUSTER_ALLOWED",
                                 "CAMPAIGN_CLUSTER_REJECTED",
                                 "CAMPAIGN_NEW_BRAND_NAME",
-                                "CAMPAIGN_NEW_WEBSITE"
+                                "CAMPAIGN_NEW_WEBSITE",
+                                "CONTENT_REJECTED",
+                                "CONTENT_ALLOWED"
                               ]
                             }
                           },
@@ -7390,7 +7392,9 @@
                         "CAMPAIGN_CLUSTER_ALLOWED",
                         "CAMPAIGN_CLUSTER_REJECTED",
                         "CAMPAIGN_NEW_BRAND_NAME",
-                        "CAMPAIGN_NEW_WEBSITE"
+                        "CAMPAIGN_NEW_WEBSITE",
+                        "CONTENT_REJECTED",
+                        "CONTENT_ALLOWED"
                       ]
                     },
                     "description": "Event types this webhook subscribes to. One webhook URL receives all events you list here."
@@ -7466,7 +7470,9 @@
                           "CAMPAIGN_CLUSTER_ALLOWED",
                           "CAMPAIGN_CLUSTER_REJECTED",
                           "CAMPAIGN_NEW_BRAND_NAME",
-                          "CAMPAIGN_NEW_WEBSITE"
+                          "CAMPAIGN_NEW_WEBSITE",
+                          "CONTENT_REJECTED",
+                          "CONTENT_ALLOWED"
                         ]
                       }
                     },
@@ -7661,7 +7667,9 @@
                           "CAMPAIGN_CLUSTER_ALLOWED",
                           "CAMPAIGN_CLUSTER_REJECTED",
                           "CAMPAIGN_NEW_BRAND_NAME",
-                          "CAMPAIGN_NEW_WEBSITE"
+                          "CAMPAIGN_NEW_WEBSITE",
+                          "CONTENT_REJECTED",
+                          "CONTENT_ALLOWED"
                         ]
                       }
                     },
@@ -7850,7 +7858,9 @@
                         "CAMPAIGN_CLUSTER_ALLOWED",
                         "CAMPAIGN_CLUSTER_REJECTED",
                         "CAMPAIGN_NEW_BRAND_NAME",
-                        "CAMPAIGN_NEW_WEBSITE"
+                        "CAMPAIGN_NEW_WEBSITE",
+                        "CONTENT_REJECTED",
+                        "CONTENT_ALLOWED"
                       ]
                     },
                     "description": "Event types this webhook subscribes to. One webhook URL receives all events you list here."
@@ -7913,7 +7923,9 @@
                           "CAMPAIGN_CLUSTER_ALLOWED",
                           "CAMPAIGN_CLUSTER_REJECTED",
                           "CAMPAIGN_NEW_BRAND_NAME",
-                          "CAMPAIGN_NEW_WEBSITE"
+                          "CAMPAIGN_NEW_WEBSITE",
+                          "CONTENT_REJECTED",
+                          "CONTENT_ALLOWED"
                         ]
                       }
                     },
@@ -23769,6 +23781,215 @@
         ],
         "additionalProperties": false
       },
+      "ContentRejectedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "content.rejected",
+            "description": "The event type.",
+            "example": "content.rejected"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicQueueItemEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "content.rejected",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "item": {
+                "id": "item_xyz789",
+                "flagged": true,
+                "labels": [
+                  {
+                    "label": "classifier/spam",
+                    "score": 0.94,
+                    "flagged": true,
+                    "manual": false
+                  }
+                ],
+                "severity": 0.89,
+                "flagged_fields": [],
+                "language": "en",
+                "content": {
+                  "type": "text",
+                  "text": "Buy crypto now!"
+                },
+                "timestamp": "2026-05-08T12:34:56.789Z",
+                "metadata": null,
+                "client_action": null,
+                "conversation_id": null,
+                "author_id": "user-555",
+                "channel_key": null,
+                "meta_type": "comment"
+              },
+              "author": {
+                "id": "auth_555",
+                "external_id": "user-555",
+                "profile_picture": null,
+                "external_link": null,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "company": null,
+                "first_seen": 1746792000000,
+                "last_seen": 1746792000000,
+                "last_incident": null,
+                "status": "enabled",
+                "trust_level": {
+                  "level": 1,
+                  "manual": false
+                },
+                "block": null,
+                "risk_evaluation": null,
+                "metrics": {
+                  "total_content": 42,
+                  "flagged_content": 7,
+                  "average_sentiment": -0.1
+                },
+                "metadata": {}
+              }
+            }
+          }
+        }
+      },
+      "ContentAllowedEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable event ID. Use this to dedupe retries.",
+            "example": "evt_clxxx..."
+          },
+          "type": {
+            "type": "string",
+            "const": "content.allowed",
+            "description": "The event type.",
+            "example": "content.allowed"
+          },
+          "api_version": {
+            "type": "string",
+            "const": "v2",
+            "example": "v2"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "ISO 8601 timestamp of when the event was emitted."
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "$ref": "#/components/schemas/PublicQueueItemEvent"
+              }
+            },
+            "required": [
+              "object"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "api_version",
+          "created",
+          "data"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "evt_clx9f2k0a0001abcd1234",
+          "type": "content.allowed",
+          "api_version": "v2",
+          "created": "2026-05-08T12:34:56.789Z",
+          "data": {
+            "object": {
+              "item": {
+                "id": "item_xyz790",
+                "flagged": false,
+                "labels": [],
+                "severity": 0,
+                "flagged_fields": [],
+                "language": "en",
+                "content": {
+                  "type": "text",
+                  "text": "Buy crypto now!"
+                },
+                "timestamp": "2026-05-08T12:34:56.789Z",
+                "metadata": null,
+                "client_action": null,
+                "conversation_id": null,
+                "author_id": "user-555",
+                "channel_key": null,
+                "meta_type": "comment"
+              },
+              "author": {
+                "id": "auth_555",
+                "external_id": "user-555",
+                "profile_picture": null,
+                "external_link": null,
+                "name": "Jane Doe",
+                "email": "jane@example.com",
+                "company": null,
+                "first_seen": 1746792000000,
+                "last_seen": 1746792000000,
+                "last_incident": null,
+                "status": "enabled",
+                "trust_level": {
+                  "level": 1,
+                  "manual": false
+                },
+                "block": null,
+                "risk_evaluation": null,
+                "metrics": {
+                  "total_content": 42,
+                  "flagged_content": 7,
+                  "average_sentiment": -0.1
+                },
+                "metadata": {}
+              }
+            }
+          }
+        }
+      },
       "QueueItemCompletedEvent": {
         "type": "object",
         "properties": {
@@ -25421,6 +25642,12 @@
             "$ref": "#/components/schemas/QueueItemNewEvent"
           },
           {
+            "$ref": "#/components/schemas/ContentRejectedEvent"
+          },
+          {
+            "$ref": "#/components/schemas/ContentAllowedEvent"
+          },
+          {
             "$ref": "#/components/schemas/QueueItemCompletedEvent"
           },
           {
@@ -25470,6 +25697,8 @@
             "author.trust_level_changed": "#/components/schemas/AuthorTrustLevelChangedEvent",
             "author.action": "#/components/schemas/AuthorActionEvent",
             "queue_item.new": "#/components/schemas/QueueItemNewEvent",
+            "content.rejected": "#/components/schemas/ContentRejectedEvent",
+            "content.allowed": "#/components/schemas/ContentAllowedEvent",
             "queue_item.resolved": "#/components/schemas/QueueItemCompletedEvent",
             "queue_item.action": "#/components/schemas/QueueItemActionEvent",
             "queue_item.rejected": "#/components/schemas/QueueItemRejectedEvent",
@@ -26620,8 +26849,8 @@
     "queue_item.new": {
       "post": {
         "operationId": "queueItemNew",
-        "summary": "An item was added to the review inbox",
-        "description": "Fired when a moderated item gets the recommendation `review`, which puts it in the project's default review queue (the review inbox). `queue.id` is the ID of that queue. Fires once for each request, after the item is stored. Custom queues with other filters do not fire this event.",
+        "summary": "Content was sent to review",
+        "description": "Fired when a moderated item gets the recommendation `review`, which puts it in the project's default review queue (the review inbox). `queue.id` is the ID of that queue. Fires once for each request, after the item is stored. Custom queues with other filters do not fire this event. A webhook gets at most 600 content events per minute (`queue_item.new`, `content.rejected` and `content.allowed` together). Events over the limit are not sent.",
         "tags": [
           "Webhooks"
         ],
@@ -26663,6 +26892,120 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/QueueItemNewEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "content.rejected": {
+      "post": {
+        "operationId": "contentRejected",
+        "summary": "Content was rejected by moderation",
+        "description": "Fired when a moderated item gets the recommendation `reject`. Fires once for each request, after the item is stored. For the reject action of a moderator, use `queue_item.rejected`. A webhook gets at most 600 content events per minute (`queue_item.new`, `content.rejected` and `content.allowed` together). Events over the limit are not sent.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentRejectedEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledge receipt. Any 2xx status closes the delivery as successful; non-2xx triggers retry with exponential backoff."
+          }
+        }
+      }
+    },
+    "content.allowed": {
+      "post": {
+        "operationId": "contentAllowed",
+        "summary": "Content was allowed by moderation",
+        "description": "Fired when a moderated item gets the recommendation `allow`. Fires once for each request, after the item is stored. For the allow action of a moderator, use `queue_item.allowed`. A webhook gets at most 600 content events per minute (`queue_item.new`, `content.rejected` and `content.allowed` together). Events over the limit are not sent.",
+        "tags": [
+          "Webhooks"
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "webhook-version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v2"
+              ]
+            },
+            "description": "Payload envelope version. Always `v2` for events documented here."
+          },
+          {
+            "in": "header",
+            "name": "webhook-event-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stable event ID (matches `id` in the body). Use to dedupe retries."
+          },
+          {
+            "in": "header",
+            "name": "modapi-signature",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HMAC-SHA256 signature of the raw request body, signed with the webhook secret. Verify before trusting the payload."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentAllowedEvent"
               }
             }
           }
@@ -26791,8 +27134,8 @@
     "queue_item.rejected": {
       "post": {
         "operationId": "queueItemRejected",
-        "summary": "A queue item was rejected",
-        "description": "Fired when the built-in **reject** action runs against a queue item. Same shape as `queue_item.action`. Customers who want every action firing should subscribe to both this and the other built-in/custom events; subscribing only to `queue_item.action` no longer catches built-in events.",
+        "summary": "The reject action was performed on a queue item",
+        "description": "Fired when the built-in **reject** action runs against a queue item. For content that moderation rejects, use `content.rejected`. Same shape as `queue_item.action`. Customers who want every action firing should subscribe to both this and the other built-in/custom events; subscribing only to `queue_item.action` no longer catches built-in events.",
         "tags": [
           "Webhooks"
         ],
@@ -26848,8 +27191,8 @@
     "queue_item.allowed": {
       "post": {
         "operationId": "queueItemAllowed",
-        "summary": "A queue item was allowed",
-        "description": "Fired when the built-in **allow** action runs against a queue item. Same shape as `queue_item.action`. Customers who want every action firing should subscribe to both this and the other built-in/custom events.",
+        "summary": "The allow action was performed on a queue item",
+        "description": "Fired when the built-in **allow** action runs against a queue item. For content that moderation allows, use `content.allowed`. Same shape as `queue_item.action`. Customers who want every action firing should subscribe to both this and the other built-in/custom events.",
         "tags": [
           "Webhooks"
         ],

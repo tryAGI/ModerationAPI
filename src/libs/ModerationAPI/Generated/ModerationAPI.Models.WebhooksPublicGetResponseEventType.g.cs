@@ -71,6 +71,14 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        ContentAllowed,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentRejected,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemAction,
         /// <summary>
         ///
@@ -117,6 +125,8 @@ namespace ModerationAPI
                 WebhooksPublicGetResponseEventType.CampaignNewWebsite => "CAMPAIGN_NEW_WEBSITE",
                 WebhooksPublicGetResponseEventType.CampaignPaused => "CAMPAIGN_PAUSED",
                 WebhooksPublicGetResponseEventType.CampaignResumed => "CAMPAIGN_RESUMED",
+                WebhooksPublicGetResponseEventType.ContentAllowed => "CONTENT_ALLOWED",
+                WebhooksPublicGetResponseEventType.ContentRejected => "CONTENT_REJECTED",
                 WebhooksPublicGetResponseEventType.QueueItemAction => "QUEUE_ITEM_ACTION",
                 WebhooksPublicGetResponseEventType.QueueItemAllowed => "QUEUE_ITEM_ALLOWED",
                 WebhooksPublicGetResponseEventType.QueueItemCompleted => "QUEUE_ITEM_COMPLETED",
@@ -147,6 +157,8 @@ namespace ModerationAPI
                 "CAMPAIGN_NEW_WEBSITE" => WebhooksPublicGetResponseEventType.CampaignNewWebsite,
                 "CAMPAIGN_PAUSED" => WebhooksPublicGetResponseEventType.CampaignPaused,
                 "CAMPAIGN_RESUMED" => WebhooksPublicGetResponseEventType.CampaignResumed,
+                "CONTENT_ALLOWED" => WebhooksPublicGetResponseEventType.ContentAllowed,
+                "CONTENT_REJECTED" => WebhooksPublicGetResponseEventType.ContentRejected,
                 "QUEUE_ITEM_ACTION" => WebhooksPublicGetResponseEventType.QueueItemAction,
                 "QUEUE_ITEM_ALLOWED" => WebhooksPublicGetResponseEventType.QueueItemAllowed,
                 "QUEUE_ITEM_COMPLETED" => WebhooksPublicGetResponseEventType.QueueItemCompleted,

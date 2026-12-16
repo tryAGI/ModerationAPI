@@ -70,6 +70,20 @@ namespace ModerationAPI.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.QueueItemNewEvent)}");
                 queueItemNew = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ModerationAPI.ContentRejectedEvent? contentRejected = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.ContentRejected)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.ContentRejectedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.ContentRejectedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.ContentRejectedEvent)}");
+                contentRejected = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ModerationAPI.ContentAllowedEvent? contentAllowed = default;
+            if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.ContentAllowed)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.ContentAllowedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.ContentAllowedEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ModerationAPI.ContentAllowedEvent)}");
+                contentAllowed = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ModerationAPI.QueueItemCompletedEvent? queueItemResolved = default;
             if (discriminator?.Type == global::ModerationAPI.WebhookEventDiscriminatorType.QueueItemResolved)
             {
@@ -178,6 +192,10 @@ namespace ModerationAPI.JsonConverters
 
                 queueItemNew,
 
+                contentRejected,
+
+                contentAllowed,
+
                 queueItemResolved,
 
                 queueItemAction,
@@ -258,6 +276,18 @@ namespace ModerationAPI.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.QueueItemNewEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.QueueItemNewEvent?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.QueueItemNewEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickQueueItemNew(), typeInfo);
+            }
+            else if (value.IsContentRejected)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.ContentRejectedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.ContentRejectedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.ContentRejectedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickContentRejected(), typeInfo);
+            }
+            else if (value.IsContentAllowed)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ModerationAPI.ContentAllowedEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ModerationAPI.ContentAllowedEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ModerationAPI.ContentAllowedEvent).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickContentAllowed(), typeInfo);
             }
             else if (value.IsQueueItemResolved)
             {

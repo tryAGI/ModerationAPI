@@ -71,6 +71,14 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        ContentAllowed,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentRejected,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemAction,
         /// <summary>
         ///
@@ -117,6 +125,8 @@ namespace ModerationAPI
                 WebhookEventDiscriminatorType.CampaignClusterAllowed => "campaign_cluster.allowed",
                 WebhookEventDiscriminatorType.CampaignClusterNew => "campaign_cluster.new",
                 WebhookEventDiscriminatorType.CampaignClusterRejected => "campaign_cluster.rejected",
+                WebhookEventDiscriminatorType.ContentAllowed => "content.allowed",
+                WebhookEventDiscriminatorType.ContentRejected => "content.rejected",
                 WebhookEventDiscriminatorType.QueueItemAction => "queue_item.action",
                 WebhookEventDiscriminatorType.QueueItemAllowed => "queue_item.allowed",
                 WebhookEventDiscriminatorType.QueueItemNew => "queue_item.new",
@@ -147,6 +157,8 @@ namespace ModerationAPI
                 "campaign_cluster.allowed" => WebhookEventDiscriminatorType.CampaignClusterAllowed,
                 "campaign_cluster.new" => WebhookEventDiscriminatorType.CampaignClusterNew,
                 "campaign_cluster.rejected" => WebhookEventDiscriminatorType.CampaignClusterRejected,
+                "content.allowed" => WebhookEventDiscriminatorType.ContentAllowed,
+                "content.rejected" => WebhookEventDiscriminatorType.ContentRejected,
                 "queue_item.action" => WebhookEventDiscriminatorType.QueueItemAction,
                 "queue_item.allowed" => WebhookEventDiscriminatorType.QueueItemAllowed,
                 "queue_item.new" => WebhookEventDiscriminatorType.QueueItemNew,
