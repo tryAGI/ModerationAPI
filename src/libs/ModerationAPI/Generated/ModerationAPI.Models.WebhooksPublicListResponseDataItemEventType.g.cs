@@ -71,6 +71,14 @@ namespace ModerationAPI
         /// <summary>
         ///
         /// </summary>
+        ContentAllowed,
+        /// <summary>
+        ///
+        /// </summary>
+        ContentRejected,
+        /// <summary>
+        ///
+        /// </summary>
         QueueItemAction,
         /// <summary>
         ///
@@ -117,6 +125,8 @@ namespace ModerationAPI
                 WebhooksPublicListResponseDataItemEventType.CampaignNewWebsite => "CAMPAIGN_NEW_WEBSITE",
                 WebhooksPublicListResponseDataItemEventType.CampaignPaused => "CAMPAIGN_PAUSED",
                 WebhooksPublicListResponseDataItemEventType.CampaignResumed => "CAMPAIGN_RESUMED",
+                WebhooksPublicListResponseDataItemEventType.ContentAllowed => "CONTENT_ALLOWED",
+                WebhooksPublicListResponseDataItemEventType.ContentRejected => "CONTENT_REJECTED",
                 WebhooksPublicListResponseDataItemEventType.QueueItemAction => "QUEUE_ITEM_ACTION",
                 WebhooksPublicListResponseDataItemEventType.QueueItemAllowed => "QUEUE_ITEM_ALLOWED",
                 WebhooksPublicListResponseDataItemEventType.QueueItemCompleted => "QUEUE_ITEM_COMPLETED",
@@ -147,6 +157,8 @@ namespace ModerationAPI
                 "CAMPAIGN_NEW_WEBSITE" => WebhooksPublicListResponseDataItemEventType.CampaignNewWebsite,
                 "CAMPAIGN_PAUSED" => WebhooksPublicListResponseDataItemEventType.CampaignPaused,
                 "CAMPAIGN_RESUMED" => WebhooksPublicListResponseDataItemEventType.CampaignResumed,
+                "CONTENT_ALLOWED" => WebhooksPublicListResponseDataItemEventType.ContentAllowed,
+                "CONTENT_REJECTED" => WebhooksPublicListResponseDataItemEventType.ContentRejected,
                 "QUEUE_ITEM_ACTION" => WebhooksPublicListResponseDataItemEventType.QueueItemAction,
                 "QUEUE_ITEM_ALLOWED" => WebhooksPublicListResponseDataItemEventType.QueueItemAllowed,
                 "QUEUE_ITEM_COMPLETED" => WebhooksPublicListResponseDataItemEventType.QueueItemCompleted,

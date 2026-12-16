@@ -73,6 +73,10 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.PublicQueueItemClientActionAction), TypeInfoPropertyName = "PublicQueueItemClientActionAction2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.PublicQueueItemClientActionBehavior), TypeInfoPropertyName = "PublicQueueItemClientActionBehavior2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.PublicQueueItemMetaType), TypeInfoPropertyName = "PublicQueueItemMetaType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentRejectedEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentRejectedEventData))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentAllowedEvent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentAllowedEventData))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemCompletedEvent))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemCompletedEventData))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemActionEvent))]
@@ -161,6 +165,8 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorTrustLevelChangedWebhookVersion), TypeInfoPropertyName = "AuthorTrustLevelChangedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorActionWebhookVersion), TypeInfoPropertyName = "AuthorActionWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemNewWebhookVersion), TypeInfoPropertyName = "QueueItemNewWebhookVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentRejectedWebhookVersion), TypeInfoPropertyName = "ContentRejectedWebhookVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentAllowedWebhookVersion), TypeInfoPropertyName = "ContentAllowedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemResolvedWebhookVersion), TypeInfoPropertyName = "QueueItemResolvedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemActionWebhookVersion), TypeInfoPropertyName = "QueueItemActionWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemRejectedWebhookVersion), TypeInfoPropertyName = "QueueItemRejectedWebhookVersion2")]
@@ -210,6 +216,8 @@ namespace ModerationAPI
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorTrustLevelChangedWebhookVersion?), TypeInfoPropertyName = "NullableAuthorTrustLevelChangedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.AuthorActionWebhookVersion?), TypeInfoPropertyName = "NullableAuthorActionWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemNewWebhookVersion?), TypeInfoPropertyName = "NullableQueueItemNewWebhookVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentRejectedWebhookVersion?), TypeInfoPropertyName = "NullableContentRejectedWebhookVersion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.ContentAllowedWebhookVersion?), TypeInfoPropertyName = "NullableContentAllowedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemResolvedWebhookVersion?), TypeInfoPropertyName = "NullableQueueItemResolvedWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemActionWebhookVersion?), TypeInfoPropertyName = "NullableQueueItemActionWebhookVersion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::ModerationAPI.QueueItemRejectedWebhookVersion?), TypeInfoPropertyName = "NullableQueueItemRejectedWebhookVersion2")]
@@ -430,6 +438,14 @@ namespace ModerationAPI
                     || typeToConvert == typeof(global::ModerationAPI.QueueItemNewWebhookVersion)
 
                     || typeToConvert == typeof(global::ModerationAPI.QueueItemNewWebhookVersion?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ContentRejectedWebhookVersion)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ContentRejectedWebhookVersion?)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ContentAllowedWebhookVersion)
+
+                    || typeToConvert == typeof(global::ModerationAPI.ContentAllowedWebhookVersion?)
 
                     || typeToConvert == typeof(global::ModerationAPI.QueueItemResolvedWebhookVersion)
 
@@ -786,6 +802,26 @@ namespace ModerationAPI
                 if (typeToConvert == typeof(global::ModerationAPI.QueueItemNewWebhookVersion?))
                 {
                     return new global::ModerationAPI.JsonConverters.QueueItemNewWebhookVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ContentRejectedWebhookVersion))
+                {
+                    return new global::ModerationAPI.JsonConverters.ContentRejectedWebhookVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ContentRejectedWebhookVersion?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ContentRejectedWebhookVersionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ContentAllowedWebhookVersion))
+                {
+                    return new global::ModerationAPI.JsonConverters.ContentAllowedWebhookVersionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::ModerationAPI.ContentAllowedWebhookVersion?))
+                {
+                    return new global::ModerationAPI.JsonConverters.ContentAllowedWebhookVersionNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::ModerationAPI.QueueItemResolvedWebhookVersion))
