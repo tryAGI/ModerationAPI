@@ -367,7 +367,7 @@ namespace ModerationAPI
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Authorization not provided
+                            // Unauthorized
                             if ((int)__response.StatusCode == 401)
                             {
                                 string? __content_401 = null;
@@ -404,7 +404,7 @@ namespace ModerationAPI
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Not found
+                            // Webhook not found
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;

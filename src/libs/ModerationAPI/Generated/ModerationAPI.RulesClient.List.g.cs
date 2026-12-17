@@ -405,7 +405,7 @@ namespace ModerationAPI
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Authorization not provided
+                            // Unauthorized
                             if ((int)__response.StatusCode == 401)
                             {
                                 string? __content_401 = null;
@@ -442,7 +442,7 @@ namespace ModerationAPI
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Insufficient access
+                            // Not an organization API key, the key lacks the permission, or the plan does not include the management API
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
@@ -479,7 +479,7 @@ namespace ModerationAPI
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Not found
+                            // Channel not found
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;

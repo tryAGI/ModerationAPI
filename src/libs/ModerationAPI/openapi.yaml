@@ -2870,7 +2870,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -2880,7 +2880,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -5010,7 +5010,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -5020,7 +5020,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -5271,7 +5271,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -5281,7 +5281,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -5291,7 +5291,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Action not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -5646,7 +5646,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -5656,7 +5656,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -5666,7 +5666,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Action not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -5802,7 +5802,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -5812,7 +5812,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -5822,7 +5822,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Action not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -5997,7 +5997,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request or invalid action value",
             "content": {
               "application/json": {
                 "schema": {
@@ -6007,7 +6007,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -6017,7 +6017,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Action or content items not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -6188,7 +6188,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request or invalid action value",
             "content": {
               "application/json": {
                 "schema": {
@@ -6198,7 +6198,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -6208,7 +6208,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Action or content items not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -6328,7 +6328,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -6338,7 +6338,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -6348,7 +6348,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Content not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -6502,7 +6502,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -6512,7 +6512,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -6522,7 +6522,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Content not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -6664,7 +6664,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -6674,7 +6674,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -6684,7 +6684,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Author not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -6835,7 +6835,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -6845,7 +6845,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -6855,7 +6855,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Author not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -6997,7 +6997,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -7007,7 +7007,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -7017,7 +7017,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Author not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -7235,7 +7235,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -7503,7 +7503,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -7513,7 +7513,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -7700,7 +7700,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -7710,7 +7710,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Webhook not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -7956,7 +7956,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -7966,7 +7966,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -7976,7 +7976,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Webhook not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -8102,7 +8102,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -8112,7 +8112,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Webhook not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -8225,7 +8225,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -8990,7 +8990,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -9635,7 +9635,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request or word limit exceeded",
             "content": {
               "application/json": {
                 "schema": {
@@ -9645,7 +9645,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -10060,7 +10060,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request or word limit exceeded",
             "content": {
               "application/json": {
                 "schema": {
@@ -10070,7 +10070,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -10080,7 +10080,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Wordlist not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -10214,7 +10214,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -10224,7 +10224,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Wordlist not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -10564,7 +10564,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request or word limit exceeded",
             "content": {
               "application/json": {
                 "schema": {
@@ -10574,7 +10574,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -10584,7 +10584,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Wordlist not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -10731,7 +10731,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -10741,7 +10741,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -10751,7 +10751,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Wordlist not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -13459,7 +13459,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -13469,7 +13469,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -13619,7 +13619,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -13629,7 +13629,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -13639,7 +13639,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -13742,7 +13742,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -13752,7 +13752,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -13762,7 +13762,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -13933,7 +13933,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -13943,7 +13943,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -13953,7 +13953,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -13963,7 +13963,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -14079,7 +14079,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -14089,7 +14089,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -14099,7 +14099,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -14220,7 +14220,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -14230,7 +14230,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -14240,7 +14240,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -14250,7 +14250,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -14372,7 +14372,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -14382,7 +14382,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -14392,7 +14392,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -14402,7 +14402,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -14546,7 +14546,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -14556,7 +14556,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -14566,7 +14566,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -14734,7 +14734,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request, or the key is taken",
             "content": {
               "application/json": {
                 "schema": {
@@ -14744,7 +14744,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -14754,7 +14754,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -14764,7 +14764,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Project not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -14867,7 +14867,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -14877,7 +14877,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -14887,7 +14887,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -15150,7 +15150,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request, or the key is taken",
             "content": {
               "application/json": {
                 "schema": {
@@ -15160,7 +15160,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -15170,7 +15170,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -15180,7 +15180,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -15296,7 +15296,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "The channel still moderates a Slack workspace",
             "content": {
               "application/json": {
                 "schema": {
@@ -15306,7 +15306,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -15316,7 +15316,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -15326,7 +15326,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -15454,7 +15454,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request, or the key is taken",
             "content": {
               "application/json": {
                 "schema": {
@@ -15464,7 +15464,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -15474,7 +15474,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -15484,7 +15484,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -15600,7 +15600,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -15610,7 +15610,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -15620,7 +15620,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -15821,7 +15821,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request: an unknown key, invalid settings, or a policy the channel cannot turn on",
             "content": {
               "application/json": {
                 "schema": {
@@ -15831,7 +15831,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -15841,7 +15841,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -15851,7 +15851,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -15992,7 +15992,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Not a legacy policy, or the channel does not use it",
             "content": {
               "application/json": {
                 "schema": {
@@ -16002,7 +16002,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -16012,7 +16012,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -16022,7 +16022,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -16140,7 +16140,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -16150,7 +16150,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -16160,7 +16160,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -16351,7 +16351,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request, or a new guideline without instructions",
             "content": {
               "application/json": {
                 "schema": {
@@ -16361,7 +16361,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -16371,7 +16371,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -16381,7 +16381,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -16499,7 +16499,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -16509,7 +16509,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -16519,7 +16519,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -16704,7 +16704,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request, or similarity matching is not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -16714,7 +16714,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -16724,7 +16724,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -16734,7 +16734,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel or wordlist not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -16888,7 +16888,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -16898,7 +16898,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -16908,7 +16908,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -17126,7 +17126,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request: a field the channel does not have, an operator the field does not take, conditions that contradict, or a key the channel already uses",
             "content": {
               "application/json": {
                 "schema": {
@@ -17136,7 +17136,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -17146,7 +17146,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -17156,7 +17156,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -17271,7 +17271,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -17281,7 +17281,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -17291,7 +17291,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Rule not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -17468,7 +17468,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request: a field the channel does not have, an operator the field does not take, conditions that contradict, or a key the channel already uses",
             "content": {
               "application/json": {
                 "schema": {
@@ -17478,7 +17478,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -17488,7 +17488,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -17498,7 +17498,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Rule not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -17626,7 +17626,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -17636,7 +17636,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -17646,7 +17646,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Rule not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -17774,7 +17774,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -17784,7 +17784,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -17794,7 +17794,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -18078,7 +18078,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -18088,7 +18088,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -18098,7 +18098,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "Not an organization API key, the key lacks the permission, or the plan does not include the management API",
             "content": {
               "application/json": {
                 "schema": {
@@ -18108,7 +18108,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Channel not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -18402,7 +18402,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -18412,7 +18412,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -18858,7 +18858,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -18868,7 +18868,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -18878,7 +18878,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -19136,7 +19136,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -19146,7 +19146,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -19156,7 +19156,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Campaign not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -19567,7 +19567,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -19577,7 +19577,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -19587,7 +19587,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -19715,7 +19715,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -19725,7 +19725,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -19735,7 +19735,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Campaign not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -19916,7 +19916,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -19926,7 +19926,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -20122,7 +20122,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -20132,7 +20132,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -20142,7 +20142,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -20294,7 +20294,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -20304,7 +20304,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -20314,7 +20314,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Brand not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -20490,7 +20490,7 @@
             }
           },
           "400": {
-            "description": "Invalid input data",
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -20500,7 +20500,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -20510,7 +20510,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -20638,7 +20638,7 @@
             }
           },
           "401": {
-            "description": "Authorization not provided",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -20648,7 +20648,7 @@
             }
           },
           "403": {
-            "description": "Insufficient access",
+            "description": "The plan does not include the campaign add-on, or it is switched off for the project",
             "content": {
               "application/json": {
                 "schema": {
@@ -20658,7 +20658,7 @@
             }
           },
           "404": {
-            "description": "Not found",
+            "description": "Brand not found",
             "content": {
               "application/json": {
                 "schema": {
