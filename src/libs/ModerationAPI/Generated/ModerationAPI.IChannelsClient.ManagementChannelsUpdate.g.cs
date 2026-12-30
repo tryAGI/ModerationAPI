@@ -107,13 +107,13 @@ namespace ModerationAPI
         /// Whether look-alike Unicode characters are normalized before moderation.
         /// </param>
         /// <param name="frameCaptureInterval">
-        /// Seconds between frames captured from a video.
+        /// Least seconds between the extra frames captured inside a long video scene.
         /// </param>
         /// <param name="maxFramesPerVideo">
-        /// The most frames moderated per video.
+        /// The most frames moderated per video. Each scene gets a frame first.
         /// </param>
         /// <param name="spreadFrames">
-        /// Whether frames are spread evenly across the whole video.
+        /// Has no effect. Frames are always picked by scene, across the whole video.
         /// </param>
         /// <param name="ruleEvaluationMode">
         /// `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.

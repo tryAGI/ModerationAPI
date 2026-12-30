@@ -15072,17 +15072,17 @@
                     "type": "number",
                     "minimum": 0.1,
                     "maximum": 60,
-                    "description": "Seconds between frames captured from a video."
+                    "description": "Least seconds between the extra frames captured inside a long video scene."
                   },
                   "maxFramesPerVideo": {
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 1000,
-                    "description": "The most frames moderated per video."
+                    "description": "The most frames moderated per video. Each scene gets a frame first."
                   },
                   "spreadFrames": {
                     "type": "boolean",
-                    "description": "Whether frames are spread evenly across the whole video."
+                    "description": "Has no effect. Frames are always picked by scene, across the whole video."
                   },
                   "ruleEvaluationMode": {
                     "type": "string",
@@ -21946,17 +21946,17 @@
             "type": "number",
             "minimum": 0.1,
             "maximum": 60,
-            "description": "Seconds between frames captured from a video."
+            "description": "Least seconds between the extra frames captured inside a long video scene."
           },
           "maxFramesPerVideo": {
             "type": "integer",
             "minimum": 1,
             "maximum": 1000,
-            "description": "The most frames moderated per video."
+            "description": "The most frames moderated per video. Each scene gets a frame first."
           },
           "spreadFrames": {
             "type": "boolean",
-            "description": "Whether frames are spread evenly across the whole video."
+            "description": "Has no effect. Frames are always picked by scene, across the whole video."
           },
           "ruleEvaluationMode": {
             "type": "string",
